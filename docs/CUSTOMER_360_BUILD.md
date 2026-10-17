@@ -2,7 +2,63 @@
 
 ## Current delivery authority (18 October 2026)
 
-**Notification refresh continuity has a LOCAL PARTIAL A02 candidate, not published.**
+**Parts Operations has a LOCAL A03/A06 client candidate, not published.**
+Recorded 18 October 2026; parent29cfd1326c8fa011de1ecec25a0e533767ba0ae4,
+containing implementation subject `Scope Parts Operations reads and order-line drafts`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+canonical remote577c/main70ab892a and non-main base remain unchanged.
+[Implementation, six source pins and limits](evidence/PARTS_OPERATIONS_PRIVATE_LIFETIMES.md).
+
+Existing Auth loading/sign-out teardown now bounds an account+business reader.
+Five-array validation, consumed AbortSignal and fresh exact QueryState/data
+witnesses hide inherited/pending/error/refetch reads. Exact state replacement,
+even with identical data, retires the content generation and its drafts.
+Per-instance current-read/single-flight guards fence four page actions and all
+six dialog fields/selectors/submit/cancel/frame/late completion callbacks.
+Return/warranty dialogs reset for exact order/whole snapshot changes, including
+observed A-B-A; selected lines must belong to the displayed order. All ten
+complete writer DTO call blocks and numeric conversions remain unchanged after
+common-indent normalization. Existing role/status policy and server writers stay.
+
+FIRST page34/34 in4.17s/tests1.44s; FIRST dialogs47/47 in4.52s/tests3.05s.
+Six added direct order-switch cases passed6/6 in3.04s/tests1.13s, with47
+intentionally filtered skips. FIRST full normal TypeScript then found TS18048
+on optional current-state comparison. ONE explicit existence-guard correction
+was independently reviewed; changed-source final87/87 in2files8.25s/tests5.16s,
+0fail/skip/cancel. Final normal TypeScript exits0/no diagnostics. This TYPE
+alternative is CONSUMED; recurrence STOP, no second guessed correction.
+FIRST new parsed-YAML group1/1 in98.1065ms. Final five-file ESLint exits0,
+0errors/70 route any warnings, NOT warning-free/pre-existing-only.
+Checks were serialized through actual process exit. No further executable
+source/test change followed the final87 cohort.
+
+New unconditional2min single-worker CI step follows notification privacy.
+Six jobs,25min unit/native,15min OCR, quarantine, native and real OCR remain.
+No own-head Linux/full-head runtime headroom acceptance. Root source-edit
+anchor refusal used ONE observed-anchor correction; reviewer comparison reader
+parse failure used ONE braced-label correction. Both alternatives are CONSUMED;
+recurrence stops that affected action. Neither resumes older stopped edits/readers.
+
+No server/Auth/roles/RLS/permissions/writer/SQL/migration/grant/generated/
+dependency/Storage/hosted/Buddy/366 change or real financial/stock/API action.
+Client gc0 is not global cache erasure; abort is not write cancellation/native
+authority. Component single-flight is not global writer serialization or durable
+reconciliation. Unknown financial/stock/Storage outcomes must be reconciled
+before any retry. A03/A06 are locally implemented/tested, NOT isolated real-role/
+API/device verified, owner accepted, main ready or deployed/live verified.
+Next independent lane: A05 `src/components/site-header.tsx` account-bound business
+list/setup callbacks. All16 audit IDs/order and18+N1–N3/47/12/5/2 remain.
+
+NO PUSH/cancel/unchanged diagnostics while published577c unit117292126712
+terminal state is UNKNOWN. CodeReview/Auth-source/manual-label/final-pin/hosting/
+recovery/A12 policy/prior bulk/audit-DIFF/wildcard/Markdown stops persist;
+no repeated unchanged ask/notice. Prior review stops are not closed by this
+bounded new source/test/CI review. Native authority/whole recovery/compatible
+atomic stock/hosting/device/owner/main/live gates and missed Day2 milestones
+remain.22October21:00Manila is at risk, with no supported full-scope forecast
+or silent MVP reduction.
+
+**Prior notification refresh continuity LOCAL PARTIAL A02 candidate, not published.**
 Recorded18October2026, parent eae63517529efcb1fe046053ddd42e55498cdd20.
 The verified account/business/owner lease now keeps one realtime channel through
 same-owner manual/focus/event refetches. Pending events never inspect/store their

@@ -1,6 +1,13 @@
-import { useMemo, useState } from "react";
+import {
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { hashKey, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowRightLeft,
@@ -52,6 +59,14 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { useAuth } from "@/hooks/use-auth";
+import {
+  hasCurrentPrivateRead,
+  privateReadOptions,
+  usePrivateReadReady,
+  usePrivateScopeAlive,
+} from "@/hooks/use-private-read";
+import { useOperationsActionScope } from "@/components/parts/use-operations-action-scope";
 
 export const Route = createFileRoute("/dashboard/business/$businessId/parts-operations")({
   component: PartsOperationsPage,
@@ -65,8 +80,164 @@ export const Route = createFileRoute("/dashboard/business/$businessId/parts-oper
 
 function PartsOperationsPage() {
   const { businessId } = useParams({ from: "/dashboard/business/$businessId/parts-operations" });
+  const { user, loading } = useAuth();
+  if (loading)
+    return <Card className="p-6 text-sm text-muted-foreground">Loading Parts operations…</Card>;
+  if (!user?.id || !businessId.trim()) {
+    return <Card className="p-6">Sign in to view Parts operations.</Card>;
+  }
+  return (
+    <PartsOperationsReader
+      key={JSON.stringify([user.id, businessId])}
+      accountId={user.id}
+      businessId={businessId}
+    />
+  );
+}
+
+type OperationsData = {
+  orders: any[];
+  returns: any[];
+  warranties: any[];
+  receivingExceptions: any[];
+  locations: any[];
+};
+
+function isOperationsData(value: unknown): value is OperationsData {
+  if (!value || typeof value !== "object") return false;
+  const data = value as OperationsData;
+  const hasId = (row: any) => row && typeof row.id === "string" && row.id.trim().length > 0;
+  return (
+    [data.orders, data.returns, data.warranties, data.receivingExceptions, data.locations].every(
+      (rows) => Array.isArray(rows) && rows.every(hasId),
+    ) &&
+    data.orders.every(
+      (order) => Array.isArray(order.parts_order_lines) && order.parts_order_lines.every(hasId),
+    )
+  );
+}
+
+function PartsOperationsReader({
+  accountId,
+  businessId,
+}: {
+  accountId: string;
+  businessId: string;
+}) {
   const queryClient = useQueryClient();
   const load = useServerFn(listPartsOperations);
+  const alive = usePrivateScopeAlive();
+  const queryKey = useMemo(
+    () => ["parts-operations", accountId, businessId] as const,
+    [accountId, businessId],
+  );
+  const operations = useQuery({
+    queryKey,
+    queryFn: async ({ signal }) => {
+      const data = await load({ data: { businessId }, signal });
+      if (!isOperationsData(data)) throw new Error("Parts operations read failed");
+      return data;
+    },
+    ...privateReadOptions,
+  });
+  const ready = usePrivateReadReady(queryClient, queryKey, operations);
+  const queryHash = hashKey(queryKey);
+  const readState = useSyncExternalStore(
+    useCallback(
+      (notify) =>
+        queryClient.getQueryCache().subscribe((event) => {
+          if (event.query.queryHash === queryHash) notify();
+        }),
+      [queryClient, queryHash],
+    ),
+    () => queryClient.getQueryState<OperationsData>(queryKey),
+    () => undefined,
+  );
+  const generation = useRef(0);
+  const [contentRead, setContentRead] = useState<{
+    data: OperationsData;
+    state: typeof readState;
+    generation: number;
+  }>();
+  useLayoutEffect(() => {
+    const freshData = operations.data;
+    if (!ready || !freshData || !hasCurrentPrivateRead(queryClient, queryKey, freshData)) {
+      setContentRead(undefined);
+      return;
+    }
+    setContentRead((current) =>
+      current && current.state === readState && current.data === freshData
+        ? current
+        : { data: freshData, state: readState, generation: ++generation.current },
+    );
+  }, [ready, operations.data, readState, queryClient, queryKey]);
+  const isCurrent = useCallback(
+    () =>
+      alive.current &&
+      ready &&
+      queryClient.getQueryState(queryKey) === readState &&
+      hasCurrentPrivateRead(queryClient, queryKey, operations.data),
+    [alive, ready, queryClient, queryKey, readState, operations.data],
+  );
+  if (
+    !ready ||
+    !contentRead ||
+    contentRead.state !== readState ||
+    contentRead.data !== operations.data
+  ) {
+    const retryState = readState;
+    return (
+      <Card className="p-6 text-sm text-muted-foreground">
+        <p>
+          {operations.isFetching
+            ? "Loading Associate Network operations…"
+            : operations.isError
+              ? "Parts operations could not be loaded."
+              : "Refresh to view Parts operations."}
+        </p>
+        {!operations.isFetching && (
+          <Button
+            className="mt-4"
+            variant="outline"
+            onClick={() => {
+              if (
+                alive.current &&
+                queryClient.getQueryState(queryKey) === retryState &&
+                retryState?.fetchStatus !== "fetching"
+              )
+                void operations.refetch();
+            }}
+          >
+            Retry
+          </Button>
+        )}
+      </Card>
+    );
+  }
+  return (
+    <PartsOperationsContent
+      key={contentRead.generation}
+      accountId={accountId}
+      businessId={businessId}
+      data={contentRead.data}
+      isCurrent={isCurrent}
+    />
+  );
+}
+
+function PartsOperationsContent({
+  accountId,
+  businessId,
+  data,
+  isCurrent,
+}: {
+  accountId: string;
+  businessId: string;
+  data: OperationsData;
+  isCurrent: () => boolean;
+}) {
+  const queryClient = useQueryClient();
+  const actionScope = useOperationsActionScope(isCurrent);
   const transitionOrder = useServerFn(transitionPartsNetworkOrder);
   const transitionReturn = useServerFn(transitionPartsReturn);
   const transitionWarranty = useServerFn(transitionPartsWarrantyClaim);
@@ -78,19 +249,10 @@ function PartsOperationsPage() {
   const [receivingOrder, setReceivingOrder] = useState<any | null>(null);
   const [exceptionOrder, setExceptionOrder] = useState<any | null>(null);
   const [locationOpen, setLocationOpen] = useState(false);
-
-  const operations = useQuery({
-    queryKey: ["parts-operations", businessId],
-    queryFn: () => load({ data: { businessId } }),
-  });
-
-  const data = operations.data ?? {
-    orders: [],
-    returns: [],
-    warranties: [],
-    receivingExceptions: [],
-    locations: [],
+  const openOrder = (order: any, update: (value: any) => void) => {
+    if (actionScope.canAct() && data.orders.includes(order)) update(order);
   };
+
   const orders = data.orders as any[];
   const incoming = orders.filter((order) => order.supplier_business_id === businessId);
   const outgoing = orders.filter((order) => order.requester_business_id === businessId);
@@ -99,86 +261,121 @@ function PartsOperationsPage() {
   );
 
   async function refresh() {
-    await queryClient.invalidateQueries({ queryKey: ["parts-operations", businessId] });
+    if (!actionScope.canAct()) return;
     await queryClient.invalidateQueries({ queryKey: ["business-inventory", businessId] });
+    if (!actionScope.canAct()) return;
     await queryClient.invalidateQueries({ queryKey: ["network-stock"] });
+    if (!actionScope.canAct()) return;
+    await queryClient.invalidateQueries({
+      queryKey: ["parts-operations", accountId, businessId],
+      exact: true,
+    });
   }
 
   async function changeOrder(order: any, status: string) {
+    if (
+      !actionScope.canAct() ||
+      !data.orders.includes(order) ||
+      !orderActions(
+        order,
+        order.supplier_business_id === businessId,
+        order.requester_business_id === businessId,
+      ).some((action) => action.status === status) ||
+      !actionScope.begin()
+    )
+      return;
     const key = `${order.id}:${status}`;
     setBusyKey(key);
     try {
       await transitionOrder({ data: { orderId: order.id, status: status as any } });
+      if (!actionScope.canAct()) return;
       toast.success(`${order.order_number} moved to ${labelStatus(status)}`);
+      if (!actionScope.canAct()) return;
       await refresh();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not update the order");
+    } catch {
+      if (actionScope.canAct())
+        toast.error("Could not update the order. Check operations before trying again.");
     } finally {
-      setBusyKey(null);
+      actionScope.finish();
+      if (actionScope.canAct()) setBusyKey(null);
     }
   }
 
   async function changeReturn(item: any, status: string) {
+    if (
+      !actionScope.canAct() ||
+      !data.returns.includes(item) ||
+      !returnActions(item, businessId).some((action) => action.status === status) ||
+      !actionScope.begin()
+    )
+      return;
     const key = `${item.id}:${status}`;
     setBusyKey(key);
     try {
       await transitionReturn({ data: { id: item.id, status } });
+      if (!actionScope.canAct()) return;
       toast.success(`${item.return_number} moved to ${labelStatus(status)}`);
+      if (!actionScope.canAct()) return;
       await refresh();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not update the return");
+    } catch {
+      if (actionScope.canAct())
+        toast.error("Could not update the return. Check operations before trying again.");
     } finally {
-      setBusyKey(null);
+      actionScope.finish();
+      if (actionScope.canAct()) setBusyKey(null);
     }
   }
 
   async function changeWarranty(item: any, status: string) {
+    if (
+      !actionScope.canAct() ||
+      !data.warranties.includes(item) ||
+      !warrantyActions(item, businessId).some((action) => action.status === status) ||
+      !actionScope.begin()
+    )
+      return;
     const key = `${item.id}:${status}`;
     setBusyKey(key);
     try {
       await transitionWarranty({ data: { id: item.id, status } });
+      if (!actionScope.canAct()) return;
       toast.success(`${item.claim_number} moved to ${labelStatus(status)}`);
+      if (!actionScope.canAct()) return;
       await refresh();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not update the warranty claim");
+    } catch {
+      if (actionScope.canAct())
+        toast.error("Could not update the warranty claim. Check operations before trying again.");
     } finally {
-      setBusyKey(null);
+      actionScope.finish();
+      if (actionScope.canAct()) setBusyKey(null);
     }
   }
 
   async function changeException(item: any, status: string) {
+    if (
+      !actionScope.canAct() ||
+      !data.receivingExceptions.includes(item) ||
+      !exceptionActions(item, businessId).some((action) => action.status === status) ||
+      !actionScope.begin()
+    )
+      return;
     const key = `${item.id}:${status}`;
     setBusyKey(key);
     try {
       await transitionException({ data: { id: item.id, status } });
+      if (!actionScope.canAct()) return;
       toast.success(`${item.exception_number} moved to ${labelStatus(status)}`);
+      if (!actionScope.canAct()) return;
       await refresh();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not update the receiving exception");
+    } catch {
+      if (actionScope.canAct())
+        toast.error(
+          "Could not update the receiving exception. Check operations before trying again.",
+        );
     } finally {
-      setBusyKey(null);
+      actionScope.finish();
+      if (actionScope.canAct()) setBusyKey(null);
     }
-  }
-
-  if (operations.isLoading) {
-    return (
-      <Card className="p-6 text-sm text-muted-foreground">
-        Loading Associate Network operations…
-      </Card>
-    );
-  }
-  if (operations.isError) {
-    return (
-      <Card className="p-6">
-        <p className="font-semibold text-destructive">Parts operations could not be loaded.</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {String((operations.error as any)?.message ?? operations.error)}
-        </p>
-        <Button className="mt-4" variant="outline" onClick={() => operations.refetch()}>
-          Retry
-        </Button>
-      </Card>
-    );
   }
 
   return (
@@ -194,11 +391,20 @@ function PartsOperationsPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline">
-            <Link to="/parts/network">
+            <Link
+              to="/parts/network"
+              onClick={(event) => {
+                if (!actionScope.canAct()) event.preventDefault();
+              }}
+            >
               <Search className="mr-1.5 h-4 w-4" /> Find parts
             </Link>
           </Button>
-          <Button onClick={() => setLocationOpen(true)}>
+          <Button
+            onClick={() => {
+              if (actionScope.canAct()) setLocationOpen(true);
+            }}
+          >
             <Plus className="mr-1.5 h-4 w-4" /> Add location
           </Button>
         </div>
@@ -251,11 +457,11 @@ function PartsOperationsPage() {
                 businessId={businessId}
                 busyKey={busyKey}
                 onStatus={(status) => changeOrder(order, status)}
-                onReceive={() => setReceivingOrder(order)}
-                onException={() => setExceptionOrder(order)}
-                onReturn={() => setReturnOrder(order)}
-                onWarranty={() => setWarrantyOrder(order)}
-                onInstall={() => setInstallOrder(order)}
+                onReceive={() => openOrder(order, setReceivingOrder)}
+                onException={() => openOrder(order, setExceptionOrder)}
+                onReturn={() => openOrder(order, setReturnOrder)}
+                onWarranty={() => openOrder(order, setWarrantyOrder)}
+                onInstall={() => openOrder(order, setInstallOrder)}
               />
             ))
           )}
@@ -372,37 +578,75 @@ function PartsOperationsPage() {
         </TabsContent>
       </Tabs>
 
-      <ReturnDialog order={returnOrder} onClose={() => setReturnOrder(null)} onCreated={refresh} />
-      <ReceiveOrderDialog
-        key={receivingOrder?.id ?? "receive-closed"}
-        order={receivingOrder}
-        onClose={() => setReceivingOrder(null)}
-        onReceived={refresh}
-      />
-      <ReceivingExceptionDialog
-        key={exceptionOrder?.id ?? "exception-closed"}
-        order={exceptionOrder}
-        onClose={() => setExceptionOrder(null)}
-        onCreated={refresh}
-      />
-      <WarrantyDialog
-        order={warrantyOrder}
-        businessId={businessId}
-        onClose={() => setWarrantyOrder(null)}
-        onCreated={refresh}
-      />
-      <InstallationDialog
-        order={installOrder}
-        businessId={businessId}
-        onClose={() => setInstallOrder(null)}
-        onCreated={refresh}
-      />
-      <LocationDialog
-        open={locationOpen}
-        businessId={businessId}
-        onClose={() => setLocationOpen(false)}
-        onSaved={refresh}
-      />
+      {returnOrder && (
+        <ReturnDialog
+          key={hashKey([accountId, businessId, returnOrder])}
+          order={returnOrder}
+          isCurrent={actionScope.canAct}
+          onClose={() => {
+            if (actionScope.canAct()) setReturnOrder(null);
+          }}
+          onCreated={refresh}
+        />
+      )}
+      {receivingOrder && (
+        <ReceiveOrderDialog
+          key={hashKey([accountId, businessId, receivingOrder])}
+          order={receivingOrder}
+          isCurrent={actionScope.canAct}
+          onClose={() => {
+            if (actionScope.canAct()) setReceivingOrder(null);
+          }}
+          onReceived={refresh}
+        />
+      )}
+      {exceptionOrder && (
+        <ReceivingExceptionDialog
+          key={hashKey([accountId, businessId, exceptionOrder])}
+          order={exceptionOrder}
+          isCurrent={actionScope.canAct}
+          onClose={() => {
+            if (actionScope.canAct()) setExceptionOrder(null);
+          }}
+          onCreated={refresh}
+        />
+      )}
+      {warrantyOrder && (
+        <WarrantyDialog
+          key={hashKey([accountId, businessId, warrantyOrder])}
+          order={warrantyOrder}
+          businessId={businessId}
+          isCurrent={actionScope.canAct}
+          onClose={() => {
+            if (actionScope.canAct()) setWarrantyOrder(null);
+          }}
+          onCreated={refresh}
+        />
+      )}
+      {installOrder && (
+        <InstallationDialog
+          key={hashKey([accountId, businessId, installOrder])}
+          order={installOrder}
+          businessId={businessId}
+          isCurrent={actionScope.canAct}
+          onClose={() => {
+            if (actionScope.canAct()) setInstallOrder(null);
+          }}
+          onCreated={refresh}
+        />
+      )}
+      {locationOpen && (
+        <LocationDialog
+          key={hashKey([accountId, businessId, "location"])}
+          open={locationOpen}
+          businessId={businessId}
+          isCurrent={actionScope.canAct}
+          onClose={() => {
+            if (actionScope.canAct()) setLocationOpen(false);
+          }}
+          onSaved={refresh}
+        />
+      )}
     </div>
   );
 }
@@ -690,11 +934,14 @@ function ReceiveOrderDialog({
   order,
   onClose,
   onReceived,
+  isCurrent,
 }: {
   order: any | null;
   onClose: () => void;
   onReceived: () => Promise<void>;
+  isCurrent: () => boolean;
 }) {
+  const scope = useOperationsActionScope(isCurrent);
   const receiveOrder = useServerFn(receivePartsNetworkOrder);
   const lines = order?.parts_order_lines ?? [];
   const [deliveryReference, setDeliveryReference] = useState("");
@@ -726,6 +973,7 @@ function ReceiveOrderDialog({
   );
 
   function updateLine(lineId: string, patch: Partial<(typeof receipts)[string]>) {
+    if (!scope.canAct() || !lines.some((line: any) => line.id === lineId)) return;
     setReceipts((current) => ({
       ...current,
       [lineId]: { ...current[lineId], ...patch },
@@ -734,21 +982,23 @@ function ReceiveOrderDialog({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!order) return;
-    const submittedLines = lines
-      .map((line: any) => ({
-        order_line_id: line.id,
-        quantity: Number(receipts[line.id]?.quantity ?? 0),
-        condition: receipts[line.id]?.condition ?? "accepted",
-        notes: receipts[line.id]?.notes.trim() || null,
-      }))
-      .filter((line: any) => line.quantity > 0);
-    if (!submittedLines.length) {
-      toast.error("Enter a received quantity for at least one line");
-      return;
-    }
-    setBusy(true);
+    if (!scope.begin()) return;
     try {
+      if (!order) return;
+      const submittedLines = lines
+        .map((line: any) => ({
+          order_line_id: line.id,
+          quantity: Number(receipts[line.id]?.quantity ?? 0),
+          condition: receipts[line.id]?.condition ?? "accepted",
+          notes: receipts[line.id]?.notes.trim() || null,
+        }))
+        .filter((line: any) => line.quantity > 0);
+      if (!submittedLines.length) {
+        if (scope.canAct()) toast.error("Enter a received quantity for at least one line");
+        return;
+      }
+      if (!scope.canAct()) return;
+      setBusy(true);
       const result: any = await receiveOrder({
         data: {
           orderId: order.id,
@@ -757,22 +1007,30 @@ function ReceiveOrderDialog({
           deliveryReference: deliveryReference.trim() || null,
         },
       });
+      if (!scope.canAct()) return;
       toast.success(
         result.status === "received"
           ? `${order.order_number} received into inventory`
           : `${order.order_number} partially received`,
       );
+      if (!scope.canAct()) return;
       await onReceived();
-      onClose();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not receive the order");
+      if (scope.canAct()) onClose();
+    } catch {
+      if (scope.canAct())
+        toast.error("Could not confirm the receipt. Check Parts Operations before trying again.");
     } finally {
-      setBusy(false);
+      if (scope.canAct()) setBusy(false);
+      scope.finish();
     }
   }
 
+  function close() {
+    if (scope.canAct()) onClose();
+  }
+
   return (
-    <Dialog open={!!order} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={!!order} onOpenChange={(open) => !open && close()}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>Receive {order?.order_number}</DialogTitle>
@@ -838,7 +1096,9 @@ function ReceiveOrderDialog({
               <Label>Delivery or transfer reference</Label>
               <Input
                 value={deliveryReference}
-                onChange={(event) => setDeliveryReference(event.target.value)}
+                onChange={(event) => {
+                  if (scope.canAct()) setDeliveryReference(event.target.value);
+                }}
                 maxLength={120}
                 placeholder="Waybill, DR, courier, or transfer slip"
               />
@@ -847,14 +1107,16 @@ function ReceiveOrderDialog({
               <Label>Receiving note</Label>
               <Input
                 value={note}
-                onChange={(event) => setNote(event.target.value)}
+                onChange={(event) => {
+                  if (scope.canAct()) setNote(event.target.value);
+                }}
                 maxLength={2000}
                 placeholder="Receiver, counter, or inspection note"
               />
             </div>
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={close}>
               Cancel
             </Button>
             <Button disabled={busy}>{busy ? "Receiving…" : "Post receipt"}</Button>
@@ -869,11 +1131,14 @@ function ReceivingExceptionDialog({
   order,
   onClose,
   onCreated,
+  isCurrent,
 }: {
   order: any | null;
   onClose: () => void;
   onCreated: () => Promise<void>;
+  isCurrent: () => boolean;
 }) {
+  const scope = useOperationsActionScope(isCurrent);
   const createException = useServerFn(createPartsReceivingException);
   const lines = order?.parts_order_lines ?? [];
   const [lineId, setLineId] = useState("");
@@ -892,9 +1157,11 @@ function ReceivingExceptionDialog({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!order || !lineId) return;
-    setBusy(true);
+    if (!scope.begin()) return;
     try {
+      if (!order || !selected) return;
+      if (!scope.canAct()) return;
+      setBusy(true);
       const result: any = await createException({
         data: {
           orderId: order.id,
@@ -904,18 +1171,28 @@ function ReceivingExceptionDialog({
           description,
         },
       });
+      if (!scope.canAct()) return;
       toast.success(`Receiving exception ${result.exception_number} opened`);
+      if (!scope.canAct()) return;
       await onCreated();
-      onClose();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not report the discrepancy");
+      if (scope.canAct()) onClose();
+    } catch {
+      if (scope.canAct())
+        toast.error(
+          "Could not confirm the discrepancy report. Check Parts Operations before trying again.",
+        );
     } finally {
-      setBusy(false);
+      if (scope.canAct()) setBusy(false);
+      scope.finish();
     }
   }
 
+  function close() {
+    if (scope.canAct()) onClose();
+  }
+
   return (
-    <Dialog open={!!order} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={!!order} onOpenChange={(open) => !open && close()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Report receiving discrepancy</DialogTitle>
@@ -927,7 +1204,13 @@ function ReceivingExceptionDialog({
         <form onSubmit={submit} className="space-y-4">
           <div>
             <Label>Part</Label>
-            <Select value={lineId} onValueChange={setLineId}>
+            <Select
+              value={lineId}
+              onValueChange={(value) => {
+                if (scope.canAct() && lines.some((line: any) => line.id === value))
+                  setLineId(value);
+              }}
+            >
               <SelectTrigger>
                 <SelectValue placeholder="Choose inspected part" />
               </SelectTrigger>
@@ -949,7 +1232,12 @@ function ReceivingExceptionDialog({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <Label>Issue</Label>
-              <Select value={exceptionType} onValueChange={setExceptionType}>
+              <Select
+                value={exceptionType}
+                onValueChange={(value) => {
+                  if (scope.canAct()) setExceptionType(value);
+                }}
+              >
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -970,7 +1258,9 @@ function ReceivingExceptionDialog({
                 max={remaining || undefined}
                 step="any"
                 value={quantity}
-                onChange={(event) => setQuantity(Number(event.target.value) || 0)}
+                onChange={(event) => {
+                  if (scope.canAct()) setQuantity(Number(event.target.value) || 0);
+                }}
               />
             </div>
           </div>
@@ -981,15 +1271,17 @@ function ReceivingExceptionDialog({
               minLength={5}
               maxLength={4000}
               value={description}
-              onChange={(event) => setDescription(event.target.value)}
+              onChange={(event) => {
+                if (scope.canAct()) setDescription(event.target.value);
+              }}
               placeholder="Describe packaging, visible damage, expected part, or missing quantity…"
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={close}>
               Cancel
             </Button>
-            <Button disabled={busy || !lineId || quantity <= 0 || quantity > remaining}>
+            <Button disabled={busy || !selected || quantity <= 0 || quantity > remaining}>
               {busy ? "Reporting…" : "Open exception"}
             </Button>
           </DialogFooter>
@@ -1003,11 +1295,14 @@ function ReturnDialog({
   order,
   onClose,
   onCreated,
+  isCurrent,
 }: {
   order: any | null;
   onClose: () => void;
   onCreated: () => Promise<void>;
+  isCurrent: () => boolean;
 }) {
+  const scope = useOperationsActionScope(isCurrent);
   const createReturn = useServerFn(createPartsReturn);
   const [lineId, setLineId] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -1020,9 +1315,11 @@ function ReturnDialog({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!order || !lineId) return;
-    setBusy(true);
+    if (!scope.begin()) return;
     try {
+      if (!order || !selected) return;
+      if (!scope.canAct()) return;
+      setBusy(true);
       const result: any = await createReturn({
         data: {
           orderId: order.id,
@@ -1032,18 +1329,26 @@ function ReturnDialog({
           lines: [{ order_line_id: lineId, quantity, condition_notes: note }],
         },
       });
+      if (!scope.canAct()) return;
       toast.success(`Return ${result.return_number} opened`);
+      if (!scope.canAct()) return;
       await onCreated();
-      onClose();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not open the return");
+      if (scope.canAct()) onClose();
+    } catch {
+      if (scope.canAct())
+        toast.error("Could not confirm the return. Check Parts Operations before trying again.");
     } finally {
-      setBusy(false);
+      if (scope.canAct()) setBusy(false);
+      scope.finish();
     }
   }
 
+  function close() {
+    if (scope.canAct()) onClose();
+  }
+
   return (
-    <Dialog open={!!order} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={!!order} onOpenChange={(open) => !open && close()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Open return</DialogTitle>
@@ -1054,7 +1359,13 @@ function ReturnDialog({
         <form onSubmit={submit} className="space-y-4">
           <div>
             <Label>Part</Label>
-            <Select value={lineId} onValueChange={setLineId}>
+            <Select
+              value={lineId}
+              onValueChange={(value) => {
+                if (scope.canAct() && lines.some((line: any) => line.id === value))
+                  setLineId(value);
+              }}
+            >
               <SelectTrigger>
                 <SelectValue placeholder="Choose received part" />
               </SelectTrigger>
@@ -1075,12 +1386,19 @@ function ReturnDialog({
                 min={1}
                 max={Number(selected?.received_quantity ?? 1)}
                 value={quantity}
-                onChange={(event) => setQuantity(Number(event.target.value) || 1)}
+                onChange={(event) => {
+                  if (scope.canAct()) setQuantity(Number(event.target.value) || 1);
+                }}
               />
             </div>
             <div>
               <Label>Reason</Label>
-              <Select value={reason} onValueChange={setReason}>
+              <Select
+                value={reason}
+                onValueChange={(value) => {
+                  if (scope.canAct()) setReason(value);
+                }}
+              >
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -1104,7 +1422,12 @@ function ReturnDialog({
           </div>
           <div>
             <Label>Requested resolution</Label>
-            <Select value={resolution} onValueChange={setResolution}>
+            <Select
+              value={resolution}
+              onValueChange={(value) => {
+                if (scope.canAct()) setResolution(value);
+              }}
+            >
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -1123,14 +1446,16 @@ function ReturnDialog({
               required
               minLength={5}
               value={note}
-              onChange={(event) => setNote(event.target.value)}
+              onChange={(event) => {
+                if (scope.canAct()) setNote(event.target.value);
+              }}
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={close}>
               Cancel
             </Button>
-            <Button disabled={busy || !lineId || note.trim().length < 5}>
+            <Button disabled={busy || !selected || note.trim().length < 5}>
               {busy ? "Opening…" : "Open return"}
             </Button>
           </DialogFooter>
@@ -1145,12 +1470,15 @@ function WarrantyDialog({
   businessId,
   onClose,
   onCreated,
+  isCurrent,
 }: {
   order: any | null;
   businessId: string;
   onClose: () => void;
   onCreated: () => Promise<void>;
+  isCurrent: () => boolean;
 }) {
+  const scope = useOperationsActionScope(isCurrent);
   const createClaim = useServerFn(createPartsWarrantyClaim);
   const [lineId, setLineId] = useState("");
   const [issue, setIssue] = useState("");
@@ -1158,12 +1486,15 @@ function WarrantyDialog({
   const [odometer, setOdometer] = useState("");
   const [busy, setBusy] = useState(false);
   const lines = order?.parts_order_lines ?? [];
+  const selected = lines.find((line: any) => line.id === lineId);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!order || !lineId) return;
-    setBusy(true);
+    if (!scope.begin()) return;
     try {
+      if (!order || !selected) return;
+      if (!scope.canAct()) return;
+      setBusy(true);
       const result: any = await createClaim({
         data: {
           businessId,
@@ -1173,18 +1504,28 @@ function WarrantyDialog({
           odometerKm: odometer ? Number(odometer) : null,
         },
       });
+      if (!scope.canAct()) return;
       toast.success(`Warranty claim ${result.claim_number} submitted`);
+      if (!scope.canAct()) return;
       await onCreated();
-      onClose();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not submit warranty claim");
+      if (scope.canAct()) onClose();
+    } catch {
+      if (scope.canAct())
+        toast.error(
+          "Could not confirm the warranty claim. Check Parts Operations before trying again.",
+        );
     } finally {
-      setBusy(false);
+      if (scope.canAct()) setBusy(false);
+      scope.finish();
     }
   }
 
+  function close() {
+    if (scope.canAct()) onClose();
+  }
+
   return (
-    <Dialog open={!!order} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={!!order} onOpenChange={(open) => !open && close()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Submit warranty claim</DialogTitle>
@@ -1196,7 +1537,13 @@ function WarrantyDialog({
         <form onSubmit={submit} className="space-y-4">
           <div>
             <Label>Covered part</Label>
-            <Select value={lineId} onValueChange={setLineId}>
+            <Select
+              value={lineId}
+              onValueChange={(value) => {
+                if (scope.canAct() && lines.some((line: any) => line.id === value))
+                  setLineId(value);
+              }}
+            >
               <SelectTrigger>
                 <SelectValue placeholder="Choose part" />
               </SelectTrigger>
@@ -1218,7 +1565,9 @@ function WarrantyDialog({
               required
               minLength={10}
               value={issue}
-              onChange={(event) => setIssue(event.target.value)}
+              onChange={(event) => {
+                if (scope.canAct()) setIssue(event.target.value);
+              }}
               placeholder="Symptoms, diagnosis, and when the failure began"
             />
           </div>
@@ -1228,7 +1577,9 @@ function WarrantyDialog({
               <Input
                 type="date"
                 value={failureDate}
-                onChange={(event) => setFailureDate(event.target.value)}
+                onChange={(event) => {
+                  if (scope.canAct()) setFailureDate(event.target.value);
+                }}
               />
             </div>
             <div>
@@ -1237,15 +1588,17 @@ function WarrantyDialog({
                 type="number"
                 min={0}
                 value={odometer}
-                onChange={(event) => setOdometer(event.target.value)}
+                onChange={(event) => {
+                  if (scope.canAct()) setOdometer(event.target.value);
+                }}
               />
             </div>
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={close}>
               Cancel
             </Button>
-            <Button disabled={busy || !lineId || issue.trim().length < 10}>
+            <Button disabled={busy || !selected || issue.trim().length < 10}>
               {busy ? "Submitting…" : "Submit claim"}
             </Button>
           </DialogFooter>
@@ -1260,12 +1613,15 @@ function InstallationDialog({
   businessId,
   onClose,
   onCreated,
+  isCurrent,
 }: {
   order: any | null;
   businessId: string;
   onClose: () => void;
   onCreated: () => Promise<void>;
+  isCurrent: () => boolean;
 }) {
+  const scope = useOperationsActionScope(isCurrent);
   const recordInstallation = useServerFn(recordInstalledComponent);
   const [lineId, setLineId] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -1275,12 +1631,15 @@ function InstallationDialog({
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
   const lines = order?.parts_order_lines ?? [];
+  const selected = lines.find((line: any) => line.id === lineId);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!order?.work_order_id || !lineId) return;
-    setBusy(true);
+    if (!scope.begin()) return;
     try {
+      if (!order?.work_order_id || !selected) return;
+      if (!scope.canAct()) return;
+      setBusy(true);
       const result: any = await recordInstallation({
         data: {
           businessId,
@@ -1293,22 +1652,32 @@ function InstallationDialog({
           notes: notes || null,
         },
       });
+      if (!scope.canAct()) return;
       toast.success(
         result.warranty_ends_at
           ? `Installation recorded · warranty to ${result.warranty_ends_at}`
           : "Installation recorded",
       );
+      if (!scope.canAct()) return;
       await onCreated();
-      onClose();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not record installation");
+      if (scope.canAct()) onClose();
+    } catch {
+      if (scope.canAct())
+        toast.error(
+          "Could not confirm the installation. Check Parts Operations before trying again.",
+        );
     } finally {
-      setBusy(false);
+      if (scope.canAct()) setBusy(false);
+      scope.finish();
     }
   }
 
+  function close() {
+    if (scope.canAct()) onClose();
+  }
+
   return (
-    <Dialog open={!!order} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={!!order} onOpenChange={(open) => !open && close()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Record installed component</DialogTitle>
@@ -1320,7 +1689,13 @@ function InstallationDialog({
         <form onSubmit={submit} className="space-y-4">
           <div>
             <Label>Installed part</Label>
-            <Select value={lineId} onValueChange={setLineId}>
+            <Select
+              value={lineId}
+              onValueChange={(value) => {
+                if (scope.canAct() && lines.some((line: any) => line.id === value))
+                  setLineId(value);
+              }}
+            >
               <SelectTrigger>
                 <SelectValue placeholder="Choose received part" />
               </SelectTrigger>
@@ -1340,14 +1715,18 @@ function InstallationDialog({
                 type="number"
                 min={1}
                 value={quantity}
-                onChange={(event) => setQuantity(Number(event.target.value) || 1)}
+                onChange={(event) => {
+                  if (scope.canAct()) setQuantity(Number(event.target.value) || 1);
+                }}
               />
             </div>
             <div>
               <Label>Position</Label>
               <Input
                 value={position}
-                onChange={(event) => setPosition(event.target.value)}
+                onChange={(event) => {
+                  if (scope.canAct()) setPosition(event.target.value);
+                }}
                 placeholder="Front left, engine bay"
               />
             </div>
@@ -1357,7 +1736,9 @@ function InstallationDialog({
               <Label>Serial number</Label>
               <Input
                 value={serialNumber}
-                onChange={(event) => setSerialNumber(event.target.value)}
+                onChange={(event) => {
+                  if (scope.canAct()) setSerialNumber(event.target.value);
+                }}
               />
             </div>
             <div>
@@ -1366,19 +1747,26 @@ function InstallationDialog({
                 type="number"
                 min={0}
                 value={odometer}
-                onChange={(event) => setOdometer(event.target.value)}
+                onChange={(event) => {
+                  if (scope.canAct()) setOdometer(event.target.value);
+                }}
               />
             </div>
           </div>
           <div>
             <Label>Installation notes</Label>
-            <Textarea value={notes} onChange={(event) => setNotes(event.target.value)} />
+            <Textarea
+              value={notes}
+              onChange={(event) => {
+                if (scope.canAct()) setNotes(event.target.value);
+              }}
+            />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={close}>
               Cancel
             </Button>
-            <Button disabled={busy || !lineId}>
+            <Button disabled={busy || !selected}>
               {busy ? "Recording…" : "Record installation"}
             </Button>
           </DialogFooter>
@@ -1393,12 +1781,15 @@ function LocationDialog({
   businessId,
   onClose,
   onSaved,
+  isCurrent,
 }: {
   open: boolean;
   businessId: string;
   onClose: () => void;
   onSaved: () => Promise<void>;
+  isCurrent: () => boolean;
 }) {
+  const scope = useOperationsActionScope(isCurrent);
   const upsert = useServerFn(upsertBusinessPartsLocation);
   const [form, setForm] = useState({
     code: "",
@@ -1415,8 +1806,10 @@ function LocationDialog({
   const [busy, setBusy] = useState(false);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    setBusy(true);
+    if (!scope.begin()) return;
     try {
+      if (!open || !scope.canAct()) return;
+      setBusy(true);
       await upsert({
         data: {
           businessId,
@@ -1426,17 +1819,26 @@ function LocationDialog({
           active: true,
         },
       });
+      if (!scope.canAct()) return;
       toast.success("Stock location added");
+      if (!scope.canAct()) return;
       await onSaved();
-      onClose();
-    } catch (error: any) {
-      toast.error(error?.message ?? "Could not save the location");
+      if (scope.canAct()) onClose();
+    } catch {
+      if (scope.canAct())
+        toast.error("Could not confirm the location. Check Parts Operations before trying again.");
     } finally {
-      setBusy(false);
+      if (scope.canAct()) setBusy(false);
+      scope.finish();
     }
   }
+
+  function close() {
+    if (scope.canAct()) onClose();
+  }
+
   return (
-    <Dialog open={open} onOpenChange={(value) => !value && onClose()}>
+    <Dialog open={open} onOpenChange={(value) => !value && close()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add stock location</DialogTitle>
@@ -1452,7 +1854,9 @@ function LocationDialog({
               <Input
                 required
                 value={form.code}
-                onChange={(event) => setForm({ ...form, code: event.target.value.toUpperCase() })}
+                onChange={(event) => {
+                  if (scope.canAct()) setForm({ ...form, code: event.target.value.toUpperCase() });
+                }}
                 placeholder="MNL-01"
               />
             </div>
@@ -1460,7 +1864,9 @@ function LocationDialog({
               <Label>Type</Label>
               <Select
                 value={form.locationType}
-                onValueChange={(value) => setForm({ ...form, locationType: value })}
+                onValueChange={(value) => {
+                  if (scope.canAct()) setForm({ ...form, locationType: value });
+                }}
               >
                 <SelectTrigger>
                   <SelectValue />
@@ -1482,7 +1888,9 @@ function LocationDialog({
             <Input
               required
               value={form.name}
-              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              onChange={(event) => {
+                if (scope.canAct()) setForm({ ...form, name: event.target.value });
+              }}
               placeholder="Quezon City Parts Counter"
             />
           </div>
@@ -1490,7 +1898,9 @@ function LocationDialog({
             <Label>Address</Label>
             <Input
               value={form.addressLine}
-              onChange={(event) => setForm({ ...form, addressLine: event.target.value })}
+              onChange={(event) => {
+                if (scope.canAct()) setForm({ ...form, addressLine: event.target.value });
+              }}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -1498,7 +1908,9 @@ function LocationDialog({
               <Label>Barangay</Label>
               <Input
                 value={form.barangay}
-                onChange={(event) => setForm({ ...form, barangay: event.target.value })}
+                onChange={(event) => {
+                  if (scope.canAct()) setForm({ ...form, barangay: event.target.value });
+                }}
               />
             </div>
             <div>
@@ -1506,7 +1918,9 @@ function LocationDialog({
               <Input
                 required
                 value={form.city}
-                onChange={(event) => setForm({ ...form, city: event.target.value })}
+                onChange={(event) => {
+                  if (scope.canAct()) setForm({ ...form, city: event.target.value });
+                }}
               />
             </div>
             <div>
@@ -1514,14 +1928,18 @@ function LocationDialog({
               <Input
                 required
                 value={form.province}
-                onChange={(event) => setForm({ ...form, province: event.target.value })}
+                onChange={(event) => {
+                  if (scope.canAct()) setForm({ ...form, province: event.target.value });
+                }}
               />
             </div>
             <div>
               <Label>Region</Label>
               <Input
                 value={form.region}
-                onChange={(event) => setForm({ ...form, region: event.target.value })}
+                onChange={(event) => {
+                  if (scope.canAct()) setForm({ ...form, region: event.target.value });
+                }}
               />
             </div>
           </div>
@@ -1529,12 +1947,14 @@ function LocationDialog({
             <Label>Pickup notes</Label>
             <Textarea
               value={form.pickupNotes}
-              onChange={(event) => setForm({ ...form, pickupNotes: event.target.value })}
+              onChange={(event) => {
+                if (scope.canAct()) setForm({ ...form, pickupNotes: event.target.value });
+              }}
               placeholder="Counter hours, landmark, contact instructions"
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={close}>
               Cancel
             </Button>
             <Button disabled={busy}>{busy ? "Saving…" : "Add location"}</Button>
