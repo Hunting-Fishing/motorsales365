@@ -269,6 +269,10 @@ jobs:
       - name: Native customer callers and receipt entry lifetimes (never quarantined)
         run: npx vitest run src/lib/native-request-caller.server.test.ts src/lib/customer-detail.functions.test.ts src/lib/customer-commercial.functions.test.ts src/lib/customer-communications.functions.test.ts src/components/vehicle-receipt-panel.test.tsx src/lib/vehicle-receipts.test.ts --maxWorkers=1
 
+      - name: Owner vehicle history private lifetimes (synthetic client, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/components/vehicle-history-timeline.test.tsx --maxWorkers=1
+
       - name: Retail lead assignment caller and private lifetimes (never quarantined)
         run: npx vitest run src/lib/leads.functions.test.ts 'src/routes/dashboard.team.leads_.$id.test.tsx' --maxWorkers=1
 

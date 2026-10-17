@@ -415,6 +415,31 @@ test("manual stock native-source composition stays explicit, isolated and never 
   assert.equal(workflow.jobs["parts-rls"]["timeout-minutes"], 25);
 });
 
+test("owner vehicle history privacy regression stays mandatory and single-worker", () => {
+  const name = "Owner vehicle history private lifetimes (synthetic client, never quarantined)";
+  const command = "npx vitest run src/components/vehicle-history-timeline.test.tsx --maxWorkers=1";
+  const job = workflow.jobs.test;
+  assert.equal(job.if, undefined);
+  assert.equal(job["continue-on-error"], undefined);
+  assert.equal(job["timeout-minutes"], 25);
+  const allSteps = Object.values(workflow.jobs).flatMap((value) => value.steps);
+  assert.equal(allSteps.filter((step) => step.name === name).length, 1);
+  assert.equal(allSteps.filter((step) => step.run === command).length, 1);
+  const matches = job.steps.filter((step) => step.name === name);
+  assert.equal(matches.length, 1);
+  const [step] = matches;
+  assert.equal(step.run, command);
+  assert.equal(step.if, undefined);
+  assert.equal(step["continue-on-error"], undefined);
+  assert.equal(step["timeout-minutes"], 2);
+  const previous = job.steps.findIndex(
+    (value) =>
+      value.name === "Native customer callers and receipt entry lifetimes (never quarantined)",
+  );
+  assert.ok(previous >= 0);
+  assert.equal(job.steps.indexOf(step), previous + 1);
+});
+
 test("manual stock native driver is mandatory, serialized after retained stock and always cleaned", () => {
   const parts = workflow.jobs["parts-rls"];
   const steps = parts.steps;

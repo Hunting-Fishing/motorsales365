@@ -42,6 +42,26 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-17)
 
+**Vehicle-history client privacy repair is local and independently validated.**
+`VehicleHistoryTimeline` now binds private state/cache to account+vehicle and
+tears it down during Auth loading/sign-out. Fresh-only rows/controls, consumed
+abort signals, zero retention and synchronous invalidation checks fence stale
+or late responses; sharing stays available after a current read, with single-
+flight and old-scope feedback fencing. Server DTO/ownership/RPC/public projection
+are unchanged. FIRST20/20 synthetic client tests in3.82s and changed CI7/7 in
+90.4453ms pass; full normal TypeScript exits0/no diagnostics. One test-title-only
+wording correction after that run changes no assertion/behavior; no rerun.
+[Exact evidence and boundaries](evidence/VEHICLE_HISTORY_PRIVATE_LIFETIMES.md).
+Subject `Fence vehicle history to the current private account scope`, parent
+localbd6c, same draft PR68 target, UNPUBLISHED/no push. This is not API/native
+Auth/role, durable sharing, real-device, owner or live acceptance. All18+N1–N3,
+missedDay2 authority/recovery/compatible-stock milestones and22 October risk
+remain. Manual-driver label correction/final-pin edit, Code Review/Auth-source/
+hosting stops and published577c unit unknown are unchanged; do not retry them.
+Next independent source lane: owner/member Parts inventory/inquiry caches and
+retained editor state lack an account boundary; fix/test within existing UI,
+without adopting private stock SQL or weakening authority/recovery gates.
+
 **Dedicated manual PG17 driver is LOCAL WIP; offline correction STOPPED.**
 New source on parent localf52 encodes ten manual/B2B/inquiry/CAS ordered pairs,
 outer rollback and two real movement item/business FK faults, with private
