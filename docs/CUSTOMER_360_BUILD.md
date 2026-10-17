@@ -2,6 +2,25 @@
 
 ## Current delivery authority (17 October 2026)
 
+**Dedicated manual PG17 driver is LOCAL WIP; offline correction STOPPED.**
+New source on parent localf52 encodes ten manual/B2B/inquiry/CAS ordered pairs,
+outer rollback and two real movement item/business FK faults, with private
+socket55438 admission, per-cohort observers and unchanged output/lifecycle caps.
+First offline trial:31/35 in3975.1611ms, four diagnostic-label mismatches, no
+skips/cancellations. ONE static-label patch alternative was refused atomically
+before changes; alternative CONSUMED. STOP recorded17Oct14:21UTC/22:21Manila;
+owner notified once. No second correction, unchanged35 rerun or native run.
+Resume only on owner-authorized reviewed label correction or genuinely changed
+source/configuration, then re-review and validate without weaker assertions.
+[Exact failure, source and boundaries](evidence/MANUAL_STOCK_NATIVE_DRIVER.md).
+Independent changed CI guard6/6 in71.725ms passes; this is wiring, not runtime
+acceptance. New mandatory offline/native/always-cleanup steps keep all six jobs,
+existing budgets/quarantine and old coverage. Source review is not a native pass;
+Auth/business deletion is not implemented, all-writer/authority/recovery remain.
+Same draft PR68 target, unpublished; published577c unit remains unknown, all
+Code Review/Auth-source/hosting stops preserved, NO PUSH/cancellation/main/live.
+All18+N1–N3 and Day2 missed milestones remain;22 October target still at risk.
+
 Fixed manual native-source composition is prepared locally: all base75/14tables/
 49spans/30FK preserved, separate77-action installation with both exact private
 candidate scripts. First7/7 in2254.6104ms/changed CI5/5 in99.0844ms/lint0/syntax.

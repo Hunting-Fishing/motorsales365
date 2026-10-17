@@ -414,3 +414,53 @@ test("manual stock native-source composition stays explicit, isolated and never 
   assert.equal(workflow.jobs.test["timeout-minutes"], 25);
   assert.equal(workflow.jobs["parts-rls"]["timeout-minutes"], 25);
 });
+
+test("manual stock native driver is mandatory, serialized after retained stock and always cleaned", () => {
+  const parts = workflow.jobs["parts-rls"];
+  const steps = parts.steps;
+  const runCommand = "bash scripts/ci/run-native-manual-stock-postgres.sh --run";
+  const cleanupCommand = "bash scripts/ci/run-native-manual-stock-postgres.sh --cleanup";
+  const allSteps = Object.values(workflow.jobs).flatMap((value) => value.steps);
+  assert.equal(allSteps.filter((step) => step.run === runCommand).length, 1);
+  assert.equal(allSteps.filter((step) => step.run === cleanupCommand).length, 1);
+  const run = steps.find((step) => step.run === runCommand);
+  const cleanup = steps.find((step) => step.run === cleanupCommand);
+  assert.equal(
+    run.name,
+    "Manual stock and mixed-writer independent sessions (native PostgreSQL 17)",
+  );
+  assert.equal(cleanup.name, "Clean private manual-stock PostgreSQL cluster (always)");
+  assert.equal(run["timeout-minutes"], 5);
+  assert.equal(cleanup["timeout-minutes"], 2);
+  assert.equal(run.shell, "bash");
+  assert.equal(cleanup.shell, "bash");
+  assert.equal(run.if, undefined);
+  assert.equal(cleanup.if, "always()");
+  for (const step of [run, cleanup]) {
+    assert.equal(step["continue-on-error"], undefined);
+    assert.equal(step.env, undefined);
+  }
+  const oldCleanup = steps.findIndex(
+    (step) => step.run === "bash scripts/ci/run-native-mixed-stock-postgres.sh --cleanup",
+  );
+  assert.ok(oldCleanup >= 0);
+  assert.equal(steps.indexOf(run), oldCleanup + 1);
+  assert.equal(steps.indexOf(cleanup), steps.indexOf(run) + 1);
+  assert.equal(parts["timeout-minutes"], 25);
+  assert.equal(parts.env, undefined);
+  assert.equal(parts.services, undefined);
+  assert.equal(parts.container, undefined);
+  assert.doesNotMatch(JSON.stringify(parts), /docker|postgres:17|secrets\.|systemctl start/i);
+  const command =
+    "node --test --test-concurrency=1 scripts/ci/native-manual-stock-postgres.test.mjs scripts/ci/run-native-manual-stock-postgres.test.mjs";
+  const matches = workflow.jobs.test.steps.filter(
+    (step) => step.name === "Native manual-stock runner safety (offline, never quarantined)",
+  );
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].run, command);
+  assert.equal(matches[0].if, undefined);
+  assert.equal(matches[0]["continue-on-error"], undefined);
+  assert.equal(matches[0]["timeout-minutes"], 2);
+  assert.equal(allSteps.filter((step) => step.run === command).length, 1);
+  assert.equal(workflow.jobs.test["timeout-minutes"], 25);
+});

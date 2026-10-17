@@ -12,6 +12,41 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
+Final evidence-pin table append is also STOPPED, recorded17Oct14:24UTC/22:24Manila:
+atomic patch expected a wrapped paragraph as two lines but the first line was
+joined; it refused before changes. Earlier final-doc anchor alternative was
+already CONSUMED, so no further anchor correction or pin append was attempted.
+The exact six LF pins were computed in tool output, but the table is NOT saved
+in the evidence file and is not claimed complete. Owner notified once; resume
+this final-doc edit only on changed source/configuration or new owner direction.
+Both this document stop and the offline-label stop below must survive later
+scheduled runs; neither permits an unchanged correction/retest or publication.
+
+**Dedicated manual PG17 driver is LOCAL WIP; offline correction STOPPED.**
+Final staged diff check separately found one extra blank EOF line in the NEW
+shell. ONE mechanical trailing-blank deletion succeeded; staged diff now clears.
+That formatting alternative is CONSUMED. It changes no executable shell token,
+does not resume the label/doc-pin stops and does not authorize an unchanged35
+rerun. Existing31/35 result is retained with this EOF-only post-trial distinction.
+
+New source on parent localf52 encodes ten manual/B2B/inquiry/CAS ordered pairs,
+outer rollback and two real movement item/business FK faults, with private
+socket55438 admission, per-cohort observers and unchanged output/lifecycle caps.
+First offline trial:31/35 in3975.1611ms, four diagnostic-label mismatches, no
+skips/cancellations. ONE static-label patch alternative was refused atomically
+before changes; alternative CONSUMED. STOP recorded17Oct14:21UTC/22:21Manila;
+owner notified once. No second correction, unchanged35 rerun or native run.
+Resume only on owner-authorized reviewed label correction or genuinely changed
+source/configuration, then re-review and validate without weaker assertions.
+[Exact failure, source and boundaries](evidence/MANUAL_STOCK_NATIVE_DRIVER.md).
+Independent changed CI guard6/6 in71.725ms passes; this is wiring, not runtime
+acceptance. New mandatory offline/native/always-cleanup steps keep all six jobs,
+existing budgets/quarantine and old coverage. Source review is not a native pass;
+Auth/business deletion is not implemented, all-writer/authority/recovery remain.
+Same draft PR68 target, unpublished; published577c unit remains unknown, all
+Code Review/Auth-source/hosting stops preserved, NO PUSH/cancellation/main/live.
+All18+N1–N3 and Day2 missed milestones remain;22 October target still at risk.
+
 **Fixed manual native-source composition is local only.** Parent localc427 is
 preserved; new implementation subject
 `Prepare fixed manual stock native source composition`, same draft PR68 target
@@ -843,6 +878,15 @@ this fits five more days. Report the exact missed milestone when known; no
 unapproved smaller MVP, feature disablement counted as completion or date guarantee.
 
 ## Fail-fast execution and integration policy
+
+Manual native-driver offline correction is STOPPED17Oct14:21UTC/22:21Manila.
+Initial31/35 has four static diagnostic-label mismatches; the ONE safe label-only
+patch was refused before writing any file. Its alternative is CONSUMED; do not
+retry correction/tests unchanged, weaken assertions or call this native proof.
+Owner notified once; resume requires a newly authorized reviewed correction or
+changed source/configuration. Until then the driver/mandatory CI wiring remains
+local WIP, cannot be published/promoted, and native acceptance stays open. This
+does not reset any older diagnostic/Auth/hosting/recovery stop or retry budget.
 
 1. Define one bounded deliverable, exact success check and owner before starting.
    Reuse the integrated candidate and existing components; new isolated models

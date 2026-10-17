@@ -10,6 +10,25 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
+**Dedicated manual PG17 driver is LOCAL WIP; offline correction STOPPED.**
+New source on parent localf52 encodes ten manual/B2B/inquiry/CAS ordered pairs,
+outer rollback and two real movement item/business FK faults, with private
+socket55438 admission, per-cohort observers and unchanged output/lifecycle caps.
+First offline trial:31/35 in3975.1611ms, four diagnostic-label mismatches, no
+skips/cancellations. ONE static-label patch alternative was refused atomically
+before changes; alternative CONSUMED. STOP recorded17Oct14:21UTC/22:21Manila;
+owner notified once. No second correction, unchanged35 rerun or native run.
+Resume only on owner-authorized reviewed label correction or genuinely changed
+source/configuration, then re-review and validate without weaker assertions.
+[Exact failure, source and boundaries](evidence/MANUAL_STOCK_NATIVE_DRIVER.md).
+Independent changed CI guard6/6 in71.725ms passes; this is wiring, not runtime
+acceptance. New mandatory offline/native/always-cleanup steps keep all six jobs,
+existing budgets/quarantine and old coverage. Source review is not a native pass;
+Auth/business deletion is not implemented, all-writer/authority/recovery remain.
+Same draft PR68 target, unpublished; published577c unit remains unknown, all
+Code Review/Auth-source/hosting stops preserved, NO PUSH/cancellation/main/live.
+All18+N1–N3 and Day2 missed milestones remain;22 October target still at risk.
+
 P1/PA3/PA5/C3/N1/N2 receive fixed manual native-source composition, not native
 acceptance: first7/7 in2254.6104ms, separate changed wiring5/5 in99.0844ms,
 syntax/ESLint0. Every base property/75 actions/14 tables/49 spans/30 FKs stays;
