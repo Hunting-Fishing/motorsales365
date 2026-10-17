@@ -12,7 +12,70 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
-**Parts Operations has a LOCAL A03/A06 client candidate, not published.**
+**Header business links have a LOCAL A05 client candidate, not published.**
+Recorded18October2026; parent4834ee031bdd73210c3c8ab7ef43e1a384f27a80,
+containing subject `Bind header business links to current account reads`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+canonical remote577c/main70ab892a unchanged, non-main base retained.
+[Implementation, five source pins and limits](evidence/HEADER_BUSINESS_PRIVATE_LIFETIMES.md).
+
+An existing-Auth account/loading key retires header instances on observed
+account/loading/sign-out/A-B-A changes. The new header-businesses/account query
+preserves the two owner/profile read vectors and setup predicate, consumes
+AbortSignal, rejects either read error/malformed result, masks inherited/
+pending/error/refetch/invalidated data and validates derived cache shape.
+Fresh mount/exact QueryState/data/alive witnesses guard all eight business/setup
+click and auxiliary-click callbacks. Generic error retry and idle-invalidated
+explicit refresh are exact-state/current-instance guarded. No false setup from
+failed reads. Existing public destinations and selected role/persona behavior
+are retained; this is NOT a fresh native session/role/tenant authority wrapper.
+
+FIRST focused50/50 in1file4.70s/tests2.85s,0fail/skip/cancel. Review added two
+direct setup-link retirement cases without changing the original50 assertions.
+FIRST added2/2 in2.04s/tests304ms, with50 intentionally filtered skips.
+52 distinct cases in TWO runs, NOT one52-case runtime pass. First and final
+normal full TypeScript exit0/no diagnostics; final check follows the additions.
+First/final four-file ESLint exit0,0errors/2any warnings (header1/hook1), NOT
+warning-free/pre-existing-only. FIRST new parsed-YAML group1/1 in96.7611ms.
+Checks are serialized through actual process exit. Production stayed unchanged
+after50; the old50 assertions stayed intact, and the new2 did not change after
+their selected pass. No runtime/test/type/lint/SQL alternate.
+
+New unconditional2min single-worker CI follows Parts Operations; six jobs,
+25min unit/native and15min OCR, quarantine/native/realOCR/Docker unchanged.
+Source/test/CI independent reviews clear; static scope confirms70 Link vectors,
+13 role predicate trees, MOBILE_SECTIONS tree and12 selected declarations/
+callbacks match. No whole-header LF or blanket Auth/persona lifetime claim.
+Preparation alternatives CONSUMED: test-reader smaller exact ranges after
+aggregate clipping; structural AST comparison after printer-only differences;
+same official OpenAI fetch-tool October9 page after changelog404. No old stopped
+reader resumed. Initial automation read-only snapshot preceded official search/
+fetch (preparation-order deviation); successful fetch preceded any update.
+
+IMPORTANT remaining A02 source finding: unchanged
+`src/hooks/use-user-notifications.ts` uses an account-unscoped shared key with
+30s stale/60s refetch; A05 does NOT repair/accept inherited header notification
+counts. No live exploit was performed. Next bounded independent lane is this
+A02 account/read/callback cache boundary, then A07 Notes persistence. This is
+remaining work within the existing16 IDs, not repeat implementation of the
+completed workspace-provider continuity or a scope reduction/renumbering.
+
+No server/Auth/role/RLS/permission/writer/SQL/migration/grant/generated/dependency/
+Storage/hosted/Buddy/366 change, real customer/API read, notification action or
+financial/stock write. gc0 is not active global cache erasure; abort is not
+server write cancellation; paired reads are not a transaction snapshot.
+A05 is locally implemented/tested, NOT real-role/API/device verified, owner
+accepted, main ready or live. All18+N1–N3/47/12/5/2 remain.
+
+NO PUSH/cancel/unchanged diagnostics while published577c unit117292126712
+terminal state is UNKNOWN. CodeReview/Auth-source/manual-label/final-pin/hosting/
+recovery/A12 policy/prior bulk/audit-DIFF/wildcard/Markdown stops and consumed
+alternatives persist; no repeated unchanged owner ask/notice. Prior review stops
+are not closed by new bounded review. Native authority/whole recovery/compatible
+atomic stock/hosting/device/owner/main/live gates and missed Day2 milestones
+remain.22October21:00Manila remains at risk, no supported full-scope forecast.
+
+**Prior Parts Operations LOCAL A03/A06 client candidate, not published.**
 Recorded 18 October 2026; parent29cfd1326c8fa011de1ecec25a0e533767ba0ae4,
 containing implementation subject `Scope Parts Operations reads and order-line drafts`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

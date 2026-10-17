@@ -1,5 +1,4 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
@@ -22,7 +21,6 @@ import {
   Inbox,
   Building2,
   CreditCard,
-  
   Megaphone,
   ShieldCheck,
   QrCode,
@@ -36,7 +34,7 @@ import {
 import { useAuth, type SellerType, type AppRole } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand-logo";
-import { supabase } from "@/integrations/supabase/client";
+import { useHeaderBusinesses } from "@/hooks/use-header-businesses";
 import { useUserNotifications } from "@/hooks/use-user-notifications";
 
 import {
@@ -46,7 +44,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
@@ -90,9 +95,7 @@ const MOBILE_SECTIONS: MobileSection[] = [
     label: "Rides & travel",
     tone: "border-violet-300 bg-violet-100 dark:border-violet-500/40 dark:bg-violet-500/15",
     summaryTone: "bg-violet-100 dark:bg-violet-500/25 text-violet-800 dark:text-violet-200",
-    links: [
-      { to: "/rides", label: "Find a ride" },
-    ],
+    links: [{ to: "/rides", label: "Find a ride" }],
   },
   {
     id: "shop-manager",
@@ -155,6 +158,11 @@ const ROLE_SIM_OPTIONS: { value: AppRole; label: string }[] = [
 ];
 
 export function SiteHeader() {
+  const { user, loading } = useAuth();
+  return <SiteHeaderContent key={JSON.stringify([user?.id ?? null, loading])} />;
+}
+
+function SiteHeaderContent() {
   const {
     user,
     loading,
@@ -210,9 +218,14 @@ export function SiteHeader() {
     navigate({ to: "/" });
   };
 
-
-  const { list: myBusinesses, setup: businessSetup } = useMyBusinesses(user?.id);
-
+  const {
+    list: myBusinesses,
+    setup: businessSetup,
+    status: businessStatus,
+    canRetry: canRetryBusinesses,
+    retry: retryBusinesses,
+    guardNavigation: guardBusinessNavigation,
+  } = useHeaderBusinesses(user?.id, loading);
 
   return (
     <header className="w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -239,6 +252,8 @@ export function SiteHeader() {
                 <Link
                   to="/dashboard/business/$businessId"
                   params={{ businessId: myBusinesses[0].id }}
+                  onClick={guardBusinessNavigation}
+                  onAuxClick={guardBusinessNavigation}
                   className="font-medium text-foreground hover:underline"
                 >
                   {profileName}
@@ -251,6 +266,8 @@ export function SiteHeader() {
                   to="/businesses/submit"
                   className="ml-2 inline-flex items-center gap-1 rounded-full border border-amber-500/60 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
                   title="Finish setting up your business"
+                  onClick={guardBusinessNavigation}
+                  onAuxClick={guardBusinessNavigation}
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Setup pending
                 </Link>
@@ -405,86 +422,103 @@ export function SiteHeader() {
             </Button>
           )}
 
-
-          {user && !loading && realIsAdmin && (() => {
-            const activeRolePersona = ROLE_SIM_OPTIONS.find(
-              (o) => (simulatedRoles ?? []).includes(o.value),
-            );
-            const activeSellerPersona = simulatedSellerType
-              ? SELLER_VIEW_OPTIONS.find((o) => o.value === simulatedSellerType)
-              : null;
-            const label = activeRolePersona?.label
-              ?? activeSellerPersona?.label
-              ?? `${SELLER_VIEW_OPTIONS.find((o) => o.value === effectiveSellerType)?.label ?? effectiveSellerType}`;
-            const setSellerPersona = (v: SellerType) => {
-              setSimulatedRoles(null);
-              setSimulatedSellerType(v === realSellerType ? null : v);
-            };
-            const setRolePersona = (v: AppRole) => {
-              setSimulatedSellerType(null);
-              setSimulatedRoles([v]);
-            };
-            return (
-              <div className="hidden md:inline-flex items-center gap-1">
-                {personaActive && (
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    onClick={handleResetPersona}
-                    className="gap-1.5"
-                    title="Clear persona and refetch all data as real admin"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                    Reset
-                  </Button>
-                )}
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="outline" size="sm" className="gap-2" title="Preview app as any persona (UI only)">
-                      <Eye className="h-4 w-4" />
-                      <span className="hidden md:inline">View as: {label}</span>
+          {user &&
+            !loading &&
+            realIsAdmin &&
+            (() => {
+              const activeRolePersona = ROLE_SIM_OPTIONS.find((o) =>
+                (simulatedRoles ?? []).includes(o.value),
+              );
+              const activeSellerPersona = simulatedSellerType
+                ? SELLER_VIEW_OPTIONS.find((o) => o.value === simulatedSellerType)
+                : null;
+              const label =
+                activeRolePersona?.label ??
+                activeSellerPersona?.label ??
+                `${SELLER_VIEW_OPTIONS.find((o) => o.value === effectiveSellerType)?.label ?? effectiveSellerType}`;
+              const setSellerPersona = (v: SellerType) => {
+                setSimulatedRoles(null);
+                setSimulatedSellerType(v === realSellerType ? null : v);
+              };
+              const setRolePersona = (v: AppRole) => {
+                setSimulatedSellerType(null);
+                setSimulatedRoles([v]);
+              };
+              return (
+                <div className="hidden md:inline-flex items-center gap-1">
+                  {personaActive && (
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={handleResetPersona}
+                      className="gap-1.5"
+                      title="Clear persona and refetch all data as real admin"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      Reset
                     </Button>
-                  </DropdownMenuTrigger>
+                  )}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="gap-2"
+                        title="Preview app as any persona (UI only)"
+                      >
+                        <Eye className="h-4 w-4" />
+                        <span className="hidden md:inline">View as: {label}</span>
+                      </Button>
+                    </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end" className="w-64 max-h-[70vh] overflow-y-auto">
-                  <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    Seller personas
-                  </div>
-                  {SELLER_VIEW_OPTIONS.map((o) => {
-                    const active = !activeRolePersona && effectiveSellerType === o.value;
-                    return (
-                      <DropdownMenuItem key={`s-${o.value}`} onClick={() => setSellerPersona(o.value)}>
-                        {active ? "✓ " : "  "}{o.label}
+                    <DropdownMenuContent align="end" className="w-64 max-h-[70vh] overflow-y-auto">
+                      <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Seller personas
+                      </div>
+                      {SELLER_VIEW_OPTIONS.map((o) => {
+                        const active = !activeRolePersona && effectiveSellerType === o.value;
+                        return (
+                          <DropdownMenuItem
+                            key={`s-${o.value}`}
+                            onClick={() => setSellerPersona(o.value)}
+                          >
+                            {active ? "✓ " : "  "}
+                            {o.label}
+                          </DropdownMenuItem>
+                        );
+                      })}
+                      <DropdownMenuSeparator />
+                      <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Role personas
+                      </div>
+                      {ROLE_SIM_OPTIONS.map((o) => {
+                        const active =
+                          (simulatedRoles ?? []).includes(o.value) &&
+                          (simulatedRoles ?? []).length === 1;
+                        return (
+                          <DropdownMenuItem
+                            key={`r-${o.value}`}
+                            onClick={() => setRolePersona(o.value)}
+                          >
+                            {active ? "✓ " : "  "}
+                            {o.label}
+                          </DropdownMenuItem>
+                        );
+                      })}
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={handleResetPersona}>
+                        Reset to my real admin account
                       </DropdownMenuItem>
-                    );
-                  })}
-                  <DropdownMenuSeparator />
-                  <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    Role personas
-                  </div>
-                  {ROLE_SIM_OPTIONS.map((o) => {
-                    const active = (simulatedRoles ?? []).includes(o.value) && (simulatedRoles ?? []).length === 1;
-                    return (
-                      <DropdownMenuItem key={`r-${o.value}`} onClick={() => setRolePersona(o.value)}>
-                        {active ? "✓ " : "  "}{o.label}
-                      </DropdownMenuItem>
-                    );
-                  })}
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleResetPersona}>
-                    Reset to my real admin account
-                  </DropdownMenuItem>
-                  <div className="px-2 py-1 text-[10px] text-muted-foreground">
-                    Effective roles: {effectiveRoles.join(", ") || "none"}
-                    <br />
-                    Real roles: {realRoles.join(", ") || "none"}
-                  </div>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              </div>
-            );
-
-          })()}
+                      <div className="px-2 py-1 text-[10px] text-muted-foreground">
+                        Effective roles: {effectiveRoles.join(", ") || "none"}
+                        <br />
+                        Real roles: {realRoles.join(", ") || "none"}
+                      </div>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              );
+            })()}
 
           {authError ? (
             (() => {
@@ -492,10 +526,10 @@ export function SiteHeader() {
               const label = needsLogin
                 ? "Please sign in again"
                 : authError === "refresh_failed"
-                ? "Session expired"
-                : authError === "safety_timeout"
-                ? "Sign-in stalled"
-                : "Sign-in failed";
+                  ? "Session expired"
+                  : authError === "safety_timeout"
+                    ? "Sign-in stalled"
+                    : "Sign-in failed";
               return (
                 <div
                   className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-1.5 text-destructive"
@@ -554,6 +588,21 @@ export function SiteHeader() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">
+                {businessStatus === "loading" && (
+                  <div role="status" className="px-2 py-1 text-xs text-muted-foreground">
+                    Loading businesses…
+                    {canRetryBusinesses && (
+                      <Button variant="ghost" size="sm" onClick={retryBusinesses}>
+                        Refresh businesses
+                      </Button>
+                    )}
+                  </div>
+                )}
+                {businessStatus === "error" && (
+                  <Button variant="ghost" size="sm" onClick={retryBusinesses}>
+                    Business links unavailable. Retry
+                  </Button>
+                )}
                 {(myBusinesses.length > 0 || businessSetup.needed) && (
                   <>
                     <div className="px-2 pb-1 pt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -566,6 +615,8 @@ export function SiteHeader() {
                             <Link
                               to="/dashboard/business/$businessId"
                               params={{ businessId: b.id }}
+                              onClick={guardBusinessNavigation}
+                              onAuxClick={guardBusinessNavigation}
                               className="flex items-center gap-2"
                             >
                               <Building2 className="h-4 w-4 text-primary" />
@@ -576,6 +627,8 @@ export function SiteHeader() {
                             <Link
                               to="/dashboard/business/$businessId/billing"
                               params={{ businessId: b.id }}
+                              onClick={guardBusinessNavigation}
+                              onAuxClick={guardBusinessNavigation}
                               aria-label="Billing & plan"
                               title="Billing & plan"
                             >
@@ -590,6 +643,8 @@ export function SiteHeader() {
                         <DropdownMenuItem asChild>
                           <Link
                             to="/businesses/submit"
+                            onClick={guardBusinessNavigation}
+                            onAuxClick={guardBusinessNavigation}
                             className="flex items-start gap-2 rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-2 text-amber-800 hover:bg-amber-500/20 dark:text-amber-200"
                           >
                             <Plus className="mt-0.5 h-4 w-4 shrink-0" />
@@ -763,7 +818,6 @@ export function SiteHeader() {
                   <LogOut className="mr-2 h-4 w-4" />
                   Sign out
                 </DropdownMenuItem>
-
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
@@ -785,19 +839,16 @@ export function SiteHeader() {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-9 w-9"
-                aria-label="Open menu"
-              >
+              <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[88vw] max-w-sm p-0 flex flex-col">
               <VisuallyHidden>
                 <SheetTitle>365 MotorSales navigation</SheetTitle>
-                <SheetDescription>Main site menu with browse, marketplace, and account links.</SheetDescription>
+                <SheetDescription>
+                  Main site menu with browse, marketplace, and account links.
+                </SheetDescription>
               </VisuallyHidden>
               <div className="flex items-center justify-between border-b border-border px-4 py-3">
                 <div className="flex items-center gap-2">
@@ -830,9 +881,14 @@ export function SiteHeader() {
                   </Link>
                 </SheetClose>
 
-
-                <details open className="group/sec rounded-lg border overflow-hidden border-sky-300 bg-sky-100 dark:border-sky-500/40 dark:bg-sky-500/15 px-2 py-1.5">
-                  <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-sky-100 dark:bg-sky-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-200 shadow-sm">Browse<ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" /></summary>
+                <details
+                  open
+                  className="group/sec rounded-lg border overflow-hidden border-sky-300 bg-sky-100 dark:border-sky-500/40 dark:bg-sky-500/15 px-2 py-1.5"
+                >
+                  <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-sky-100 dark:bg-sky-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-200 shadow-sm">
+                    Browse
+                    <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" />
+                  </summary>
                   <div className="flex flex-col gap-0.5">
                     {NAV.map((n) => (
                       <SheetClose asChild key={n.category}>
@@ -887,12 +943,32 @@ export function SiteHeader() {
                   </details>
                 ))}
 
-
                 {user && (
                   <>
+                    {businessStatus === "loading" && (
+                      <div role="status" className="px-2 py-1 text-xs text-muted-foreground">
+                        Loading businesses…
+                        {canRetryBusinesses && (
+                          <Button variant="ghost" size="sm" onClick={retryBusinesses}>
+                            Refresh businesses
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                    {businessStatus === "error" && (
+                      <Button variant="ghost" size="sm" onClick={retryBusinesses}>
+                        Business links unavailable. Retry
+                      </Button>
+                    )}
                     {(myBusinesses.length > 0 || businessSetup.needed) && (
-                      <details open className="group/sec rounded-lg border overflow-hidden border-amber-300 bg-amber-100 dark:border-amber-500/40 dark:bg-amber-500/15 px-2 py-1.5">
-                        <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-amber-100 dark:bg-amber-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200 shadow-sm">My businesses<ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" /></summary>
+                      <details
+                        open
+                        className="group/sec rounded-lg border overflow-hidden border-amber-300 bg-amber-100 dark:border-amber-500/40 dark:bg-amber-500/15 px-2 py-1.5"
+                      >
+                        <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-amber-100 dark:bg-amber-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200 shadow-sm">
+                          My businesses
+                          <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" />
+                        </summary>
                         <div className="flex flex-col gap-0.5">
                           {myBusinesses.map((b) => (
                             <div key={b.id} className="flex items-center gap-1 px-1">
@@ -900,6 +976,8 @@ export function SiteHeader() {
                                 <Link
                                   to="/dashboard/business/$businessId"
                                   params={{ businessId: b.id }}
+                                  onClick={guardBusinessNavigation}
+                                  onAuxClick={guardBusinessNavigation}
                                   className="flex-1 flex items-center gap-2 rounded-md px-2 py-2.5 text-sm font-medium hover:bg-background/60"
                                 >
                                   <Building2 className="h-4 w-4 text-amber-600 dark:text-amber-400" />
@@ -910,6 +988,8 @@ export function SiteHeader() {
                                 <Link
                                   to="/dashboard/business/$businessId/billing"
                                   params={{ businessId: b.id }}
+                                  onClick={guardBusinessNavigation}
+                                  onAuxClick={guardBusinessNavigation}
                                   aria-label="Billing & plan"
                                   className="rounded-md p-2 hover:bg-background/60"
                                 >
@@ -923,6 +1003,8 @@ export function SiteHeader() {
                               <SheetClose asChild>
                                 <Link
                                   to="/businesses/submit"
+                                  onClick={guardBusinessNavigation}
+                                  onAuxClick={guardBusinessNavigation}
                                   className="flex items-start gap-2 rounded-md border border-amber-500/50 bg-amber-500/20 px-3 py-3 text-sm font-medium text-amber-800 hover:bg-amber-500/30 dark:text-amber-200"
                                 >
                                   <Plus className="mt-0.5 h-4 w-4 shrink-0" />
@@ -940,41 +1022,75 @@ export function SiteHeader() {
                         </div>
                       </details>
                     )}
-                    <details open className="group/sec rounded-lg border overflow-hidden border-violet-300 bg-violet-100 dark:border-violet-500/40 dark:bg-violet-500/15 px-2 py-1.5">
-                      <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-violet-100 dark:bg-violet-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-violet-800 dark:text-violet-200 shadow-sm">Account<ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" /></summary>
+                    <details
+                      open
+                      className="group/sec rounded-lg border overflow-hidden border-violet-300 bg-violet-100 dark:border-violet-500/40 dark:bg-violet-500/15 px-2 py-1.5"
+                    >
+                      <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-violet-100 dark:bg-violet-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-violet-800 dark:text-violet-200 shadow-sm">
+                        Account
+                        <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" />
+                      </summary>
                       <div className="flex flex-col gap-0.5">
                         <SheetClose asChild>
-                          <Link to="/dashboard" className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60">
+                          <Link
+                            to="/dashboard"
+                            className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60"
+                          >
                             My listings
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link to="/dashboard/favorites" className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60">
+                          <Link
+                            to="/dashboard/favorites"
+                            className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60"
+                          >
                             Favorites
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link to="/dashboard/messages" className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60">
+                          <Link
+                            to="/dashboard/messages"
+                            className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60"
+                          >
                             Messages
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link to="/dashboard/billing" className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60">
+                          <Link
+                            to="/dashboard/billing"
+                            className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60"
+                          >
                             Billing
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link to="/dashboard/profile" className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60">
+                          <Link
+                            to="/dashboard/profile"
+                            className="rounded-md px-3 py-2.5 text-sm font-medium hover:bg-background/60"
+                          >
                             Profile
                           </Link>
                         </SheetClose>
                       </div>
                     </details>
                     {isStaff && (
-                      <details open className="group/sec rounded-lg border overflow-hidden border-rose-300 bg-rose-100 dark:border-rose-500/40 dark:bg-rose-500/15 px-2 py-1.5">
-                        <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-rose-100 dark:bg-rose-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-200 shadow-sm">{isAdmin ? "365 Staff" : isAdvertising ? "Partner / Advertising" : isModerator ? "Moderation" : isSupport ? "Support" : "Sales Rep"}<ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" /></summary>
+                      <details
+                        open
+                        className="group/sec rounded-lg border overflow-hidden border-rose-300 bg-rose-100 dark:border-rose-500/40 dark:bg-rose-500/15 px-2 py-1.5"
+                      >
+                        <summary className="sticky top-0 z-10 -mx-2 -mt-1.5 mb-1 flex cursor-pointer list-none items-center justify-between rounded-t-lg bg-rose-100 dark:bg-rose-500/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-200 shadow-sm">
+                          {isAdmin
+                            ? "365 Staff"
+                            : isAdvertising
+                              ? "Partner / Advertising"
+                              : isModerator
+                                ? "Moderation"
+                                : isSupport
+                                  ? "Support"
+                                  : "Sales Rep"}
+                          <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/sec:rotate-180" />
+                        </summary>
                         <div className="flex flex-col gap-0.5">
-
                           {(isSales || isAdvertising || isAdmin) && (
                             <SheetClose asChild>
                               <Link
@@ -982,7 +1098,9 @@ export function SiteHeader() {
                                 className="flex items-center gap-2 rounded-md bg-primary px-3 py-3 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90"
                               >
                                 <LayoutDashboard className="h-4 w-4" /> Partner Hub
-                                <span className="ml-auto text-[10px] font-medium opacity-80">All-in-one</span>
+                                <span className="ml-auto text-[10px] font-medium opacity-80">
+                                  All-in-one
+                                </span>
                               </Link>
                             </SheetClose>
                           )}
@@ -1066,8 +1184,6 @@ export function SiteHeader() {
                         </div>
                       </details>
                     )}
-
-
                   </>
                 )}
               </div>
@@ -1091,7 +1207,6 @@ export function SiteHeader() {
                       <LogOut className="h-4 w-4" /> Sign out
                     </Button>
                   </>
-
                 ) : (
                   <div className="grid grid-cols-2 gap-2">
                     <SheetClose asChild>
@@ -1117,70 +1232,4 @@ export function SiteHeader() {
       </div>
     </header>
   );
-}
-
-type MyBiz = { id: string; name: string; type_slug: string | null };
-type BusinessSetup = {
-  needed: boolean;
-  kind: string | null;
-  kindLabel: string | null;
-  name: string | null;
-};
-
-function kindToLabel(k: string | null): string | null {
-  if (!k) return null;
-  return k
-    .split(/[-_\s]+/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-}
-
-function useMyBusinesses(userId?: string): { list: MyBiz[]; setup: BusinessSetup } {
-  const [list, setList] = useState<MyBiz[]>([]);
-  const [setup, setSetup] = useState<BusinessSetup>({
-    needed: false,
-    kind: null,
-    kindLabel: null,
-    name: null,
-  });
-  useEffect(() => {
-    if (!userId) {
-      setList([]);
-      setSetup({ needed: false, kind: null, kindLabel: null, name: null });
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      const [{ data: biz }, { data: prof }] = await Promise.all([
-        supabase
-          .from("businesses")
-          .select("id,name,type_slug,status")
-          .eq("owner_id", userId)
-          .in("status", ["active", "pending", "hidden"])
-          .order("created_at", { ascending: false })
-          .limit(6),
-        (supabase as any)
-          .from("profiles")
-          .select("seller_type, business_kind, business_name")
-          .eq("id", userId)
-          .maybeSingle(),
-      ]);
-      if (cancelled) return;
-      const rows = (biz ?? []) as MyBiz[];
-      setList(rows);
-      const sellerType = (prof as any)?.seller_type as string | undefined;
-      const kind = ((prof as any)?.business_kind as string | null) ?? null;
-      const bname = ((prof as any)?.business_name as string | null) ?? null;
-      setSetup({
-        needed: sellerType === "business" && rows.length === 0,
-        kind,
-        kindLabel: kindToLabel(kind),
-        name: bname,
-      });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [userId]);
-  return { list, setup };
 }

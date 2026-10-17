@@ -297,6 +297,10 @@ jobs:
         timeout-minutes: 2
         run: npx vitest run 'src/routes/dashboard.business.$businessId.parts-operations.private-lifetimes.test.tsx' 'src/routes/dashboard.business.$businessId.parts-operations.dialog-lifetimes.test.tsx' --maxWorkers=1
 
+      - name: Header business private lifetimes (synthetic client, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/components/site-header.private-lifetimes.test.tsx --maxWorkers=1
+
       - name: Retail lead assignment caller and private lifetimes (never quarantined)
         run: npx vitest run src/lib/leads.functions.test.ts 'src/routes/dashboard.team.leads_.$id.test.tsx' --maxWorkers=1
 
