@@ -12,6 +12,85 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
+**Pending signup client privacy guard is local, not published.** Source review
+after the owner login found legacy pending profile application lacked an email
+binding; the modern path also admitted missing/blank identities. Both now share
+an early non-empty own-data email guard, preserving unmatched stash bytes and
+ordinary roles/welcome behavior. First focused synthetic74/74 in37.46s and
+changed CI wiring4/4 in107.6619ms pass, no failed runtime/alternative. A new
+mandatory single-worker step uses existing OCR runner headroom; no gate/timeout/
+quarantine weakening. [Exact scope and evidence](evidence/PENDING_SIGNUP_ACCOUNT_BINDING.md).
+Local implementation subject: `Bind pending signup details to the signed-in account`.
+Same draft PR68 remains at published577c; no push while its unit completion is
+unknown and diagnostic retrieval is STOPPED. No hosted/profile/email/permission/
+schema/migration/live action, native-authority acceptance or scope reduction.
+Actual validation and the local commit checkpoint are recorded in the evidence;
+pending results do not count as passes. This bounded privacy repair does not
+recover the missed Day2 authority/recovery/atomic-stock milestones or support a
+full-scope22 October forecast; all18+N1–N3 and release gates remain open.
+
+Related changed-hook auth recovery passes5/5 in five files25.22s; full normal
+TypeScript exits0/no diagnostics. Source reconstruction proves only the new
+legacy import/guard changed; seven exact LF source pins are in the evidence.
+Independent14-file review is clear. Initial lint9 changed CRLF-only errors used
+ONE mechanical LF-only correction with unchanged LF hashes; same six-file lint
+now0errors/0warnings,19 old problems elsewhere retained under existing policy.
+Lint alternative CONSUMED; recurrence stops that affected action for new
+cause/configuration/direction, no second guessed repair. No runtime alternative.
+An atomic final-doc patch anchor mismatch changed no file; ONE observed-line
+correction consumed that edit alternative, with recurrence likewise STOP.
+No unchanged focused74/auth5/stock12/old CI3 or whole-Windows rerun.
+
+**Owner-completed login UI verified (17 October, 20:58 Asia/Manila).** The human
+reports `logged in`, changing the QA browser-access stop condition. Existing
+tab5 binds successfully to the signed-in `/dashboard`; My listings, two Demo
+listings and the existing Test Tow Company workspace link are visible. A read-only
+menu expansion exposes Admin dashboard navigation. This verifies dashboard UI
+access only, not an effective admin grant, original-human server/fresh-session
+authority, dedicated QA identity or least-privilege native shop membership. The
+public-business workspace link is owner-based navigation, not native membership;
+no business/CRM/customer list was opened to infer permission. No account/profile/
+permission/Terms/Auth setting/financial/stock changes or forms were submitted.
+Do not re-ask for email nomination, credentials or the already completed login.
+Read-only checks may resume on this available session; write tests still require
+verified scoped synthetic pilot membership/data and ordinary native permission.
+Code Review/hosting/Auth-upstream stops are unaffected by this 365 login. These
+local notes join the next implementation without a CI-canceling docs-only push.
+
+**Manual adjustment is published; new-head diagnostic retrieval STOPPED.**
+Source `577c4610befe9246c1ccca0b2c8bfaf6042e2f97` is published in the same draft
+PR68/[comment6228811421](https://github.com/Hunting-Fishing/motorsales365/pull/68#issuecomment-6228811421).
+Exact canonical remote/head/full prior64,364-character body/title/non-main base/
+draft/main and comment read-back are preserved. Own run38997161890 status verifies
+build117292126570/type117292126426/OCR117292126607/lint117292126534/native117292126541
+PASS; unit117292126712 was still running at the last permitted status read.
+Preview117292129196 status success only; production/migrations/Supabase Preview
+status skipped. No native/build/OCR/Preview log or new Linux12/marker/asset/upload
+evidence is claimed from status alone, and parent passes are not inherited.
+
+At03:06UTC/11:06 Manila, initial Code Review discovery had ended before returning
+a signed-in session. ONE same-tool alternative returned exact-head status, but
+subsequent native/OCR/build/Preview log reads all hit the identical pre-session
+failure. Diagnostic retrieval is STOPPED; the alternative is consumed, no CLI/
+dashboard fallback or repeated unchanged tool calls. Owner notified once: restore
+the Code Review connection/new authenticated access or provide newly permitted
+diagnostic evidence. This blocks own-head log/unit acceptance and promotion,
+not independent source work;22 October risk remains. Unit is not canceled.
+
+Independent current-object read-back: COMPLETE PR merge
+4f705da169a57cb40013ba50e0950c3177f07b1a has exact577c head as parent and tree
+651b2fc8521b6743e359ff3e3111810e708e9acd equal to the candidate,2,621 current
+objects0missing. This is not history/full recovery. Workers117292169964/
+cdc481fb-81e8-457e-baa1-350d9600f197 status fails without newly verified cause;
+old hosting STOP is unchanged, not new remediation authority. No migration/
+deployment/live change. These local read-back notes join the next implementation,
+not a docs-only push while unit may be running.
+
+Existing follow-up checkpoint was updated in place and read back exactly; id,
+name, active schedule, thread, creation time and protected policy prefix/suffix
+are preserved. The new diagnostic stop and unchanged QA/Auth/hosting stops carry
+forward; no duplicate follow-up or release/authority waiver.
+
 **Private manual adjustment source passes its first isolated run.** New private
 INVOKER candidate pairs one exact stock delta with one caller-ID movement, CAS/
 bindings, mixed-hold/counter-MAX floors and full row acknowledgments. Root first
@@ -40,7 +119,33 @@ controlled recipient nomination is not requested again. This delays QA/native
 pilot acceptance, not independent repository work. No unchanged UI retry or
 alternate account-creation mechanism; local stop note joins next implementation.
 
-**Owner-authorized scanner repair/capture is published.** Current integrated head
+**Human-authorized QA account alternatives, 17 October (new direction).** Owner
+asks to use an existing account, create one through Supabase, or remove email
+confirmation for today's testing. Browser inventory now exposes the existing
+365 signup and signed-in Supabase organization dashboard, changing the prior
+no-browser condition. Signup fields/Terms are preserved. A separate login-tab
+attempt times out; ONE read-only inventory check shows no new login tab, so an
+existing365 session is not verified. Existing Supabase tab observation succeeds,
+but navigation to the sole365 project Auth/users page times out; ONE bound-tab
+read-only URL/DOM alternative also times out on Page.getFrameTree. This dedicated
+user UI action is STOPPED again, with its one safe alternative consumed. No
+account/confirmation setting/session/login/contact/Terms/mail/API/SQL/grant
+mutation occurred; no user records or credentials were read. No unchanged UI
+retry or new account mechanism. Owner notified once: sign into the already
+designated dedicated QA account in365/reconnect browser control; do not send
+credentials in chat. A personal/company/staff login is not substituted: retained
+legacy pending-signup application lacks the newer helper's email-match guard,
+so such a session is not demonstrably read-only. Single-user preconfirmation is
+supported by official Auth admin guidance, but no such user was created or
+confirmed and the shared confirmation policy stays unchanged. Auth-only user is
+not native pilot-shop membership; trusted least-privilege binding and independent
+authority remain acceptance gates. This delays QA access, not independent source
+work;22 October remains at risk. New human direction authorizes these account
+alternatives only, not paused Auth-upstream recovery or other stopped actions.
+Latest stop recorded at03:25UTC/11:25 Manila; browser availability was transient,
+not a verified completed account/login. No same-state scheduled UI retry.
+
+**Retained owner-authorized scanner repair/capture checkpoint.** Parent source
 `01406e1dd1c176ccc5e375918e383767352b6310`, same draft PR68,
 [evidence comment6228023389](https://github.com/Hunting-Fishing/motorsales365/pull/68#issuecomment-6228023389).
 Exact remote/head/body/title/non-main base/draft/main read-back is preserved.
@@ -734,15 +839,16 @@ unapproved smaller MVP, feature disablement counted as completion or date guaran
    transaction coverage and normal timeouts/quarantine. No Docker, paid resources,
    customer outreach, destructive repair or unreviewed production experiments.
 
-| Stopped/dependent action               | Observed result / alternate budget                                                                                                                                                                                                                                        | Resume condition                                                                                                                                                                            |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dedicated QA signup UI control         | Owner asks to finish signup. Existing-tab binding times out before input; ONE read-only inventory alternative returns no apps/browsers. STOP09:54 Manila; no account/credentials/Terms/submission/API mutation.                                                           | Owner reconnects/reopens signup or new browser access. Complete ordinary QA signup with private credential/contact/Terms/verification handoff; no existing identity reset or elevated role. |
-| Authenticated CRM browser acceptance   | Signup incomplete; one read-only direct-route alternative redirected to login. Alternate consumed; stop and notify in this consolidation handoff.                                                                                                                         | Owner completes dedicated QA login/Terms; verify session and native pilot membership without privilege escalation.                                                                          |
-| Cloudflare build remediation           | Published40fd9aee fails7461bcd9/check117078480110. Exact-head summary plus detail read returned no failure log/annotations; no safe evidence-based remediation alternative. STOPPED and owner notified, not retried.                                                      | Redacted current build error output or newly available permitted diagnostic evidence; then select one authorized safe alternative. No CLI/dashboard log fallback or unchanged redispatch.   |
-| Full baseline/replay acceptance        | 47 known failures; no new replay attempted here. Repeated unchanged replay is not an alternative.                                                                                                                                                                         | A specific source/catalog correction or new provenance evidence, with forward/recovery review; no destructive history repair.                                                               |
-| Selected stock catalog scanner/capture | Initial21/22 failed DISTINCT/FROM Boolean parsing; ONE test-only correction consumed, alternative21/22 fails SELECT syntax. STOP01:00UTC; no hosted query. Three unadmitted files stay local; independent frontier9/9 passes.                                             | Owner direction/new source/config/access changes condition for reviewed parser repair. No second guessed correction, unchanged rerun or another capture mechanism.                          |
-| Authorized catalog resumption          | Direct owner reply resumes targeted lexical repair: first16/16, then ONE successful actual read-only metadata capture. New artifact-validator7/8 limits-key error uses ONE correction, final8/8; no recapture or sourceSQL change. Prior stop/budget retained as history. | Selected capture is complete, no unchanged re-query. Current catalog/body/ACL/full-schema/compatible stock/authority/recovery adoption gates remain separate.                               |
-| Parent40fd9aee unit log retrieval      | Initial + one retry returned HTTP502; log read stopped. New completion status now verifies all six Actions success; no fresh parent count/runtime. Publication hold cleared without cancellation.                                                                         | Parent log need not be retried. Publish existing source and read its separate new-head native result under the same fail-fast rule; no CLI/dashboard fallback.                              |
+| Stopped/dependent action               | Observed result / alternate budget                                                                                                                                                                                                                                                              | Resume condition                                                                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Current577c exact-head CI diagnostics  | Initial discovery pre-session failure; ONE same-tool alternative returns own status. Native/OCR/build/Preview log reads recur with the identical pre-session failure. STOP03:06UTC/11:06 Manila; alternative consumed. Five required status passes/unit last running, no actual log acceptance. | Restored Code Review sign-in/new authenticated access or newly permitted diagnostic evidence. No unchanged retry, CLI/dashboard fallback or inherited pass. Unit must not be canceled.      |
+| Dedicated QA signup UI control         | Owner asks to finish signup. Existing-tab binding times out before input; ONE read-only inventory alternative returns no apps/browsers. STOP09:54 Manila; no account/credentials/Terms/submission/API mutation.                                                                                 | Owner reconnects/reopens signup or new browser access. Complete ordinary QA signup with private credential/contact/Terms/verification handoff; no existing identity reset or elevated role. |
+| Authenticated CRM browser acceptance   | Signup incomplete; one read-only direct-route alternative redirected to login. Alternate consumed; stop and notify in this consolidation handoff.                                                                                                                                               | Owner completes dedicated QA login/Terms; verify session and native pilot membership without privilege escalation.                                                                          |
+| Cloudflare build remediation           | Published40fd9aee fails7461bcd9/check117078480110. Exact-head summary plus detail read returned no failure log/annotations; no safe evidence-based remediation alternative. STOPPED and owner notified, not retried.                                                                            | Redacted current build error output or newly available permitted diagnostic evidence; then select one authorized safe alternative. No CLI/dashboard log fallback or unchanged redispatch.   |
+| Full baseline/replay acceptance        | 47 known failures; no new replay attempted here. Repeated unchanged replay is not an alternative.                                                                                                                                                                                               | A specific source/catalog correction or new provenance evidence, with forward/recovery review; no destructive history repair.                                                               |
+| Selected stock catalog scanner/capture | Initial21/22 failed DISTINCT/FROM Boolean parsing; ONE test-only correction consumed, alternative21/22 fails SELECT syntax. STOP01:00UTC; no hosted query. Three unadmitted files stay local; independent frontier9/9 passes.                                                                   | Owner direction/new source/config/access changes condition for reviewed parser repair. No second guessed correction, unchanged rerun or another capture mechanism.                          |
+| Authorized catalog resumption          | Direct owner reply resumes targeted lexical repair: first16/16, then ONE successful actual read-only metadata capture. New artifact-validator7/8 limits-key error uses ONE correction, final8/8; no recapture or sourceSQL change. Prior stop/budget retained as history.                       | Selected capture is complete, no unchanged re-query. Current catalog/body/ACL/full-schema/compatible stock/authority/recovery adoption gates remain separate.                               |
+| Parent40fd9aee unit log retrieval      | Initial + one retry returned HTTP502; log read stopped. New completion status now verifies all six Actions success; no fresh parent count/runtime. Publication hold cleared without cancellation.                                                                                               | Parent log need not be retried. Publish existing source and read its separate new-head native result under the same fail-fast rule; no CLI/dashboard fallback.                              |
 
 Unit log117174018596 at28295c10: initial HTTP502 plus ONE same-tool retry also502
 on2026-10-16T20:34UTC. Retrieval STOPPED and owner notified once. Do not repeat the

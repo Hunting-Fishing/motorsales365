@@ -5,6 +5,48 @@
 new-head checks go in its evidence comment. This is private/unapplied source,
 not an activated RPC, production fix or completed stock/CRM workflow.
 
+## Publication and exact-head diagnostic stop
+
+Published source577c4610befe9246c1ccca0b2c8bfaf6042e2f97, same draft PR68/
+[comment6228811421](https://github.com/Hunting-Fishing/motorsales365/pull/68#issuecomment-6228811421).
+Canonical remote/head/full prior64,364-character body/title/non-main base/draft/
+main/comment read-back is exact. Own38997161890 status verifies build117292126570,
+type117292126426, OCR117292126607, lint117292126534 and native117292126541 PASS;
+unit117292126712 last running. Preview117292129196 success is status only,
+production/migrations/Supabase Preview status skipped. These are not actual log
+or new Linux12/marker/asset/upload evidence and do not inherit parent acceptance.
+
+Initial Code Review discovery ended before returning a sign-in session. ONE
+same-tool alternative returned exact-head status; subsequent four log reads
+(native/OCR/build/Preview) repeated the identical pre-session error. Retrieval
+STOP03:06UTC/11:06 Manila; alternative consumed, owner notified once. Restore
+Code Review connection/new authenticated access or provide newly permitted
+diagnostic evidence before resumption. No CLI/dashboard fallback, unchanged
+retry or cancellation. New-head unit/log acceptance and release are blocked;
+independent repository work remains possible and22 October remains at risk.
+
+Independent COMPLETE current PR merge4f705da169a57cb40013ba50e0950c3177f07b1a has
+the exact577c head as parent and equals candidate tree
+651b2fc8521b6743e359ff3e3111810e708e9acd/2,621 current objects0missing. This is not
+historical/full recovery. Workers117292169964/buildcdc481fb-81e8-457e-baa1-350d9600f197
+fails without newly verified cause, existing hosting STOP unchanged. Migration/
+deployment impact remains none. Local read-back notes join next implementation,
+not a docs-only push while unit may be running.
+
+The existing follow-up checkpoint is updated/read back exactly in place, with
+identity/name/active schedule/thread/creation and protected policy prefix/suffix
+unchanged. Diagnostic STOP, QA UI stop and older Auth/hosting conditions persist;
+no duplicate automation or permission expansion.
+
+That QA UI-stop checkpoint is historical: the owner subsequently logged in and
+actual dashboard UI access was read back at20:58 Manila. The current board resumes
+selected read-only UI checks only; native pilot/least-privilege authority and
+write acceptance remain open. Code Review diagnostic/Auth-upstream/hosting stops
+are not resumed by that login. The independent local
+[pending-signup client guard](PENDING_SIGNUP_ACCOUNT_BINDING.md) does not alter
+this manual SQL, its tests, grants or published577c evidence. No unchanged manual
+12/12 or old CI3 rerun; publication remains held for unknown own-head unit.
+
 ## Named dependency and retained source
 
 The existing `adjustBusinessInventory` adapter at

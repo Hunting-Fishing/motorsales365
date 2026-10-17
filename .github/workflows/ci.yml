@@ -46,6 +46,9 @@ jobs:
       - name: Manual stock adjustment transaction candidate (memory-only, never quarantined)
         timeout-minutes: 2
         run: node --test --test-concurrency=1 scripts/parts-stock/manual-adjustment-candidate.test.mjs
+      - name: Pending signup account binding (synthetic client, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/lib/signup-pending-identity.test.ts src/__tests__/auth-pending-signup-account-binding.test.tsx --maxWorkers=1
       - run: npx playwright install --with-deps chromium
       - run: npm run test:receipt-ocr:browser
 

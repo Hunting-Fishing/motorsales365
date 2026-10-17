@@ -10,6 +10,50 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
+Local signup pending-account privacy guard: first synthetic74/74 in37.46s and
+changed wiring4/4 in107.6619ms, no failed runtime/alternative. Both client paths
+require non-empty matching own-data email before pending-profile I/O and keep
+unmatched stash unchanged. [Evidence](evidence/PENDING_SIGNUP_ACCOUNT_BINDING.md)
+records actual provider/modern execution with synthetic transport, compatibility,
+limits and actual validation. Implementation subject
+`Bind pending signup details to the signed-in account`; LOCAL ONLY, same draft
+PR68 target but published head stays577c/no push/cancellation. Roles/welcome/
+server/Auth/native/migrations/grants/live unchanged; no workflow ID or authority/
+release gate accepted. Owner login resumes selected read-only UI access only;
+Code Review/Auth-upstream/hosting stops and all18+N1–N3 remain.
+Actual related changed-hook auth recovery5/5 in five files25.22s and full normal
+TypeScript exit0/no diagnostics pass; evidence pins seven exact LF sources.
+Initial lint9 CRLF-only changed errors received ONE hash-preserving LF correction;
+final same six-file lint0errors/0warnings/19 pre-existing elsewhere. Lint alternative
+consumed; atomic final-doc anchor refusal likewise used ONE observed-line
+correction. Recurrence stops affected action, no second guessed repair; no failed
+runtime/SQL trial or runtime alternative.
+
+17Oct20:58 Manila owner-completed login has actual `/dashboard` UI read-back.
+Listings/test-business link and Admin navigation are visible; these are not
+effective admin/native shop membership, least-privilege QA identity or strict
+fresh-session authority. Selected QA access stop resumes for read-only checks,
+not profile/role/Terms/Auth/stock/financial mutations. No CRM/customer list or
+write form opened/submitted; trusted scoped native pilot and real-role/device/
+API acceptance remain open. Do not repeat email nomination or completed login
+asks. This365 login does not restore stopped Code Review/Auth-source/hosting.
+
+Manual candidate577c4610befe9246c1ccca0b2c8bfaf6042e2f97 is published/same draft
+PR68/[comment6228811421](https://github.com/Hunting-Fishing/motorsales365/pull/68#issuecomment-6228811421),
+exact full body/title/non-main base/draft/main/remote/comment preserved. Own
+38997161890 build/type/OCR/lint/native status PASS; unit117292126712 last running.
+Initial diagnostic discovery failed before sign-in; ONE same-tool status
+alternative succeeded, then native/OCR/build/Preview logs repeated the identical
+pre-session failure. STOP03:06UTC/11:06 Manila, alternative consumed, owner notified
+once; restored Code Review access/new permitted evidence required, no unchanged
+retry or CLI/dashboard fallback. Actual new Linux12/native/build/Preview evidence
+and unit acceptance remain open; no cancellation or parent-pass inheritance.
+COMPLETE merge4f705da1… has exact head parent/tree651b2fc8…/2,621 current objects
+0missing, not historical/full recovery. Preview status success only; production/
+migrations/Supabase Preview skipped. Workers117292169964 cause unverified/old
+hosting STOP unchanged. No workflow/grant/main/live acceptance or deployment.
+These local read-back notes join next implementation, not a docs-only push.
+
 P1/PA3/PA5/C3/N1/N2 receive a private manual stock/movement transaction candidate:
 FIRST12/12 isolated18.6174385s, no fail/skip/cancel/alternative; separate CI
 wiring3/3 in5671.3378ms, syntax/lint0/format/diff/reviews. Same PR68, subject

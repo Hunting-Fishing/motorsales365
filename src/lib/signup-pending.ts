@@ -10,6 +10,7 @@
 // stays in localStorage until the server confirms success.
 
 import { applyPendingSignupProfile, type PendingSignupPayload } from "./signup-pending.functions";
+import { matchesPendingSignupEmail } from "./signup-pending-identity";
 
 export const SIGNUP_PENDING_KEY = "signup.pending";
 
@@ -119,15 +120,14 @@ export async function applyPendingIfAny(
   opts: ApplyOptions = {},
 ): Promise<ApplyResult> {
   const uid = session?.user?.id ?? null;
-  const userEmail = (session?.user?.email ?? "").toLowerCase();
   if (!uid) return { ok: false, reason: "no_pending" };
 
   const pending = readPending();
   if (!pending) return { ok: false, reason: "no_pending" };
 
-  // Guard: only apply the stash to the account that filled the form.
-  const pendingEmail = (pending.email ?? pending.personal_email ?? "").toLowerCase();
-  if (pendingEmail && userEmail && pendingEmail !== userEmail) {
+  // Missing or malformed identities also fail closed. Preserve the stash and
+  // perform no pending-profile request for a different signed-in account.
+  if (!matchesPendingSignupEmail(pending, session?.user?.email)) {
     return { ok: false, reason: "email_mismatch" };
   }
 

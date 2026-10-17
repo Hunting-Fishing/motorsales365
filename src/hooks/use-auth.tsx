@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { sendTransactionalEmail } from "@/lib/email/send";
 import { applyPendingIfAny } from "@/lib/signup-pending";
+import { matchesPendingSignupEmail } from "@/lib/signup-pending-identity";
 import {
   beginActivityTracking,
   clearLastActive,
@@ -104,6 +105,10 @@ async function maybeApplyPendingSignup(user: User) {
       city?: string;
       is_business?: boolean;
     };
+
+    // Do not copy a leftover signup form into another account's profile. Keep
+    // missing/mismatched identities untouched for their intended account.
+    if (!matchesPendingSignupEmail(pending, user.email)) return;
 
     // Pull the current row so we don't clobber values the user already
     // corrected on their profile (e.g. a different personal_email).

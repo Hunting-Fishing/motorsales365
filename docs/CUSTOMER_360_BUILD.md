@@ -2,6 +2,18 @@
 
 ## Current delivery authority (17 October 2026)
 
+Owner login is visible at existing365 `/dashboard`, not proof of native shop
+membership. A source-review privacy defect in leftover signup details now has a
+local guard in both client appliers: first synthetic74/74 in37.46s/changed CI
+guard4/4 in107.6619ms, no failed runtime/alternative. Ordinary roles/welcome/
+server behavior is preserved; no CRM/customer list or write acceptance claimed.
+[Exact scope and validation](evidence/PENDING_SIGNUP_ACCOUNT_BINDING.md).
+Intended local subject `Bind pending signup details to the signed-in account`;
+same draft PR68 target, **unpublished**, no schema/grant/deployment change. The
+published577c unit outcome and stopped diagnostics must be resolved before push;
+native authority/API/private Storage/full recovery/device/owner/main/live and
+all18+N1–N3 remain open. This guard is not fresh-session/server authority.
+
 Private public-stock adjustment now pairs quantity and movement in one statement:
 FIRST12/12 isolated18.6174385s/separate CI guard3/3 in5671.3378ms, no failed SQL
 trial or alternative, lint0/syntax/reviews. Same PR68/subject

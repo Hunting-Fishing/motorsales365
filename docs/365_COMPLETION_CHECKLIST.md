@@ -42,6 +42,48 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-17)
 
+Local pending-signup privacy slice binds both real client application paths to
+non-empty matching own-data email before pending profile I/O. First synthetic
+74/74 in37.46s; updated YAML guard4/4 in107.6619ms; no runtime failure/alternative.
+[Exact evidence and limitations](evidence/PENDING_SIGNUP_ACCOUNT_BINDING.md).
+Implementation subject `Bind pending signup details to the signed-in account`, local
+only/same draft PR68 target, not published or deployed. New mandatory serialized
+gate uses OCR runner headroom without weaker timeouts/quarantine. Ordinary roles/
+welcome/refresh/server/migrations/grants remain unchanged. Actual validation and
+local commit checkpoint are recorded in the evidence; no native shop/authority/
+API/private Storage/device/owner/workflow/main/live acceptance follows. No push
+until published577c unit completion and permitted diagnostic access are known.
+Related changed-hook recovery5/5 in five files25.22s and full normal TypeScript
+exit0/no diagnostics now pass; exact LF pins/source reconstruction are recorded.
+Initial changed-line lint9 CRLF-only errors received ONE LF-only correction,
+same six-file lint now0errors/0warnings/19 pre-existing elsewhere. Lint and the
+one observed-line correction of an atomic rejected final-doc patch have consumed
+their alternatives; recurrence stops affected actions. No runtime alternative.
+
+Owner says `logged in`; actual17Oct20:58 Manila browser binds existing365
+`/dashboard` and reads listings/test-business navigation. The selected dashboard
+login/access stop is resumed for read-only checks, not repeated owner login asks.
+Admin navigation is visible but effective grant/native shop/dedicated QA identity/
+fresh authority are not verified. Public-business ownership link is not native
+membership. No CRM/customer list opened or account/profile/permission/Terms/Auth/
+financial/stock form submitted. Scoped native pilot membership and write-test
+data remain gates; unrelated Code Review/Auth-upstream/hosting stops persist.
+
+Published577c4610befe9246c1ccca0b2c8bfaf6042e2f97/same draft PR68/
+[comment6228811421](https://github.com/Hunting-Fishing/motorsales365/pull/68#issuecomment-6228811421),
+exact remote/full prior body/title/base/draft/main/comment preserved. Own
+run38997161890 status: build/type/OCR/lint/native PASS; unit117292126712 last
+running, no cancellation. Initial Code Review pre-session failure received ONE
+same-tool status alternative; subsequent four log reads hit the same failure.
+Diagnostic retrieval STOP03:06UTC/11:06 Manila, alternative consumed; restore
+Code Review sign-in/new access or permitted evidence, no CLI/dashboard fallback/
+unchanged retry. No Linux12/native markers/current build guards or Preview-upload
+evidence accepted from status alone. COMPLETE merge4f705da1… has exact head parent/
+candidate tree651b2fc8…/2,621 current objects0missing, not history recovery.
+Production/migrations/Supabase Preview status skipped; Preview status success
+not log verification. Workers117292169964 cause unverified/hosting STOP unchanged.
+Local notes join next implementation, not a unit-canceling docs-only push.
+
 Private manual adjustment pairs exact stock/movement with CAS/mixed-hold and
 counter-MAX floors: FIRST12/12 in18.6174385s, no fail/skip/cancel/alternative;
 separate CI guard3/3 in5671.3378ms, lint0/syntax/format/diff/reviews. Same PR68,

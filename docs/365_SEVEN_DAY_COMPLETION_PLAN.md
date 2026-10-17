@@ -2,6 +2,19 @@
 
 ## Consolidated execution baseline (17 October 2026)
 
+Owner-completed dashboard login removes the selected read-only UI access block,
+not the native-membership/authority or unrelated diagnostic/Auth-source/hosting
+stops. Source review exposed a pending-signup cross-account client handoff risk;
+local implementation now guards both appliers, first synthetic74/74 in37.46s and
+changed CI guard4/4 in107.6619ms, no runtime failure/alternative.
+[Exact validation and limits](evidence/PENDING_SIGNUP_ACCOUNT_BINDING.md).
+Intended subject `Bind pending signup details to the signed-in account`, local
+only/same draft PR68 target; no push while published577c unit completion is
+unknown. No schema/grant/live or workflow acceptance. This extra bounded privacy
+repair does not close Day2 native authority, complete recovery or compatible
+atomic-stock milestones. All18+N1–N3/policy/device/owner/main/live requirements
+remain;22 October21:00 is still at risk with no supported full-scope forecast.
+
 Day2 private manual-adjustment prerequisite passes FIRST12/12 isolated18.6174385s
 and separate wiring3/3 in5671.3378ms, no failed runtime/alternative, lint0/reviews.
 Same PR68/subject `Prepare private atomic manual stock adjustment`;

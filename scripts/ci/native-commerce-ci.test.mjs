@@ -332,3 +332,42 @@ test("manual stock memory candidate uses existing OCR runner headroom without we
   assert.equal(workflow.jobs.test["timeout-minutes"], 25);
   assert.equal(workflow.jobs["parts-rls"]["timeout-minutes"], 25);
 });
+
+test("pending signup binding stays mandatory and serialized ahead of real browser acceptance", () => {
+  const job = workflow.jobs["receipt-ocr-browser"];
+  const name = "Pending signup account binding (synthetic client, never quarantined)";
+  const command =
+    "npx vitest run src/lib/signup-pending-identity.test.ts src/__tests__/auth-pending-signup-account-binding.test.tsx --maxWorkers=1";
+  const allSteps = Object.values(workflow.jobs).flatMap((value) => value.steps);
+  assert.equal(allSteps.filter((step) => step.name === name).length, 1);
+  assert.equal(allSteps.filter((step) => step.run === command).length, 1);
+  const matches = job.steps.filter((step) => step.name === name);
+  assert.equal(matches.length, 1);
+  const [step] = matches;
+  assert.equal(step.run, command);
+  assert.equal(step.if, undefined);
+  assert.equal(step["continue-on-error"], undefined);
+  assert.equal(step["timeout-minutes"], 2);
+  assert.equal(job.if, undefined);
+  assert.equal(job["continue-on-error"], undefined);
+  const install = job.steps.findIndex((value) => value.run === "${{ env.NPM_CI }}");
+  const manual = job.steps.findIndex(
+    (value) =>
+      value.name ===
+      "Manual stock adjustment transaction candidate (memory-only, never quarantined)",
+  );
+  const browser = job.steps.findIndex(
+    (value) => value.run === "npx playwright install --with-deps chromium",
+  );
+  const ocr = job.steps.findIndex((value) => value.run === "npm run test:receipt-ocr:browser");
+  assert.ok(install >= 0 && manual > install);
+  assert.ok(job.steps.indexOf(step) > manual && browser > job.steps.indexOf(step));
+  assert.ok(ocr > browser);
+  for (const index of [browser, ocr]) {
+    assert.equal(job.steps[index].if, undefined);
+    assert.equal(job.steps[index]["continue-on-error"], undefined);
+  }
+  assert.equal(job["timeout-minutes"], 15);
+  assert.equal(workflow.jobs.test["timeout-minutes"], 25);
+  assert.equal(workflow.jobs["parts-rls"]["timeout-minutes"], 25);
+});
