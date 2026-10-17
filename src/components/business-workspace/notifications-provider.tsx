@@ -1,10 +1,26 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { getWorkspaceNotifications } from "@/lib/workspace-notifications.functions";
+import { useAuth } from "@/hooks/use-auth";
+import {
+  hasCurrentPrivateRead,
+  privateReadOptions,
+  usePrivateReadReady,
+  usePrivateScopeAlive,
+} from "@/hooks/use-private-read";
 
 type Counts = { tow: number; inquiries: number; bookings: number; messages: number; total: number };
 
@@ -21,12 +37,39 @@ type Ctx = {
       }
     | undefined;
   isLoading: boolean;
+  isReady: boolean;
+  isError: boolean;
+  status: "inactive" | "loading" | "error" | "refresh" | "ready";
+  isCurrent: () => boolean;
   refetch: () => void;
   requestBrowserPermission: () => void;
   browserPermission: NotificationPermission | "unsupported";
 };
 
 const WorkspaceNotificationsCtx = createContext<Ctx | null>(null);
+const EMPTY_COUNTS: Counts = { tow: 0, inquiries: 0, bookings: 0, messages: 0, total: 0 };
+
+function browserPermissionNow(): NotificationPermission | "unsupported" {
+  return typeof window === "undefined" ||
+    typeof Notification === "undefined" ||
+    !("Notification" in window)
+    ? "unsupported"
+    : Notification.permission;
+}
+
+function isNotificationData(value: unknown): value is NonNullable<Ctx["data"]> {
+  if (!value || typeof value !== "object") return false;
+  const data = value as NonNullable<Ctx["data"]>;
+  return (
+    (data.ownerId === null ||
+      (typeof data.ownerId === "string" && data.ownerId.trim().length > 0)) &&
+    [data.tow, data.inquiries, data.bookings, data.messages].every(
+      (rows) =>
+        Array.isArray(rows) &&
+        rows.every((row) => row && typeof row.id === "string" && row.id.trim().length > 0),
+    )
+  );
+}
 
 export function useWorkspaceNotifications() {
   const v = useContext(WorkspaceNotificationsCtx);
@@ -41,49 +84,209 @@ export function WorkspaceNotificationsProvider({
   businessId: string;
   children: React.ReactNode;
 }) {
+  const { user, loading } = useAuth();
+  if (loading || !user?.id || !businessId.trim()) {
+    return (
+      <WorkspaceNotificationsCtx.Provider
+        value={{
+          businessId,
+          counts: EMPTY_COUNTS,
+          data: undefined,
+          isLoading: loading,
+          isReady: false,
+          isError: false,
+          status: loading ? "loading" : "inactive",
+          isCurrent: () => false,
+          refetch: () => {},
+          requestBrowserPermission: () => {},
+          browserPermission: browserPermissionNow(),
+        }}
+      >
+        {children}
+      </WorkspaceNotificationsCtx.Provider>
+    );
+  }
+  return (
+    <ScopedNotifications
+      key={JSON.stringify([user.id, businessId])}
+      accountId={user.id}
+      businessId={businessId}
+    >
+      {children}
+    </ScopedNotifications>
+  );
+}
+
+function ScopedNotifications({
+  accountId,
+  businessId,
+  children,
+}: {
+  accountId: string;
+  businessId: string;
+  children: React.ReactNode;
+}) {
   const load = useServerFn(getWorkspaceNotifications);
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const queryKey = ["workspace-notifications", businessId];
+  const alive = usePrivateScopeAlive();
+  const queryKey = useMemo(
+    () => ["workspace-notifications", accountId, businessId] as const,
+    [accountId, businessId],
+  );
   const q = useQuery({
     queryKey,
-    queryFn: () => load({ data: { businessId } }),
-    staleTime: 30_000,
+    queryFn: async ({ signal }) => {
+      const data = await load({ data: { businessId }, signal });
+      if (!isNotificationData(data)) throw new Error("Notification read failed");
+      return data;
+    },
+    ...privateReadOptions,
     refetchOnWindowFocus: true,
   });
+  const ready = usePrivateReadReady(qc, queryKey, q);
+  const data = ready ? q.data : undefined;
+  const isCurrent = useCallback(
+    () => alive.current && ready && hasCurrentPrivateRead(qc, queryKey, data),
+    [alive, ready, qc, queryKey, data],
+  );
+  const retryState = qc.getQueryState(queryKey);
 
-  const [browserPermission, setBrowserPermission] = useState<NotificationPermission | "unsupported">(
-    typeof window === "undefined" || !("Notification" in window)
-      ? "unsupported"
-      : Notification.permission,
+  const [browserPermission, setBrowserPermission] = useState(browserPermissionNow);
+  const permissionInFlight = useRef(false);
+  const ownedToasts = useRef(new Set<string | number>());
+  const ownedNotifications = useRef(new Set<Notification>());
+  const dismissOwned = useCallback(() => {
+    for (const id of ownedToasts.current) {
+      try {
+        toast.dismiss(id);
+      } catch {
+        // Continue retiring other resources if the toast host already closed.
+      }
+    }
+    ownedToasts.current.clear();
+    for (const notification of ownedNotifications.current) {
+      notification.onclick = null;
+      try {
+        notification.close();
+      } catch {
+        // A browser notification may already be closed by its platform host.
+      }
+    }
+    ownedNotifications.current.clear();
+  }, []);
+
+  // A lease survives an ordinary same-owner refresh, but a committed owner
+  // change/error retires it permanently, including owner A-B-A transitions.
+  const ownerLease = useRef<{ ownerId: string | null } | undefined>(undefined);
+  const currentRead = useRef<
+    { data: NonNullable<Ctx["data"]>; lease: { ownerId: string | null } } | undefined
+  >(undefined);
+  const seenRef = useRef<Set<string>>(new Set());
+  useLayoutEffect(() => {
+    if (!data) {
+      currentRead.current = undefined;
+      if (q.isError) {
+        ownerLease.current = undefined;
+        dismissOwned();
+      }
+      return;
+    }
+    if (!ownerLease.current || ownerLease.current.ownerId !== data.ownerId) {
+      dismissOwned();
+      ownerLease.current = { ownerId: data.ownerId };
+      seenRef.current = new Set();
+    }
+    currentRead.current = { data, lease: ownerLease.current };
+    setBrowserPermission(browserPermissionNow());
+    [...data.tow, ...data.inquiries, ...data.bookings, ...data.messages].forEach((row) =>
+      seenRef.current.add(row.id),
+    );
+  }, [data, q.isError, dismissOwned]);
+  useLayoutEffect(
+    () => () => {
+      currentRead.current = undefined;
+      ownerLease.current = undefined;
+      dismissOwned();
+    },
+    [dismissOwned],
   );
 
-  const requestBrowserPermission = () => {
-    if (typeof window === "undefined" || !("Notification" in window)) return;
-    Notification.requestPermission().then((p) => setBrowserPermission(p));
+  const requestBrowserPermission = async () => {
+    const permissionLease = ownerLease.current;
+    if (
+      !isCurrent() ||
+      !permissionLease ||
+      permissionInFlight.current ||
+      browserPermissionNow() !== "default"
+    )
+      return;
+    permissionInFlight.current = true;
+    try {
+      const permission = await Notification.requestPermission();
+      if (isCurrent()) setBrowserPermission(permission);
+    } catch {
+      if (isCurrent()) {
+        const id = toast.error("Browser notification permission could not be requested.");
+        ownedToasts.current.add(id);
+        if (!isCurrent()) {
+          ownedToasts.current.delete(id);
+          toast.dismiss(id);
+        }
+      }
+    } finally {
+      permissionInFlight.current = false;
+      // Ignore a stale promise result, but a fresh same-owner read may display
+      // the browser's current global permission without requesting it again.
+      const read = currentRead.current;
+      if (
+        !isCurrent() &&
+        alive.current &&
+        ownerLease.current === permissionLease &&
+        read?.lease === permissionLease &&
+        hasCurrentPrivateRead(qc, queryKey, read.data)
+      ) {
+        setBrowserPermission(browserPermissionNow());
+      }
+    }
   };
 
   const counts: Counts = useMemo(() => {
-    const tow = q.data?.tow.length ?? 0;
-    const inquiries = q.data?.inquiries.length ?? 0;
-    const bookings = q.data?.bookings.length ?? 0;
-    const messages = q.data?.messages.length ?? 0;
+    const tow = data?.tow.length ?? 0;
+    const inquiries = data?.inquiries.length ?? 0;
+    const bookings = data?.bookings.length ?? 0;
+    const messages = data?.messages.length ?? 0;
     return { tow, inquiries, bookings, messages, total: tow + inquiries + bookings + messages };
-  }, [q.data]);
-
-  // Track seen IDs to avoid duplicate toasts from realtime + refetch overlap
-  const seenRef = useRef<Set<string>>(new Set());
-  useEffect(() => {
-    if (!q.data) return;
-    [...q.data.tow, ...q.data.inquiries, ...q.data.bookings, ...q.data.messages].forEach((i: any) =>
-      seenRef.current.add(i.id),
-    );
-  }, [q.data]);
+  }, [data]);
 
   // Realtime subscriptions
   useEffect(() => {
-    if (!q.data) return;
-    const ownerId = q.data.ownerId;
+    if (!data || !ownerLease.current) return;
+    let active = true;
+    const lease = ownerLease.current;
+    const ownerId = data.ownerId;
+    const currentEvent = () => active && isCurrent() && ownerLease.current === lease;
+    const currentAction = () => {
+      const read = currentRead.current;
+      return (
+        alive.current &&
+        ownerLease.current === lease &&
+        read?.lease === lease &&
+        hasCurrentPrivateRead(qc, queryKey, read.data)
+      );
+    };
+    const acceptRow = (row: any) => {
+      if (
+        !currentEvent() ||
+        !row ||
+        typeof row.id !== "string" ||
+        !row.id.trim() ||
+        seenRef.current.has(row.id)
+      )
+        return false;
+      seenRef.current.add(row.id);
+      return true;
+    };
 
     const showToast = (
       kind: "tow" | "inquiry" | "booking" | "message",
@@ -91,24 +294,48 @@ export function WorkspaceNotificationsProvider({
       description: string,
       onClick: () => void,
     ) => {
+      if (!currentEvent()) return;
+      const view = () => {
+        if (currentAction()) onClick();
+      };
       // Play chime
       try {
         const audio = new Audio(
           "data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ==",
         );
+        if (!currentEvent()) return;
         audio.volume = 0.4;
         audio.play().catch(() => {});
-      } catch {}
+      } catch {
+        // Audio support is optional and must not prevent the visible alert.
+      }
+      if (!currentEvent()) return;
 
       const variant = kind === "tow" ? "error" : kind === "message" ? "info" : "success";
+      const toastHandle: { id?: string | number } = {};
+      const forgetToast = () => {
+        if (toastHandle.id !== undefined) ownedToasts.current.delete(toastHandle.id);
+      };
       const opts = {
         description,
         duration: 12_000,
-        action: { label: "View", onClick },
+        action: { label: "View", onClick: view },
+        onDismiss: forgetToast,
+        onAutoClose: forgetToast,
       };
-      if (variant === "error") toast.error(title, opts);
-      else if (variant === "info") toast.info(title, opts);
-      else toast.success(title, opts);
+      const id =
+        variant === "error"
+          ? toast.error(title, opts)
+          : variant === "info"
+            ? toast.info(title, opts)
+            : toast.success(title, opts);
+      toastHandle.id = id;
+      ownedToasts.current.add(id);
+      if (!currentEvent()) {
+        ownedToasts.current.delete(id);
+        toast.dismiss(id);
+        return;
+      }
 
       // Browser notification when tab hidden
       if (
@@ -116,29 +343,43 @@ export function WorkspaceNotificationsProvider({
         document.hidden &&
         typeof window !== "undefined" &&
         "Notification" in window &&
-        Notification.permission === "granted"
+        browserPermissionNow() === "granted"
       ) {
         try {
           const n = new Notification(title, { body: description, tag: kind });
+          ownedNotifications.current.add(n);
+          if (!currentEvent()) {
+            ownedNotifications.current.delete(n);
+            n.close();
+            return;
+          }
           n.onclick = () => {
+            if (!currentAction()) return;
             window.focus();
-            onClick();
+            view();
           };
-        } catch {}
+          n.onclose = () => ownedNotifications.current.delete(n);
+        } catch {
+          // Browser support or permission may change before construction.
+        }
       }
     };
 
-    const channel = supabase.channel(`workspace-notif-${businessId}`);
+    const channel = supabase.channel(`workspace-notif-${accountId}-${businessId}`);
 
     // Tow requests
     if (ownerId) {
       channel.on(
         "postgres_changes",
-        { event: "INSERT", schema: "public", table: "tow_requests", filter: `provider_id=eq.${ownerId}` },
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "tow_requests",
+          filter: `provider_id=eq.${ownerId}`,
+        },
         (payload: any) => {
           const row = payload.new;
-          if (seenRef.current.has(row.id)) return;
-          seenRef.current.add(row.id);
+          if (!acceptRow(row)) return;
           showToast(
             "tow",
             "New tow request",
@@ -149,7 +390,7 @@ export function WorkspaceNotificationsProvider({
                 params: { businessId },
               }),
           );
-          qc.invalidateQueries({ queryKey });
+          if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
         },
       );
       // Also catch when an open request is targeted to us via requested_provider_id
@@ -163,88 +404,110 @@ export function WorkspaceNotificationsProvider({
         },
         (payload: any) => {
           const row = payload.new;
-          if (seenRef.current.has(row.id)) return;
-          seenRef.current.add(row.id);
+          if (!acceptRow(row)) return;
           showToast(
             "tow",
             "Tow request offered to you",
             `${row.vehicle_summary ?? "Vehicle"} • ${row.pickup_city ?? "Pickup"}`,
-            () => navigate({ to: "/dashboard/business/$businessId/dispatch", params: { businessId } }),
+            () =>
+              navigate({ to: "/dashboard/business/$businessId/dispatch", params: { businessId } }),
           );
-          qc.invalidateQueries({ queryKey });
+          if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
         },
       );
 
       channel.on(
         "postgres_changes",
-        { event: "INSERT", schema: "public", table: "messages", filter: `recipient_id=eq.${ownerId}` },
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "messages",
+          filter: `recipient_id=eq.${ownerId}`,
+        },
         (payload: any) => {
           const row = payload.new;
-          if (seenRef.current.has(row.id)) return;
-          seenRef.current.add(row.id);
-          showToast(
-            "message",
-            "New message",
-            (row.body ?? "").slice(0, 120),
-            () => navigate({ to: "/dashboard/inbox" as any }),
+          if (!acceptRow(row)) return;
+          showToast("message", "New message", (row.body ?? "").slice(0, 120), () =>
+            navigate({ to: "/dashboard/inbox" as any }),
           );
-          qc.invalidateQueries({ queryKey });
+          if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
         },
       );
     }
 
     channel.on(
       "postgres_changes",
-      { event: "INSERT", schema: "public", table: "business_inquiries", filter: `business_id=eq.${businessId}` },
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "business_inquiries",
+        filter: `business_id=eq.${businessId}`,
+      },
       (payload: any) => {
         const row = payload.new;
-        if (seenRef.current.has(row.id)) return;
-        seenRef.current.add(row.id);
+        if (!acceptRow(row)) return;
         showToast(
           "inquiry",
           `New inquiry from ${row.name ?? "customer"}`,
           (row.message ?? "").slice(0, 120),
           () => navigate({ to: `/dashboard/business/${businessId}` as any }),
         );
-        qc.invalidateQueries({ queryKey });
+        if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
       },
     );
 
     channel.on(
       "postgres_changes",
-      { event: "INSERT", schema: "public", table: "business_bookings", filter: `business_id=eq.${businessId}` },
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "business_bookings",
+        filter: `business_id=eq.${businessId}`,
+      },
       (payload: any) => {
         const row = payload.new;
-        if (seenRef.current.has(row.id)) return;
-        seenRef.current.add(row.id);
+        if (!acceptRow(row)) return;
         showToast(
           "booking",
           `New booking from ${row.customer_name ?? "customer"}`,
           `Starts ${new Date(row.starts_at).toLocaleString()}`,
           () => navigate({ to: `/dashboard/business/${businessId}` as any }),
         );
-        qc.invalidateQueries({ queryKey });
+        if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
       },
     );
 
     channel.subscribe();
     return () => {
+      active = false;
       supabase.removeChannel(channel);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [businessId, q.data?.ownerId]);
+  }, [accountId, businessId, data, alive, isCurrent, navigate, qc, queryKey]);
 
   const value: Ctx = {
     businessId,
     counts,
-    data: q.data,
-    isLoading: q.isLoading,
-    refetch: () => qc.invalidateQueries({ queryKey }),
+    data,
+    isLoading: q.isFetching,
+    isReady: !!data,
+    isError: q.isError,
+    status: data ? "ready" : q.isFetching ? "loading" : q.isError ? "error" : "refresh",
+    isCurrent,
+    refetch: () => {
+      if (
+        alive.current &&
+        qc.getQueryState(queryKey) === retryState &&
+        retryState?.fetchStatus !== "fetching"
+      )
+        void q.refetch();
+    },
     requestBrowserPermission,
     browserPermission,
   };
 
   return (
-    <WorkspaceNotificationsCtx.Provider value={value}>{children}</WorkspaceNotificationsCtx.Provider>
+    <WorkspaceNotificationsCtx.Provider value={value}>
+      {children}
+    </WorkspaceNotificationsCtx.Provider>
   );
 }

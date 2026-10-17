@@ -2,7 +2,62 @@
 
 ## Current delivery authority (18 October 2026)
 
-**Shop Manager home privacy repair is local and synthetically validated, not published.**
+**Workspace notification privacy is a LOCAL PARTIAL candidate, not published.**
+Recorded 18 October 2026. Existing Auth loading/sign-out now retires an account+
+business keyed reader. Fresh read/cached-state/instance witnesses and AbortSignal
+mask pending/failed/invalidated data and fence captured item, refresh, permission
+and realtime callbacks. Same-owner View actions pause through refresh; account/
+business/error/committed owner changes retire their lease permanently, including
+A-B-A. Only owned toast IDs/browser instances are dismissed/closed. The bell now
+distinguishes inactive/loading/error/refresh/ready. Existing member access,
+five INSERT filters, event copy/routes and optional popup behavior remain.
+[Exact implementation, tests and limits](evidence/WORKSPACE_NOTIFICATION_PRIVATE_LIFETIMES.md).
+
+FIRST provider54/54 in7.64s/tests3.53s; FIRST bell19/19 in13.29s/tests2.20s,
+separate runs, NOT one73-case run. TypeScript FIRST found one TS2367 synthetic
+constructor comparison; ONE test-only Object.is identity correction consumed
+its alternative. Changed provider54/54 in8.72s/tests2.77s. ESLint FIRST found
+four no-empty catches and one prefer-const; ONE comment/const-holder correction
+consumed its alternative. Final changed provider54/54 in3.66s/tests2.39s;
+five-file lint exits0 with0 errors/19 warnings, not warning-free. Final normal
+TypeScript exits0 with no diagnostics. FIRST new YAML group1/1 in102.1253ms.
+No runtime/test/SQL
+alternative consumed. New mandatory2min single-worker CI follows dashboard
+privacy; six jobs/budgets/quarantine/native/realOCR remain. All OS/SDK/realtime/
+navigation behavior was synthetic; format/review limits are in the evidence.
+
+**A02 stays PARTIAL: event continuity through refetch is not accepted.**
+The ready-only stream is torn down/recreated while its read refreshes; source
+shows a potential arrival gap, not a measured production loss. Do not claim
+reliable delivery or silently call reduced live alerts complete. Next bounded
+source work must preserve current verified privacy while testing safe scoped
+continuity through pending/refetch windows before A03/A06. This is OPEN work,
+not authority to replay unknown business writes or invent a durable outbox.
+**A10 server DAO swallowing also stays OPEN:** the server/helper are unchanged;
+a fresh valid client response is not proof all underlying SQL reads succeeded.
+No native Auth/role/RLS/API/device/owner/main/live acceptance follows.
+
+One pretrial permission-display source patch refused a wrapped inline guard
+atomically before changes; ONE observed-line correction succeeded. Its source-
+edit alternative is CONSUMED; recurrence STOPS that edit. One audit-row capture
+parsed an unfinished command result; ONE same-file read with completion-aware
+capture succeeded. That reader alternative is CONSUMED; recurrence STOPS it.
+New A02 audit-diff review STOPPED after clipped table-padding changes; the
+current audit source and other six documents were reviewed, but the complete
+audit DIFF was not. No retry/fallback; that affected reader needs changed reading
+configuration/source or owner direction, and full13-file independent diff review
+remains PARTIAL. Owner notified once. The partial review does not permit release.
+No stopped manual-driver label/final-pin or prior05069 bulk-review action resumed.
+A12's mapping policy STOP, prior full13-file review STOP/PARTIAL and all CodeReview/
+Auth-source/hosting/recovery/wildcard/Markdown stops persist. Subject
+`Fence workspace notifications to the current account and business`, parent
+local05069f7a; same attached draft PR68 remote577c/main70ab892a unchanged.
+No push/cancel/deploy or unchanged diagnostics while published577c unit117292126712
+terminal state is UNKNOWN. All 18+N1–N3/47/12/5/2 and missed Day2 authority/whole
+recovery/compatible stock/hosting/device/owner gates remain. 22 October21:00Manila
+is at risk, not a supported full-scope forecast or smaller MVP.
+
+**Prior Shop Manager home privacy repair is local and synthetically validated, not published.**
 Recorded18 October2026. Existing Auth loading/sign-out now tears down an
 account-keyed reader. Fresh account-scoped employee context precedes all six
 dashboard reads; the dashboard key includes the whole returned shop/profile/

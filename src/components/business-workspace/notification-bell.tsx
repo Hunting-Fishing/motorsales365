@@ -12,9 +12,21 @@ import { useWorkspaceNotifications } from "./notifications-provider";
 import { cn } from "@/lib/utils";
 
 export function WorkspaceNotificationBell() {
-  const { businessId, counts, data, browserPermission, requestBrowserPermission } =
-    useWorkspaceNotifications();
-  const has = counts.total > 0;
+  const {
+    businessId,
+    counts,
+    data,
+    browserPermission,
+    requestBrowserPermission,
+    status,
+    isReady,
+    isCurrent,
+    refetch,
+  } = useWorkspaceNotifications();
+  const has = isReady && counts.total > 0;
+  const guardNavigation = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isCurrent()) event.preventDefault();
+  };
 
   return (
     <DropdownMenu>
@@ -23,7 +35,15 @@ export function WorkspaceNotificationBell() {
           variant={has ? "default" : "outline"}
           size="sm"
           className={cn("relative gap-2", has && "animate-pulse")}
-          aria-label={`Notifications (${counts.total} new)`}
+          aria-label={
+            isReady
+              ? `Notifications (${counts.total} new)`
+              : status === "loading"
+                ? "Notifications loading"
+                : status === "error"
+                  ? "Notifications unavailable"
+                  : "Notifications"
+          }
         >
           {has ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
           <span className="hidden sm:inline">Notifications</span>
@@ -40,25 +60,46 @@ export function WorkspaceNotificationBell() {
       <DropdownMenuContent align="end" className="w-[360px] p-0">
         <div className="flex items-center justify-between p-3 border-b">
           <div className="font-semibold text-sm">Notifications</div>
-          {browserPermission === "default" && (
-            <Button size="sm" variant="ghost" onClick={requestBrowserPermission} className="text-xs">
+          {isReady && browserPermission === "default" && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={requestBrowserPermission}
+              className="text-xs"
+            >
               Enable popups
             </Button>
           )}
-          {browserPermission === "denied" && (
+          {isReady && browserPermission === "denied" && (
             <span className="text-[10px] text-muted-foreground inline-flex items-center gap-1">
               <BellOff className="h-3 w-3" /> Popups blocked
             </span>
           )}
         </div>
         <ScrollArea className="max-h-[420px]">
-          {!has && (
+          {!isReady && (
+            <div role="status" className="p-8 text-center text-sm text-muted-foreground space-y-3">
+              <p>
+                {status === "loading"
+                  ? "Loading notifications…"
+                  : status === "error"
+                    ? "Notifications could not be loaded."
+                    : status === "inactive"
+                      ? "Sign in to view notifications."
+                      : "Refresh to view notifications."}
+              </p>
+              {(status === "error" || status === "refresh") && (
+                <Button onClick={refetch}>Refresh notifications</Button>
+              )}
+            </div>
+          )}
+          {isReady && !has && (
             <div className="p-8 text-center text-sm text-muted-foreground">
               You're all caught up.
             </div>
           )}
 
-          {counts.tow > 0 && (
+          {isReady && counts.tow > 0 && (
             <Section
               icon={<Radio className="h-4 w-4 text-destructive" />}
               title="New tow requests"
@@ -71,12 +112,13 @@ export function WorkspaceNotificationBell() {
                   title={t.vehicle_summary ?? "Vehicle"}
                   subtitle={`${t.pickup_city ?? "Pickup"} • ${t.urgency ?? ""}`}
                   time={t.created_at}
+                  onClick={guardNavigation}
                 />
               ))}
             </Section>
           )}
 
-          {counts.messages > 0 && (
+          {isReady && counts.messages > 0 && (
             <Section
               icon={<MessageSquare className="h-4 w-4 text-blue-500" />}
               title="Unread messages"
@@ -89,12 +131,13 @@ export function WorkspaceNotificationBell() {
                   title={(m.body ?? "").slice(0, 60)}
                   subtitle="Tap to open inbox"
                   time={m.created_at}
+                  onClick={guardNavigation}
                 />
               ))}
             </Section>
           )}
 
-          {counts.inquiries > 0 && (
+          {isReady && counts.inquiries > 0 && (
             <Section
               icon={<Mail className="h-4 w-4 text-green-500" />}
               title="New inquiries"
@@ -107,12 +150,13 @@ export function WorkspaceNotificationBell() {
                   title={i.name}
                   subtitle={(i.message ?? "").slice(0, 80)}
                   time={i.created_at}
+                  onClick={guardNavigation}
                 />
               ))}
             </Section>
           )}
 
-          {counts.bookings > 0 && (
+          {isReady && counts.bookings > 0 && (
             <Section
               icon={<CalendarRange className="h-4 w-4 text-purple-500" />}
               title="Pending bookings"
@@ -125,6 +169,7 @@ export function WorkspaceNotificationBell() {
                   title={b.customer_name}
                   subtitle={new Date(b.starts_at).toLocaleString()}
                   time={b.created_at}
+                  onClick={guardNavigation}
                 />
               ))}
             </Section>
@@ -165,15 +210,18 @@ function Item({
   title,
   subtitle,
   time,
+  onClick,
 }: {
   href: string;
   title: string;
   subtitle: string;
   time: string;
+  onClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   return (
     <Link
       to={href as any}
+      onClick={onClick}
       className="block px-3 py-2 hover:bg-muted border-b last:border-b-0 text-sm"
     >
       <div className="font-medium truncate">{title}</div>

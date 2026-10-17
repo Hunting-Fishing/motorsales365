@@ -558,6 +558,50 @@ test("Shop dashboard privacy regression stays mandatory and single-worker", () =
   );
 });
 
+test("Workspace notification privacy regression stays mandatory and single-worker", () => {
+  const name = "Workspace notification private lifetimes (synthetic client, never quarantined)";
+  const command =
+    "npx vitest run src/components/business-workspace/notifications-provider.private-lifetimes.test.tsx src/components/business-workspace/notification-bell.private-lifetimes.test.tsx --maxWorkers=1";
+  const job = workflow.jobs.test;
+  assert.equal(job.if, undefined);
+  assert.equal(job["continue-on-error"], undefined);
+  assert.equal(job["timeout-minutes"], 25);
+  const allSteps = Object.values(workflow.jobs).flatMap((value) => value.steps);
+  assert.equal(allSteps.filter((step) => step.name === name).length, 1);
+  assert.equal(allSteps.filter((step) => step.run === command).length, 1);
+  const step = job.steps.find((value) => value.name === name);
+  assert.equal(step.run, command);
+  assert.equal(step.if, undefined);
+  assert.equal(step["continue-on-error"], undefined);
+  assert.equal(step["timeout-minutes"], 2);
+  const previous = job.steps.findIndex(
+    (value) =>
+      value.name === "Shop dashboard private lifetimes (synthetic client, never quarantined)",
+  );
+  assert.ok(previous >= 0);
+  assert.equal(job.steps.indexOf(step), previous + 1);
+  assert.deepEqual(Object.keys(workflow.jobs).sort(), [
+    "build",
+    "lint",
+    "parts-rls",
+    "receipt-ocr-browser",
+    "test",
+    "typecheck",
+  ]);
+  assert.equal(workflow.jobs["parts-rls"]["timeout-minutes"], 25);
+  assert.equal(workflow.jobs["receipt-ocr-browser"]["timeout-minutes"], 15);
+  assert.ok(
+    workflow.jobs["parts-rls"].steps.some(
+      (value) => value.run === "bash scripts/ci/run-native-manual-stock-postgres.sh --run",
+    ),
+  );
+  assert.ok(
+    workflow.jobs["receipt-ocr-browser"].steps.some(
+      (value) => value.run === "npm run test:receipt-ocr:browser",
+    ),
+  );
+});
+
 test("manual stock native driver is mandatory, serialized after retained stock and always cleaned", () => {
   const parts = workflow.jobs["parts-rls"];
   const steps = parts.steps;
