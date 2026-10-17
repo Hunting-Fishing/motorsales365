@@ -2,7 +2,69 @@
 
 ## Current delivery authority (18 October 2026)
 
-**Notification reads have a LOCAL A10 error-contract candidate, not published.**
+**My Requests has LOCAL A10 client WIP; runtime gate STOPPED, not published.**
+Recorded18October2026; parentcdac8f309e24ec557ae34328959275fa8b5e42f9,
+containing subject `Prepare My Requests privacy boundaries with an explicit runtime stop`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+remote577c/main70ab892a/non-main base unchanged.
+[Source pins, failed runtime gate and limits](evidence/MY_REQUESTS_PRIVATE_LIFETIMES.md).
+
+Existing Auth loading/sign-out/blank-or-malformed account tears down keyed reader.
+Account+per-reader useId query consumes transport AbortSignal without data DTO.
+Private fresh-mount/exact QueryState/data/idle/invalidation witnesses mask inherited,
+pending/paused/error/refetch rows; old business link click+aux and read-only
+Retry/Refresh callbacks retire across observed scopes/state replacement/A-B-A.
+Errors are generic, distinct from successful empty CLIENT arrays. gc0 is configured,
+NOT active global cache purge/timely collection proof; abort is NOT server cancellation.
+
+Stable committed account realtime lease keeps original filter, with unique
+instance/generation topics. Payload is never read; scoped dirty/draining bits
+coalesce non-cancelling follow-up SELECTs after pending reads, without no-event
+loops or delayed payload replay. Retirement clears hints/subscription before
+one exact owned channel-removal attempt after registration settles. No global
+cleanup, automatic resubscribe or durable/no-loss/native authority guarantee.
+Meta/5-status maps/header/3Link vectors/30 row-display AST selections equal parent;
+whole inquiry server24692B and shared helper1561B LF-identical. Numeric/date,
+reservation/fulfillment/reply rendering retained, not whole DOM/device acceptance.
+
+NEW UI runtime gate STOPPED: FIRST71/72 in83.20s/import49.02s/tests31.62s,
+one key/signal/options/GC contract case exceeded unchanged5000ms (reported26143ms).
+ONE unchanged isolated-case/default-timeout alternative ALSO FAILED same timeout,
+29.34s/import14.76s/tests6.87s/case6869ms,71 intentionally filtered skips.
+NOT a combined72 pass; no assertion/timeout/source change or further retry.
+Exact stalled stage/cause UNCONFIRMED. Post-trial free physical memory382604KB
+and712700KB of16474168KB is pressure evidence, NOT causal proof.
+Owner notified once. Needed genuinely changed capacity/configuration/source,
+new substage evidence or owner direction before reopening this gate. No guessed
+repair, instrumentation/reassignment or timeout increase by scheduled replay.
+My Requests verification remains OPEN and adds a release gate;22Oct remains at risk.
+
+FIRST new YAML group1/1 in4321.6816ms/subtest137.9269ms. Independent three-file
+ESLint exit0/0errors/1route any warning; FIRST normal full TypeScript exit0/no diagnostics.
+Heavy validation serialized through actual exit. Runtime alternative CONSUMED;
+no type/lint/SQL alternative consumed. ONE assertion-reader alternative CONSUMED:
+completed range161–240 output stopped at178; ONE same-file bounded JSON read
+returned all80 lines/actualexit0. Recurrence stops that reader; no older stop resumed.
+NEW source/72-assertion/CI reviews clear, NOT runtime acceptance. Channel factory/
+on/subscribe retirement and unsubscribe-throw guards are source-reviewed, NOT
+directly runtime asserted. Original server rows??[] still normalizes null:
+client valid[] is NOT proven backend healthy-empty. New mandatory2min single-worker
+CI follows notification-read contracts; six jobs/budgets/quarantine/native/OCR/
+Docker restrictions unchanged. No own-head Linux/full-head headroom/build proof.
+
+NEXT independent lane is Parts network error/loading versus empty UI, preserving
+public projection/query/filter/pagination/permissions/writers. A10 remains PARTIAL;
+A02 durability/coverage, A07 private Notes, all16 audit IDs/fix order and18+N1–N3
+remain in scope. Audit file untouched, not read/appended/reaccepted. No Auth/server/
+role/RLS/permission/writer/SQL/migration/grant/generated/dependency/Storage/hosted/
+Buddy/366 mutation or real private API/notification/customer/financial/stock action.
+Unknown financial/stock/Storage outcomes require durable reconciliation. No push/
+cancel/deploy/stopped diagnostic resumption: published577c unit terminal UNKNOWN.
+All older CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/A12/
+bulk/audit-reader/wildcard/Markdown stops persist. No supported full-scope forecast
+or smaller MVP; native/recovery/stock/hosting/device/owner/main/live gates remain.
+
+**Prior notification reads LOCAL A10 error-contract candidate, not published.**
 Recorded18October2026; parentd7b7757d0bc5e0913ea2f42733fad545e3926632,
 containing subject `Reject failed notification reads instead of healthy empty results`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
