@@ -315,6 +315,7 @@ function PrivateInventoryItemFormDialog({
             manufacturer: form.manufacturer || null,
             ...(costRestricted ? {} : { supplier: form.supplier || null }),
             description: form.description || null,
+            notes: form.notes || null,
             ...(costRestricted ? {} : { markup_percentage: num(form.markup_percentage) }),
             date_purchased: form.date_purchased || null,
             last_price_update: form.last_price_update || null,

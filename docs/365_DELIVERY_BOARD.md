@@ -12,7 +12,68 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
-**Personal realtime listener has a LOCAL A02 client candidate, not published.**
+**Inventory Notes has a LOCAL A07 persistence candidate, not published.**
+Recorded18October2026; parentbf52f171eaeccb6be1c9b38430225d94e0990178,
+containing subject `Persist inventory Notes through the existing scoped item save`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+remote577c/main70ab892a and retained non-main base unchanged.
+[Contract, seven source pins, privacy risk and limits](evidence/INVENTORY_NOTES_PERSISTENCE.md).
+
+Existing nullable text/schema/generated/member-read Notes provenance is retained.
+Editor now sends exact nonempty text or null for explicit blank clear; server
+validates own Notes as string|null and whitelists it. Omission stays omission for
+older callers; no trim/coercion/arbitrary new limit. This intentionally extends
+the server metadata write contract, NOT a Notes-only SQL writer: existing full-item
+upsert still sends/writes stock/counter fields. Account/read/callback privacy,
+roles, manager/catalog/plan checks, cost redaction and all other DTO fields remain.
+
+IMPORTANT live/private Notes gate OPEN: retained17Oct catalog reports effective
+anon/authenticated/service SELECT on Notes with RLS enabled and an anon+authenticated
+public-network read policy. Predicate HASHES only were captured, not qualifiers;
+no real API leak or privacy acceptance follows. Public projection exclusions and
+later retained hardening SQL do NOT establish actual hosted correspondence.
+No new hosted capture/grant/schema change. Owner notified once; least-privilege
+API/native authority and recovery must precede live Notes acceptance.
+
+FIRST editor15/18 in13.72s/tests948ms: raw async handler returned a pending Promise
+to unawaited act; subsequent two empty-DOM failures followed open scope.
+ONE reviewed test-only void-return act correction preserves every assertion;
+final changed editor18/18 in6.60s/tests3.05s. Runtime-test alternative CONSUMED;
+recurrence STOP. FIRST server32/32 in23.67s/tests21ms. Changed original DTO case1/1
+in16.85s/tests494ms with20 intentionally filtered skips, NOT whole21 acceptance.
+These are50 NEW cases plus ONE changed case in separate runs, NOT combined51.
+FIRST new YAML group1/1 in153.6198ms/subtest3.3204ms. FIRST six-file ESLint exit0,
+0errors/21warnings (editor7/server14, other four0), NOT warning-free.
+FIRST normal full TypeScript exits0/no diagnostics; no type/lint/SQL alternative consumed.
+Heavy checks serialized through actual exit; no executable change after final cohorts.
+New unconditional2min single-worker Notes CI follows listener; six jobs/budgets/
+quarantine/native/realOCR/Docker unchanged. Synthetic JS table/UI tests are NOT
+PostgreSQL persistence, RLS, real Auth/role/API/device/atomic stock acceptance.
+
+Six distinct preparation-reader/report alternatives CONSUMED; exact custody and
+one CI-reader metadata limitation are in evidence. NEW current-audit padded-prefix
+reader STOPPED after clipping recurred with prior reading alternatives exhausted;
+no reread/reassignment/fallback. Needs changed reading configuration/source or
+owner direction for that reader; owner notified once, audit-table review remains
+unaccepted. New source/assertion/CI reviews are clear, NOT older bulk/audit-DIFF closure.
+NEW audit-continuation independent reader also STOPPED: guessed A07 continuation
+marker was absent, index-1 expanded into padded prefix,2913tokens exceeded1400cap
+(chunk6a4e8a, actualexit0 but incomplete). No correction/reread/reassignment;
+prior alternatives exhausted. Needed changed strict-marker reading configuration
+or owner direction; owner notified once. Seven-doc review stays PARTIAL for audit,
+while five central NEW prefixes and complete NEW evidence were read/reviewed.
+This review gate remains open; it does not stop other independent source lanes.
+
+NEXT independent lane is A10 selected workspace-notification read errors/default
+empty results, preserving filters/DTO/permissions. A07 live/private Notes remains
+OPEN. No SQL/migration/grant/generated/dependency/hosted/Storage/Buddy/366 change
+or real private/notification/customer/financial/stock action. Unknown financial/
+stock/Storage outcomes require durable reconciliation before retry. No push/
+cancel/deploy/stopped diagnostic resumption: published577c unit terminal UNKNOWN.
+All older stops and18+N1–N3/47/12/5/2/native/recovery/stock/hosting/device/owner/
+main/live gates remain.22Oct21:00Manila at risk, no supported full-scope forecast.
+
+**Prior personal realtime listener LOCAL A02 candidate, not published.**
 Recorded18October2026; parentfcfbfabf5de8d495e2d6fd1dafb2abea21ad81fb,
 containing subject `Retire personal notification events and owned toasts with account lifetimes`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

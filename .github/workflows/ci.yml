@@ -309,6 +309,10 @@ jobs:
         timeout-minutes: 2
         run: npx vitest run src/components/notifications-listener.private-lifetimes.test.tsx --maxWorkers=1
 
+      - name: Inventory Notes persistence (synthetic client/server, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/components/business/inventory-item-form.notes.test.tsx src/lib/business-inventory.notes.test.ts --maxWorkers=1
+
       - name: Retail lead assignment caller and private lifetimes (never quarantined)
         run: npx vitest run src/lib/leads.functions.test.ts 'src/routes/dashboard.team.leads_.$id.test.tsx' --maxWorkers=1
 

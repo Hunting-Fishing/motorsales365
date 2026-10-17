@@ -90,6 +90,11 @@ export const upsertBusinessInventoryItem = createServerFn({ method: "POST" })
       extra?: Record<string, any> | null;
     }) => {
       if (!d.name?.trim()) throw new Error("Name required");
+      if (d.extra && Object.prototype.hasOwnProperty.call(d.extra, "notes")) {
+        const notes = d.extra.notes;
+        if (notes !== null && typeof notes !== "string")
+          throw new Error("Notes must be text or null");
+      }
       return d;
     },
   )
@@ -129,6 +134,7 @@ export const upsertBusinessInventoryItem = createServerFn({ method: "POST" })
       "manufacturer",
       "supplier",
       "description",
+      "notes",
       "markup_percentage",
       "date_purchased",
       "last_price_update",

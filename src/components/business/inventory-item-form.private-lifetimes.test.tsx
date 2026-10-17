@@ -476,7 +476,7 @@ describe("private inventory editor lifetimes", () => {
     expect(await screen.findByRole("button", { name: locationLabel })).toBeEnabled();
   });
 
-  it("preserves the complete existing save DTO, plan-limit handling and current success callbacks", async () => {
+  it("preserves existing save fields with explicit empty Notes, plan-limit handling and current success callbacks", async () => {
     show();
     await readyCatalog();
     fireEvent.click(screen.getByRole("button", { name: "Update Item" }));
@@ -506,6 +506,7 @@ describe("private inventory editor lifetimes", () => {
           manufacturer: "Synthetic maker",
           supplier: "PRIVATE-SUPPLIER-A",
           description: null,
+          notes: null,
           markup_percentage: 10,
           date_purchased: null,
           last_price_update: null,
