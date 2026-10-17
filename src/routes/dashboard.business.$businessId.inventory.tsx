@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -11,14 +11,18 @@ import {
   Minus,
   Plus as PlusIcon,
   AlertTriangle,
-  Radio,
   Search,
   Link2,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import {
+  hasCurrentPrivateRead,
+  privateReadOptions,
+  usePrivateReadReady,
+  usePrivateScopeAlive,
+} from "@/hooks/use-private-read";
+import {
   listBusinessInventory,
-  upsertBusinessInventoryItem,
   adjustBusinessInventory,
   deleteBusinessInventoryItem,
   getCanonicalLinkCapability,
@@ -57,36 +61,53 @@ export const Route = createFileRoute("/dashboard/business/$businessId/inventory"
 
 function InventoryPage() {
   const { businessId } = useParams({ from: "/dashboard/business/$businessId/inventory" });
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  if (loading || !user) return null;
+  return (
+    <PrivateInventoryPage
+      key={`${user.id}:${businessId}`}
+      accountId={user.id}
+      businessId={businessId}
+    />
+  );
+}
+
+function PrivateInventoryPage({
+  accountId,
+  businessId,
+}: {
+  accountId: string;
+  businessId: string;
+}) {
   const qc = useQueryClient();
   const loadFn = useServerFn(listBusinessInventory);
-  const upsertFn = useServerFn(upsertBusinessInventoryItem);
-  const adjustFn = useServerFn(adjustBusinessInventory);
-  const delFn = useServerFn(deleteBusinessInventoryItem);
   const inquiriesFn = useServerFn(listShopInquiries);
   const capabilityFn = useServerFn(getCanonicalLinkCapability);
-  const linkCanonicalFn = useServerFn(linkBusinessInventoryCanonicalPart);
-  const catalogFn = useServerFn(getCanonicalCatalogMatches);
+  const inventoryKey = ["business-inventory", businessId, accountId];
+  const capabilityKey = ["business-canonical-link-capability", businessId, accountId];
+  const kindKey = ["business-kind", businessId, accountId];
+  const inquiriesKey = ["business-network-inquiries", businessId, accountId];
 
   const q = useQuery({
-    queryKey: ["business-inventory", businessId],
-    enabled: !!user?.id,
-    queryFn: () => loadFn({ data: { businessId } }),
+    ...privateReadOptions,
+    queryKey: inventoryKey,
+    queryFn: ({ signal }) => loadFn({ data: { businessId }, signal }),
   });
   const capability = useQuery({
-    queryKey: ["business-canonical-link-capability", businessId, user?.id],
-    enabled: !!user?.id,
-    queryFn: () => capabilityFn({ data: { businessId } }),
+    ...privateReadOptions,
+    queryKey: capabilityKey,
+    queryFn: ({ signal }) => capabilityFn({ data: { businessId }, signal }),
   });
 
   const businessMeta = useQuery({
-    queryKey: ["business-kind", businessId],
-    enabled: !!businessId,
-    queryFn: async () => {
+    ...privateReadOptions,
+    queryKey: kindKey,
+    queryFn: async ({ signal }) => {
       const { data, error } = await supabase
         .from("businesses")
         .select("type_slug")
         .eq("id", businessId)
+        .abortSignal(signal)
         .maybeSingle();
       if (error) throw error;
       return (data?.type_slug as string | null) ?? null;
@@ -94,16 +115,21 @@ function InventoryPage() {
   });
 
   const inquiries = useQuery({
-    queryKey: ["business-network-inquiries", businessId],
-    enabled: !!user?.id,
-    queryFn: () => inquiriesFn({ data: { businessId } }),
+    ...privateReadOptions,
+    queryKey: inquiriesKey,
+    queryFn: ({ signal }) => inquiriesFn({ data: { businessId }, signal }),
   });
+  const inventoryReady = usePrivateReadReady(qc, inventoryKey, q);
+  const capabilityReady = usePrivateReadReady(qc, capabilityKey, capability);
+  const kindReady = usePrivateReadReady(qc, kindKey, businessMeta);
+  const inquiriesReady = usePrivateReadReady(qc, inquiriesKey, inquiries);
 
   // Realtime: reflect stock changes from other staff/devices instantly.
   useEffect(() => {
     if (!businessId) return;
+    let active = true;
     const channel = supabase
-      .channel(`inv-${businessId}`)
+      .channel(`inv-${businessId}-${accountId}`)
       .on(
         "postgres_changes",
         {
@@ -113,7 +139,7 @@ function InventoryPage() {
           filter: `business_id=eq.${businessId}`,
         },
         () => {
-          qc.invalidateQueries({ queryKey: ["business-inventory", businessId] });
+          if (active) void qc.invalidateQueries({ queryKey: inventoryKey, exact: true });
         },
       )
       .on(
@@ -125,14 +151,85 @@ function InventoryPage() {
           filter: `business_id=eq.${businessId}`,
         },
         () => {
-          qc.invalidateQueries({ queryKey: ["business-network-inquiries", businessId] });
+          if (active) void qc.invalidateQueries({ queryKey: inquiriesKey, exact: true });
         },
       )
       .subscribe();
     return () => {
+      active = false;
       supabase.removeChannel(channel);
     };
-  }, [businessId, qc]);
+    // Keys are the fixed business/account scope, not render-time array identities.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accountId, businessId, qc]);
+
+  if (!inventoryReady || !capabilityReady || !kindReady || !inquiriesReady) {
+    const failed = [q, capability, businessMeta, inquiries].some((query) => query.isError);
+    const fetching = [q, capability, businessMeta, inquiries].some((query) => query.isFetching);
+    return (
+      <section className="space-y-3">
+        <h1 className="text-xl font-semibold">Inventory</h1>
+        <p role={failed ? "alert" : "status"}>
+          {failed ? "Could not load this business inventory." : "Loading business inventory…"}
+        </p>
+        <Button
+          disabled={fetching}
+          onClick={() => {
+            void q.refetch();
+            void capability.refetch();
+            void businessMeta.refetch();
+            void inquiries.refetch();
+          }}
+        >
+          Refresh inventory
+        </Button>
+      </section>
+    );
+  }
+  return (
+    <InventoryContent
+      accountId={accountId}
+      businessId={businessId}
+      rows={q.data ?? []}
+      capability={capability.data}
+      businessKind={businessMeta.data ?? null}
+      inquiries={inquiries.data ?? []}
+    />
+  );
+}
+
+function InventoryContent({
+  accountId,
+  businessId,
+  rows,
+  capability,
+  businessKind,
+  inquiries,
+}: {
+  accountId: string;
+  businessId: string;
+  rows: any[];
+  capability: any;
+  businessKind: string | null;
+  inquiries: any[];
+}) {
+  const qc = useQueryClient();
+  const alive = usePrivateScopeAlive();
+  const writing = useRef(false);
+  const adjustFn = useServerFn(adjustBusinessInventory);
+  const delFn = useServerFn(deleteBusinessInventoryItem);
+  const linkCanonicalFn = useServerFn(linkBusinessInventoryCanonicalPart);
+  const catalogFn = useServerFn(getCanonicalCatalogMatches);
+  const scopeCurrent = () =>
+    alive.current &&
+    hasCurrentPrivateRead(qc, ["business-inventory", businessId, accountId], rows) &&
+    hasCurrentPrivateRead(
+      qc,
+      ["business-canonical-link-capability", businessId, accountId],
+      capability,
+    ) &&
+    hasCurrentPrivateRead(qc, ["business-kind", businessId, accountId], businessKind) &&
+    hasCurrentPrivateRead(qc, ["business-network-inquiries", businessId, accountId], inquiries);
 
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<any | null>(null);
@@ -143,30 +240,59 @@ function InventoryPage() {
   const [linking, setLinking] = useState(false);
 
   const catalogMatches = useQuery({
-    queryKey: ["canonical-link-search", catalogSearch],
+    ...privateReadOptions,
+    queryKey: ["canonical-link-search", businessId, accountId, catalogSearch],
     enabled: !!linkingItem && catalogSearch.trim().length >= 3,
-    queryFn: () => catalogFn({ data: { query: catalogSearch.trim(), limit: 20 } }),
-    staleTime: 60_000,
+    queryFn: ({ signal }) =>
+      catalogFn({ data: { query: catalogSearch.trim(), limit: 20 }, signal }),
   });
+  const catalogReady = usePrivateReadReady(
+    qc,
+    ["canonical-link-search", businessId, accountId, catalogSearch],
+    catalogMatches,
+  );
 
   function openNew() {
+    if (!scopeCurrent() || !capability?.canManage) return;
     setEditing(null);
     setOpen(true);
   }
 
   function openEdit(row: any) {
+    if (!scopeCurrent() || !capability?.canManage || !rows.includes(row)) return;
     setEditing(row);
     setOpen(true);
   }
 
   function openCanonicalLink(row: any) {
+    if (!scopeCurrent() || !capability?.allowed || !rows.includes(row)) return;
     setLinkingItem(row);
     setCatalogSearch(row.manufacturer_part_number || row.sku || row.name || "");
     setSelectedCatalogPartId(row.catalog_part_id ?? null);
   }
 
   async function saveCanonicalLink() {
-    if (!linkingItem) return;
+    if (
+      !scopeCurrent() ||
+      writing.current ||
+      !linkingItem ||
+      !capability?.allowed ||
+      !rows.includes(linkingItem)
+    )
+      return;
+    if (
+      selectedCatalogPartId !== null &&
+      selectedCatalogPartId !== linkingItem.catalog_part_id &&
+      (!catalogReady ||
+        !hasCurrentPrivateRead(
+          qc,
+          ["canonical-link-search", businessId, accountId, catalogSearch],
+          catalogMatches.data,
+        ) ||
+        !catalogMatches.data?.some((match) => match.id === selectedCatalogPartId))
+    )
+      return;
+    writing.current = true;
     setLinking(true);
     try {
       await linkCanonicalFn({
@@ -176,39 +302,57 @@ function InventoryPage() {
           catalogPartId: selectedCatalogPartId,
         },
       });
+      if (!scopeCurrent()) return;
       toast.success(selectedCatalogPartId ? "Canonical product linked" : "Canonical link removed");
       setLinkingItem(null);
       qc.invalidateQueries({ queryKey: ["business-inventory", businessId] });
-    } catch (e: any) {
-      toast.error(e?.message || "Could not update canonical link");
+    } catch {
+      if (scopeCurrent()) toast.error("Could not update canonical link.");
     } finally {
-      setLinking(false);
+      writing.current = false;
+      if (alive.current) setLinking(false);
     }
   }
 
   async function adjust(itemId: string, delta: number) {
+    if (!scopeCurrent() || writing.current || !rows.some((row) => row.id === itemId)) return;
+    writing.current = true;
     try {
       await adjustFn({
         data: { itemId, businessId, delta, reason: delta > 0 ? "Restock" : "Used" },
       });
-      qc.invalidateQueries({ queryKey: ["business-inventory", businessId] });
-    } catch (e: any) {
-      toast.error(e?.message || "Failed");
+      if (scopeCurrent())
+        void qc.invalidateQueries({ queryKey: ["business-inventory", businessId] });
+    } catch {
+      if (scopeCurrent()) toast.error("Could not adjust inventory.");
+    } finally {
+      writing.current = false;
     }
   }
 
   async function handleDelete(id: string) {
+    if (
+      !scopeCurrent() ||
+      writing.current ||
+      !capability?.canManage ||
+      !rows.some((row) => row.id === id)
+    )
+      return;
     if (!confirm("Delete this item?")) return;
+    if (!scopeCurrent() || writing.current) return;
+    writing.current = true;
     try {
       await delFn({ data: { id, businessId } });
+      if (!scopeCurrent()) return;
       toast.success("Deleted");
       qc.invalidateQueries({ queryKey: ["business-inventory", businessId] });
-    } catch (e: any) {
-      toast.error(e?.message || "Failed");
+    } catch {
+      if (scopeCurrent()) toast.error("Could not delete inventory item.");
+    } finally {
+      writing.current = false;
     }
   }
 
-  const rows = q.data ?? [];
   const normalizedSearch = inventorySearch
     .trim()
     .toLowerCase()
@@ -249,7 +393,7 @@ function InventoryPage() {
             Track straps, dollies, fuel, spare parts, and any other consumables.
           </p>
         </div>
-        {capability.data?.canManage && (
+        {capability?.canManage && (
           <Button onClick={openNew}>
             <Plus className="h-4 w-4 mr-1" /> Add item
           </Button>
@@ -269,7 +413,7 @@ function InventoryPage() {
         />
       </div>
 
-      {inquiries.data && inquiries.data.length > 0 && (
+      {inquiries.length > 0 && (
         <Card className="divide-y">
           <div className="p-4">
             <p className="font-medium">Network part requests</p>
@@ -277,20 +421,19 @@ function InventoryPage() {
               Track requests through Pending → Accepted / Rejected → Fulfilled.
             </p>
           </div>
-          {inquiries.data.slice(0, 20).map((r: any) => (
-            <InquiryRow key={r.id} row={r} businessId={businessId} />
+          {inquiries.slice(0, 20).map((r: any) => (
+            <InquiryRow key={r.id} row={r} businessId={businessId} scopeCurrent={scopeCurrent} />
           ))}
         </Card>
       )}
 
       <Card className="divide-y">
-        {q.isLoading && <div className="p-4 text-sm text-muted-foreground">Loading…</div>}
-        {!q.isLoading && rows.length === 0 && (
+        {rows.length === 0 && (
           <div className="p-6 text-center text-sm text-muted-foreground">
             No inventory yet. Add items you want to track so you never run out.
           </div>
         )}
-        {!q.isLoading && rows.length > 0 && visibleRows.length === 0 && (
+        {rows.length > 0 && visibleRows.length === 0 && (
           <div className="p-6 text-center text-sm text-muted-foreground">
             No inventory matches “{inventorySearch}”.
           </div>
@@ -367,7 +510,7 @@ function InventoryPage() {
                   </Button>
                   <span className="text-xs text-muted-foreground ml-1">{it.unit}</span>
                 </div>
-                {capability.data?.allowed && (
+                {capability?.allowed && (
                   <Button
                     variant="outline"
                     size="sm"
@@ -377,12 +520,22 @@ function InventoryPage() {
                     <Link2 className="mr-1 h-3.5 w-3.5" /> Catalogue
                   </Button>
                 )}
-                {capability.data?.canManage && (
+                {capability?.canManage && (
                   <>
-                    <Button variant="ghost" size="icon" onClick={() => openEdit(it)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => openEdit(it)}
+                      aria-label={`Edit ${it.name}`}
+                    >
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(it.id)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleDelete(it.id)}
+                      aria-label={`Delete ${it.name}`}
+                    >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </>
@@ -397,9 +550,12 @@ function InventoryPage() {
         open={open}
         onOpenChange={setOpen}
         businessId={businessId}
-        businessKind={businessMeta.data ?? null}
+        businessKind={businessKind}
         editing={editing}
-        onSaved={() => qc.invalidateQueries({ queryKey: ["business-inventory", businessId] })}
+        onSaved={() => {
+          if (scopeCurrent())
+            void qc.invalidateQueries({ queryKey: ["business-inventory", businessId] });
+        }}
       />
 
       <Dialog open={!!linkingItem} onOpenChange={(next) => !next && setLinkingItem(null)}>
@@ -424,15 +580,18 @@ function InventoryPage() {
               {catalogMatches.isFetching && (
                 <p className="p-3 text-sm text-muted-foreground">Searching approved catalogue…</p>
               )}
+              {catalogMatches.isError && (
+                <p role="alert">Could not search the approved catalogue.</p>
+              )}
               {!catalogMatches.isFetching && catalogSearch.trim().length < 3 && (
                 <p className="p-3 text-sm text-muted-foreground">Enter at least 3 characters.</p>
               )}
-              {!catalogMatches.isFetching &&
+              {catalogReady &&
                 catalogSearch.trim().length >= 3 &&
                 (catalogMatches.data ?? []).length === 0 && (
                   <p className="p-3 text-sm text-muted-foreground">No approved products found.</p>
                 )}
-              {(catalogMatches.data ?? []).map((match) => (
+              {(catalogReady ? (catalogMatches.data ?? []) : []).map((match) => (
                 <button
                   type="button"
                   key={match.id}
@@ -483,8 +642,18 @@ const STATUS_VARIANT: Record<
   closed: "outline",
 };
 
-function InquiryRow({ row, businessId }: { row: any; businessId: string }) {
+function InquiryRow({
+  row,
+  businessId,
+  scopeCurrent,
+}: {
+  row: any;
+  businessId: string;
+  scopeCurrent: () => boolean;
+}) {
   const qc = useQueryClient();
+  const alive = usePrivateScopeAlive();
+  const writing = useRef(false);
   const updateFn = useServerFn(updateNetworkInquiryStatus);
   const reserveFn = useServerFn(reserveNetworkInquiry);
   const releaseFn = useServerFn(releaseNetworkInquiry);
@@ -508,6 +677,8 @@ function InquiryRow({ row, businessId }: { row: any; businessId: string }) {
     status: NetworkInquiryStatus,
     extras?: Parameters<typeof updateFn>[0]["data"],
   ) {
+    if (!alive.current || !scopeCurrent() || writing.current) return;
+    writing.current = true;
     setBusy(status);
     try {
       await updateFn({
@@ -519,17 +690,20 @@ function InquiryRow({ row, businessId }: { row: any; businessId: string }) {
           ...extras,
         } as any,
       });
+      if (!alive.current || !scopeCurrent()) return;
       toast.success(`Marked ${status}`);
       qc.invalidateQueries({ queryKey: ["business-network-inquiries", businessId] });
       setFulfillFor(null);
-    } catch (e: any) {
-      toast.error(e?.message ?? "Failed to update");
+    } catch {
+      if (alive.current && scopeCurrent()) toast.error("Could not update this request.");
     } finally {
-      setBusy(null);
+      writing.current = false;
+      if (alive.current) setBusy(null);
     }
   }
 
   function handleClick(s: NetworkInquiryStatus) {
+    if (!alive.current || !scopeCurrent() || writing.current) return;
     if (s === "fulfilled" || s === "closed") {
       setFulfillFor(s);
       return;
@@ -542,6 +716,7 @@ function InquiryRow({ row, businessId }: { row: any; businessId: string }) {
   }
 
   async function submitReserve() {
+    if (!alive.current || !scopeCurrent() || writing.current) return;
     const qty = Number(reserve.quantity);
     const hours = Number(reserve.hours);
     if (!Number.isFinite(qty) || qty <= 0) {
@@ -552,6 +727,7 @@ function InquiryRow({ row, businessId }: { row: any; businessId: string }) {
       toast.error("Hold window must be 1–168 hours");
       return;
     }
+    writing.current = true;
     setBusy("reserve");
     try {
       await reserveFn({
@@ -563,30 +739,37 @@ function InquiryRow({ row, businessId }: { row: any; businessId: string }) {
           note: note.trim() || null,
         },
       });
+      if (!alive.current || !scopeCurrent()) return;
       toast.success(`Reserved ${qty} for ${hours}h`);
       setReserveOpen(false);
       qc.invalidateQueries({ queryKey: ["business-network-inquiries", businessId] });
-    } catch (e: any) {
-      toast.error(e?.message ?? "Failed to reserve");
+    } catch {
+      if (alive.current && scopeCurrent()) toast.error("Could not reserve this request.");
     } finally {
-      setBusy(null);
+      writing.current = false;
+      if (alive.current) setBusy(null);
     }
   }
 
   async function releaseHold() {
+    if (!alive.current || !scopeCurrent() || writing.current) return;
+    writing.current = true;
     setBusy("release");
     try {
       await releaseFn({ data: { inquiryId: row.id, businessId } });
+      if (!alive.current || !scopeCurrent()) return;
       toast.success("Reservation released");
       qc.invalidateQueries({ queryKey: ["business-network-inquiries", businessId] });
-    } catch (e: any) {
-      toast.error(e?.message ?? "Failed to release");
+    } catch {
+      if (alive.current && scopeCurrent()) toast.error("Could not release this request.");
     } finally {
-      setBusy(null);
+      writing.current = false;
+      if (alive.current) setBusy(null);
     }
   }
 
   async function submitFulfill() {
+    if (!alive.current || !scopeCurrent() || writing.current) return;
     if (!fulfillFor) return;
     const priceNum = fulfill.price.trim() === "" ? null : Number(fulfill.price);
     const qtyNum = fulfill.quantity.trim() === "" ? null : Number(fulfill.quantity);

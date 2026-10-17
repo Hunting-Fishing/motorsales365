@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import {
@@ -40,6 +40,13 @@ import {
 import { cn } from "@/lib/utils";
 import { mainCategoriesFor, subcategoriesFor } from "@/data/inventory-taxonomy";
 import { businessKindLabel } from "@/data/business-kinds";
+import { useAuth } from "@/hooks/use-auth";
+import {
+  hasCurrentPrivateRead,
+  privateReadOptions,
+  usePrivateReadReady,
+  usePrivateScopeAlive,
+} from "@/hooks/use-private-read";
 
 /**
  * Six-section inventory form matching the Shop Manager design:
@@ -163,60 +170,82 @@ const SECTIONS: { key: SectionKey; label: string; icon: any }[] = [
 
 const RESTRICTED_PLACEHOLDER = "Visible to owners and managers only";
 
-export function InventoryItemFormDialog({
-  open,
-  onOpenChange,
-  businessId,
-  businessKind,
-  editing,
-  onSaved,
-}: {
+type InventoryItemFormDialogProps = {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   businessId: string;
   businessKind?: string | null;
   editing: any | null;
   onSaved: () => void;
-}) {
+};
+
+export function InventoryItemFormDialog(props: InventoryItemFormDialogProps) {
+  const { user, loading } = useAuth();
+  if (loading || !user || !props.open || !props.businessId) return null;
+  return (
+    <PrivateInventoryItemFormDialog
+      key={`${user.id}:${props.businessId}:${props.editing?.id ?? "new"}:${isInventoryCostRestricted(props.editing)}`}
+      {...props}
+      accountId={user.id}
+    />
+  );
+}
+
+function PrivateInventoryItemFormDialog({
+  open,
+  onOpenChange,
+  businessId,
+  businessKind,
+  editing,
+  onSaved,
+  accountId,
+}: InventoryItemFormDialogProps & { accountId: string }) {
   const [section, setSection] = useState<SectionKey>("basic");
   // Cost, supplier and markup are limited to owners/managers. When the list
   // returned the row without them, lock the fields and never send them back.
   const costRestricted = isInventoryCostRestricted(editing);
   const [form, setForm] = useState<FormState>(() => rowToForm(editing));
   const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
+  const alive = usePrivateScopeAlive();
+  const qc = useQueryClient();
   const upsertFn = useServerFn(upsertBusinessInventoryItem);
   const listLocationsFn = useServerFn(listBusinessPartsLocations);
   const catalogFn = useServerFn(getCanonicalCatalogMatches);
+  const locationKey = ["business-parts-locations", businessId, accountId];
   const locations = useQuery({
-    queryKey: ["business-parts-locations", businessId],
-    queryFn: () => listLocationsFn({ data: { businessId } }),
+    queryKey: locationKey,
+    queryFn: ({ signal }) => listLocationsFn({ data: { businessId }, signal }),
     enabled: open,
-    staleTime: 60_000,
+    ...privateReadOptions,
   });
+  const locationsReady = usePrivateReadReady(qc, locationKey, locations);
+  const locationRows = locationsReady ? (locations.data ?? []) : [];
+  const catalogEnabled =
+    form.manufacturer_part_number.trim().length >= 3 || form.name.trim().length >= 4;
+  const catalogKey = [
+    "inventory-canonical-match",
+    businessId,
+    accountId,
+    form.manufacturer_part_number,
+    form.name,
+  ];
   const catalogMatches = useQuery({
-    queryKey: ["inventory-canonical-match", form.manufacturer_part_number, form.name],
-    queryFn: () =>
+    queryKey: catalogKey,
+    queryFn: ({ signal }) =>
       catalogFn({
         data: {
           query: form.manufacturer_part_number.trim() || form.name.trim(),
           limit: 12,
         },
+        signal,
       }),
-    enabled:
-      open && (form.manufacturer_part_number.trim().length >= 3 || form.name.trim().length >= 4),
-    staleTime: 60_000,
+    enabled: open && catalogEnabled,
+    ...privateReadOptions,
   });
-  const selectedCatalogMatch = (catalogMatches.data ?? []).find(
-    (match) => match.id === form.catalog_part_id,
-  );
-
-  // Reset form whenever the dialog opens or the row changes
-  useMemo(() => {
-    if (open) {
-      setForm(rowToForm(editing));
-      setSection("basic");
-    }
-  }, [open, editing?.id]);
+  const catalogReady = usePrivateReadReady(qc, catalogKey, catalogMatches);
+  const catalogRows = catalogReady ? (catalogMatches.data ?? []) : [];
+  const selectedCatalogMatch = catalogRows.find((match) => match.id === form.catalog_part_id);
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -246,6 +275,7 @@ export function InventoryItemFormDialog({
   const totalInvValue = costNum;
 
   async function save() {
+    if (!alive.current || savingRef.current) return;
     if (!form.name.trim()) {
       setSection("basic");
       toast.error("Item name is required");
@@ -256,6 +286,7 @@ export function InventoryItemFormDialog({
       toast.error("Main category is required");
       return;
     }
+    savingRef.current = true;
     setSaving(true);
     try {
       const num = (v: string) => (v === "" ? null : Number(v));
@@ -310,15 +341,18 @@ export function InventoryItemFormDialog({
           },
         },
       });
+      if (!alive.current) return;
       const { handlePlanLimitResult } = await import("@/lib/plan-limit-toast");
+      if (!alive.current) return;
       if (handlePlanLimitResult(res, { businessId })) return;
       toast.success(editing ? "Item updated" : "Item added");
       onSaved();
-      onOpenChange(false);
-    } catch (e: any) {
-      toast.error(e?.message || "Failed to save");
+      if (alive.current) onOpenChange(false);
+    } catch {
+      if (alive.current) toast.error("Could not save inventory item.");
     } finally {
-      setSaving(false);
+      savingRef.current = false;
+      if (alive.current) setSaving(false);
     }
   }
 
@@ -435,16 +469,29 @@ export function InventoryItemFormDialog({
                 >
                   <Select
                     value={form.catalog_part_id || NO_NETWORK_LOCATION}
-                    onValueChange={(value) =>
-                      set("catalog_part_id", value === NO_NETWORK_LOCATION ? "" : value)
-                    }
+                    disabled={catalogEnabled && !catalogReady}
+                    onValueChange={(value) => {
+                      if (!alive.current) return;
+                      if (
+                        catalogEnabled &&
+                        (!catalogReady ||
+                          !hasCurrentPrivateRead(qc, catalogKey, catalogMatches.data))
+                      )
+                        return;
+                      if (
+                        value !== NO_NETWORK_LOCATION &&
+                        !catalogRows.some((match) => match.id === value)
+                      )
+                        return;
+                      set("catalog_part_id", value === NO_NETWORK_LOCATION ? "" : value);
+                    }}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Canonical catalogue match">
                       <SelectValue placeholder="No canonical link" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value={NO_NETWORK_LOCATION}>No canonical link</SelectItem>
-                      {(catalogMatches.data ?? []).map((match) => (
+                      {catalogRows.map((match) => (
                         <SelectItem key={match.id} value={match.id}>
                           {[match.manufacturer, match.manufacturer_part_number, match.title]
                             .filter(Boolean)
@@ -453,6 +500,29 @@ export function InventoryItemFormDialog({
                       ))}
                     </SelectContent>
                   </Select>
+                  {catalogEnabled && !catalogReady && (
+                    <div
+                      role={catalogMatches.isError ? "alert" : "status"}
+                      className="mt-1 text-xs"
+                    >
+                      <p>
+                        {catalogMatches.isError
+                          ? "Could not load catalogue matches."
+                          : "Checking catalogue matches…"}
+                      </p>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={catalogMatches.isFetching}
+                        onClick={() => void catalogMatches.refetch()}
+                      >
+                        {catalogMatches.isError
+                          ? "Retry catalogue matches"
+                          : "Refresh catalogue matches"}
+                      </Button>
+                    </div>
+                  )}
                   {form.catalog_part_id ? (
                     <div className="mt-2 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-xs">
                       <p className="flex items-center gap-1 font-medium text-primary">
@@ -710,16 +780,30 @@ export function InventoryItemFormDialog({
                 >
                   <Select
                     value={form.location_id || NO_NETWORK_LOCATION}
-                    onValueChange={(value) =>
-                      set("location_id", value === NO_NETWORK_LOCATION ? "" : value)
-                    }
+                    disabled={!locationsReady}
+                    onValueChange={(value) => {
+                      if (
+                        !alive.current ||
+                        !locationsReady ||
+                        !hasCurrentPrivateRead(qc, locationKey, locations.data)
+                      )
+                        return;
+                      if (
+                        value !== NO_NETWORK_LOCATION &&
+                        !locationRows.some(
+                          (location: any) => location.active && location.id === value,
+                        )
+                      )
+                        return;
+                      set("location_id", value === NO_NETWORK_LOCATION ? "" : value);
+                    }}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Network location">
                       <SelectValue placeholder="Business main location" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value={NO_NETWORK_LOCATION}>Business main location</SelectItem>
-                      {(locations.data ?? [])
+                      {locationRows
                         .filter((location: any) => location.active)
                         .map((location: any) => (
                           <SelectItem key={location.id} value={location.id}>
@@ -729,6 +813,24 @@ export function InventoryItemFormDialog({
                         ))}
                     </SelectContent>
                   </Select>
+                  {!locationsReady && (
+                    <div role={locations.isError ? "alert" : "status"} className="mt-1 text-xs">
+                      <p>
+                        {locations.isError
+                          ? "Could not load inventory locations."
+                          : "Checking inventory locations…"}
+                      </p>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={locations.isFetching}
+                        onClick={() => void locations.refetch()}
+                      >
+                        {locations.isError ? "Retry locations" : "Refresh locations"}
+                      </Button>
+                    </div>
+                  )}
                 </Field>
                 <Field label="Shelf / bin">
                   <Input

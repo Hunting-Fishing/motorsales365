@@ -42,7 +42,31 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-17)
 
-**Vehicle-history client privacy repair is local and independently validated.**
+**Parts inventory client privacy repair is local and validated, not published.**
+Inventory, inquiries, capability and kind reads now use account+business keys
+and fresh-only witnesses. Invalidation tears down rows, inquiry drafts and
+editor/catalogue dialogs. The editor and network exposure/audit children also
+scope their caches and pending callbacks, including A-B-A. Existing server DTOs,
+member/manager permission split, cost redaction and stock/financial writers stay
+unchanged. There are 63 distinct passing synthetic cases across three files
+(21 each), not one combined run; [exact trials and limits](evidence/PARTS_INVENTORY_PRIVATE_LIFETIMES.md).
+The changed YAML guard passes 8/8 in 95.9651ms. Full normal TypeScript exits 0
+after ONE test-selector-only correction; that alternative is CONSUMED.
+Eight-file ESLint has 0 errors and 27 no-explicit-any warnings, not a warning-free
+claim. No SQL/runtime test alternative was consumed. Existing six jobs, budgets,
+quarantine, native coverage and OCR remain. No new Linux/headroom/device/native-
+role or owner acceptance is inferred.
+Subject `Fence Parts inventory and editors to the current account scope`, parent
+local e07d948c, same attached draft PR68 at remote577c; main unchanged. NO PUSH
+while published577c unit completion is unknown and Code Review STOP is unchanged.
+Manual-driver label/final-pin, Auth-source, hosting and recovery stops remain.
+All 18+N1–N3/47/12/5/2 and missed Day 2 gates remain; 22 October remains at risk.
+Next independent source lane: `NetworkPartOrderDialog` retains requester/location/
+note state across account changes and does not fence late submit feedback.
+Inspect/fix that client boundary without changing commerce writers or treating
+existing B2B ordering as N2 consumer checkout.
+
+**Prior vehicle-history client privacy repair is local and independently validated.**
 `VehicleHistoryTimeline` now binds private state/cache to account+vehicle and
 tears it down during Auth loading/sign-out. Fresh-only rows/controls, consumed
 abort signals, zero retention and synchronous invalidation checks fence stale
