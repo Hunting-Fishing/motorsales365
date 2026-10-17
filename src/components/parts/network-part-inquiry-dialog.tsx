@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { hashKey } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
-import {
-  submitNetworkPartInquiry,
-} from "@/lib/network-stock.functions";
+import { usePrivateScopeAlive } from "@/hooks/use-private-read";
+import { submitNetworkPartInquiry } from "@/lib/network-stock.functions";
 import type { NetworkStockRow } from "@/lib/network-stock.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,41 +19,80 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 
-export function NetworkPartInquiryDialog({
-  row,
-  onClose,
-  onSubmitted,
-}: {
+type InquiryProps = {
   row: NetworkStockRow | null;
   onClose: () => void;
   onSubmitted?: () => void;
+};
+
+export function NetworkPartInquiryDialog(props: InquiryProps) {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  return (
+    <InquiryAccountBoundary
+      key={hashKey([user?.id ?? null, user?.email ?? null])}
+      {...props}
+      signedIn={!!user}
+      accountEmail={user?.email ?? ""}
+    />
+  );
+}
+
+function InquiryAccountBoundary({
+  row,
+  signedIn,
+  accountEmail,
+  ...props
+}: InquiryProps & { signedIn: boolean; accountEmail: string }) {
+  const accountAlive = usePrivateScopeAlive();
+  if (!row) return null;
+  return (
+    <InquiryForm
+      key={hashKey([row])}
+      {...props}
+      row={row}
+      accountEmail={accountEmail}
+      signedIn={signedIn}
+      isAccountCurrent={() => accountAlive.current}
+    />
+  );
+}
+
+function InquiryForm({
+  row,
+  onClose,
+  onSubmitted,
+  accountEmail,
+  signedIn,
+  isAccountCurrent,
+}: Omit<InquiryProps, "row"> & {
+  row: NetworkStockRow;
+  accountEmail: string;
+  signedIn: boolean;
+  isAccountCurrent: () => boolean;
 }) {
-  const { user } = useAuth();
   const submitFn = useServerFn(submitNetworkPartInquiry);
+  const alive = usePrivateScopeAlive();
+  const writing = useRef(false);
+  const id = useId();
+  const current = () => alive.current && isAccountCurrent();
   const [form, setForm] = useState({
     contact_name: "",
-    contact_email: "",
+    contact_email: accountEmail,
     contact_phone: "",
     quantity: 1,
     message: "",
   });
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (row) {
-      setForm((f) => ({
-        ...f,
-        contact_email: user?.email ?? f.contact_email,
-        quantity: 1,
-        message: "",
-      }));
-    }
-  }, [row, user]);
-
-  if (!row) return null;
+  function setField<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
+    if (current() && !writing.current) setForm((previous) => ({ ...previous, [key]: value }));
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!current() || writing.current) return;
+    writing.current = true;
     setBusy(true);
     try {
       await submitFn({
@@ -69,86 +108,109 @@ export function NetworkPartInquiryDialog({
           message: form.message || null,
         },
       });
-      if (user) {
+      if (!current()) return;
+      onSubmitted?.();
+      if (!current()) return;
+      if (signedIn) {
+        let tracked = false;
         toast.success("Request sent", {
           description: "Track its status in My part requests.",
           action: {
             label: "Track",
             onClick: () => {
+              // Ordinary close retires the form, not this account's tracking
+              // action. Account/loading/unmount transitions retire both.
+              if (!isAccountCurrent() || tracked) return;
+              tracked = true;
               window.location.href = "/parts/my-requests";
             },
           },
         });
       }
-      onSubmitted?.();
-      onClose();
-    } catch (err: any) {
-      toast.error(err?.message ?? "Failed to send request");
+      if (current()) onClose();
+    } catch {
+      if (current())
+        toast.error("Could not confirm the request. Check with the shop before sending it again.");
     } finally {
-      setBusy(false);
+      writing.current = false;
+      if (alive.current) setBusy(false);
     }
   };
 
   return (
-    <Dialog open={!!row} onOpenChange={(o) => !o && onClose()}>
+    <Dialog
+      open
+      onOpenChange={(o) => {
+        if (!o && current()) onClose();
+      }}
+    >
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Request "{row.name}"</DialogTitle>
           <DialogDescription>
             From {row.business_name}
-            {row.city ? ` — ${row.city}` : ""}. The shop will contact you to confirm
-            price and pickup.
+            {row.city ? ` — ${row.city}` : ""}. The shop will contact you to confirm price and
+            pickup.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Your name</Label>
+              <Label htmlFor={`${id}-name`}>Your name</Label>
               <Input
+                id={`${id}-name`}
                 required
                 value={form.contact_name}
-                onChange={(e) => setForm({ ...form, contact_name: e.target.value })}
+                onChange={(e) => setField("contact_name", e.target.value)}
               />
             </div>
             <div>
-              <Label>Quantity</Label>
+              <Label htmlFor={`${id}-quantity`}>Quantity</Label>
               <Input
+                id={`${id}-quantity`}
                 type="number"
                 min={1}
                 value={form.quantity}
-                onChange={(e) =>
-                  setForm({ ...form, quantity: Number(e.target.value) || 1 })
-                }
+                onChange={(e) => setField("quantity", Number(e.target.value) || 1)}
               />
             </div>
             <div>
-              <Label>Email</Label>
+              <Label htmlFor={`${id}-email`}>Email</Label>
               <Input
+                id={`${id}-email`}
                 required
                 type="email"
                 value={form.contact_email}
-                onChange={(e) => setForm({ ...form, contact_email: e.target.value })}
+                onChange={(e) => setField("contact_email", e.target.value)}
               />
             </div>
             <div>
-              <Label>Phone (optional)</Label>
+              <Label htmlFor={`${id}-phone`}>Phone (optional)</Label>
               <Input
+                id={`${id}-phone`}
                 value={form.contact_phone}
-                onChange={(e) => setForm({ ...form, contact_phone: e.target.value })}
+                onChange={(e) => setField("contact_phone", e.target.value)}
               />
             </div>
           </div>
           <div>
-            <Label>Message (optional)</Label>
+            <Label htmlFor={`${id}-message`}>Message (optional)</Label>
             <Textarea
+              id={`${id}-message`}
               rows={3}
               value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              onChange={(e) => setField("message", e.target.value)}
               placeholder="Vehicle year/make/model, preferred pickup time, etc."
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                if (current()) onClose();
+              }}
+            >
               Cancel
             </Button>
             <Button type="submit" disabled={busy}>

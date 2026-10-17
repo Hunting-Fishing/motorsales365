@@ -1,6 +1,6 @@
 # 365 application completion checklist
 
-Updated: 2026-10-17 (Asia/Manila)
+Updated: 2026-10-18 (Asia/Manila)
 
 ## Consolidated current delivery authority
 
@@ -40,9 +40,63 @@ Current integration branch: `completion/365-seven-day-integration`.
 Historical foundation branch: `completion/365-foundation`.
 Security reconciliation branch: `completion/365-security`.
 
-## Current resumption order (2026-10-17)
+## Current resumption order (2026-10-18)
 
-**Parts B2B order-dialog privacy repair is local and validated, not published.**
+**Parts inquiry privacy repair is local and synthetically validated, not published.**
+Recorded18 October2026. Account/email/loading boundaries now retire contact
+drafts and old callbacks; a separately keyed public-source form also resets
+name/email/phone/quantity/message across part/supplier/snapshot/close changes.
+Existing guest submission remains available. Successful account-wide Track
+actions survive ordinary close but retire on account/email/loading/unmount,
+including A-B-A. Single-flight and committed-lifetime witnesses fence stale
+dispatch, dismissal and completion. All five labels now target real input IDs.
+The complete411-byte submit-call block and numeric conversions remain identical
+to parent; server/Auth/permissions/SQL/writers/hosted/Buddy/366 are unchanged.
+[Exact evidence](evidence/PARTS_INQUIRY_PRIVATE_LIFETIMES.md).
+
+First focused trial39/40 in3.68s: the claimed synchronous source-change fixture
+was React-batched rather than committed. ONE reviewed test-only flushSync
+correction retains every assertion and production code; that trial40/40 in2.51s.
+Full TypeScript then found one TS2345: hashKey requires an array, not the row
+object. ONE hashKey([row]) source-shape correction preserves snapshot semantics;
+final changed-source40/40 in3.16s. The TypeScript alternative is CONSUMED.
+That separate test alternative is CONSUMED; recurrence STOPS the affected action pending
+changed cause/source/configuration or owner direction, not another guessed repair.
+This proves committed UI lifetimes, NOT cancellation of a server write or a
+merely queued parent state-change intent. Changed parsed-YAML guard FIRST10/10
+in101.5894ms passes. Full normal TypeScript/lint/final review outcomes are recorded
+in the evidence. No unchanged prior runtime suite is rerun.
+Existing six jobs/budgets/quarantine/native/realOCR remain; the new mandatory
+2min single-worker inquiry test follows the order-dialog step in the unit job.
+
+[The owner-requested16-area audit](evidence/UI_AUDIT_2026_10_18.md) is now durable.
+It distinguishes source findings, sampled live proof and responsive risks;
+inquiry privacy/labels are only a LOCAL candidate, not closure of the other
+audit items or live acceptance. Current-account dashboard/notification/operations/
+header privacy, wrong-order selections, Notes persistence, links/error states,
+catalogue/feature duplicates and layout/accessibility still require work.
+Next bounded independent lane: `src/routes/_authenticated/workspace.index.tsx`
+uses account-unscoped dashboard/employee-context caches. Repair/test the current-
+account private UI boundary without changing server authority, grants or writers.
+Unknown-outcome inquiries require checking with the shop; no durable retry/replay
+or stock/global/native authority follows from these client guards.
+
+Subject `Fence Parts inquiry contacts and callbacks to their current scope`,
+parent local78d36caf; same attached draft PR68 remains remote577c/main70ab892a.
+NO PUSH/cancellation/unchanged diagnostics while published577c unit completion
+remains unknown and Code Review STOP is unchanged. Manual label/final-pin,
+Auth-source, hosting/recovery and raw wildcard stops remain. Audit recurrences
+of raw wildcard and unsupported Markdown reader are STOPPED with prior alternatives
+consumed; no retry/route switch. Existing installed APIs only, no SDK/config change.
+New inquiry evidence patch rejected duplicate operations for the same file
+atomically, before changes. ONE coalesced-operation-per-verified-absolute-path
+alternative succeeded; this document-edit alternative is CONSUMED. Recurrence
+STOPS that affected edit, not another anchor/route guess.
+All18+N1–N3/47/12/5/2 and missedDay2 critical gates remain;18 October has not
+closed native authority/whole recovery/compatible atomic stock/hosting/device/
+owner milestones.22 October21:00Manila remains at risk, not a full-scope forecast.
+
+**Prior Parts B2B order-dialog privacy repair is local and validated, not published.**
 The dialog now scopes its private reader/form to account, source snapshot and
 work order, tears down during Auth loading/sign-out, consumes read abort signals
 and requires a fresh current-mount membership/location read. Invalidation/refetch
