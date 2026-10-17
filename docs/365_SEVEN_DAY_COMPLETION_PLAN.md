@@ -2,7 +2,73 @@
 
 ## Consolidated execution baseline (17 October 2026)
 
-**My Requests has LOCAL A10 client WIP; runtime gate STOPPED, not published.**
+**Parts network has a LOCAL A10 read-state candidate, not published.**
+Recorded18October2026; parent6b77b6c1e66f1abf851f4320190bf3f8aa52dada,
+containing subject `Show Parts network read failures without empty results`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+remote577c/main70ab892a/non-main base unchanged.
+[Exact trials, source pins and limits](evidence/PARTS_NETWORK_READ_STATES.md).
+
+Stock initial/refetch errors now show generic retryable read errors, not empty
+results or cached live-listing counts. Pending/paused initial reads stay loading.
+Next-page errors retain explicitly previously-loaded listings and retry the same
+server offset. Facets pending/error states disable only their four dependent
+selectors, retain free-text filters and hide failed cached options. Current
+disabled callbacks and ALL/mapped items are fenced, including the source-reviewed
+already-open menu path. Catalogue errors show Unavailable with their own retry,
+not0found/no-record; successful CLIENT empty states retain original copy.
+Each explicit retry is read-only; stock/facets/catalogue errors recover independently.
+
+Query AST parity:1infinite+2ordinary query calls and3effects unchanged; keys,
+filters/page20/nextOffset/stale/poll and catalogue limit8 retained. Seven selected
+initializers, VIN/location/Chip/StockRow functions and both dialog/row invocations
+retain selected parity. StockRow exact LF8414B/364631fc...c08 unchanged.
+No server/projection/permission/writer or real API/action change. Default production
+query retries remain; test-client retry:false is synthetic, not app configuration.
+Current disabled/render guards are NOT private lifetimes/global singleflight.
+
+FIRST UI21/25 in4.11s/tests1.73s,4facet cases failed an invalid named-combobox
+selector. Shown role dump has four unnamed comboboxes; first/final shown stacks
+point to the shared helper. Raw failure output is PARTIAL/truncated, not full logs.
+ONE reviewed test-only helper correction selects actual comboboxes and explicitly
+asserts exactly4, retaining all enabled/disabled/free-text/call-count assertions.
+Final25/25 in5.19s/tests2.85s,0fail/skip/cancel. Runtime alternative CONSUMED;
+recurrence stops this affected selector action, no second guessed correction.
+No production/assertion/deadline weakening. The unnamed-control gap remains OPEN.
+Two separate pretrial alternatives CONSUMED: current-disabled Radix Item/callback
+source correction; await observed disabled/enabled DOM around pagination refetch,
+preserving original assertions/deadlines. Neither was a failed-runtime repair.
+ONE NEW documentation alternative removes an unsupported audit-ID attribution;
+all16 IDs/order retained, no audit read/remap or stopped-reader resumption.
+ONE final-addendum reader alternative CONSUMED: two guessed terms gave no hits.
+Guessing stopped; changed exact applied-source markers enabled the bounded tiny
+review. No new budget/older stop closed; recurrence stops that reader.
+
+FIRST new parsed-YAML group1/1 in108.682ms/subtest1.9637ms; separate from UI25.
+FIRST three-file ESLint exit0/0errors/2route any warnings (test+guard0).
+FIRST normal full TypeScript actual exit0/no diagnostics.
+UI/lint/full TypeScript serialized through actual exit. Later metadata reading
+and formatting briefly overlapped before the reader's observed exit; both exited0.
+No full-pipeline serialization/headroom claim. No executable source/test change
+after final25. New mandatory unconditional2min/maxWorkers1 CI follows My Requests;
+six jobs/budgets/quarantine/native/manual/OCR/noDocker unchanged. No own-head Linux/
+full-head runtime headroom/build/API/native/device/owner/live acceptance follows.
+
+My Requests runtime STOP remains unchanged (first71/72 then failed isolated
+alternative); this independent25 pass does NOT reopen it. All older stopped actions,
+consumed alternatives, all16 IDs/fix order and18+N1–N3 remain. Audit untouched,
+not read/appended/reaccepted; new six-doc review is not older PARTIAL review closure.
+Next bounded independent lane: public stock/facets/catalogue server read response
+contracts; existing rows??[] normalizations mean valid CLIENT empty data is NOT
+proven backend healthy-empty. A10 remains PARTIAL; A02 durability/coverage,
+A07 private Notes and accessibility remain OPEN. Unknown financial/stock/
+Storage outcomes durably reconcile before retry. No SQL/migration/grant/generated/
+dependency/Storage/hosted/Buddy/366 mutation or real customer/financial/stock action.
+Published577c unit terminal UNKNOWN: no push/cancel/deploy/unchanged diagnostics/
+status/log/CLI/dashboard fallback.22Oct21:00Manila remains at risk; native authority/
+whole recovery/compatible stock/hosting/device/owner/main/live gates are not waived.
+
+**Prior My Requests LOCAL A10 client WIP; runtime gate STOPPED, not published.**
 Recorded18October2026; parentcdac8f309e24ec557ae34328959275fa8b5e42f9,
 containing subject `Prepare My Requests privacy boundaries with an explicit runtime stop`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

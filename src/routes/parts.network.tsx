@@ -119,7 +119,17 @@ function NetworkStockPage() {
   );
 
   const PAGE_SIZE = 20;
-  const { data, isFetching, isFetchingNextPage, fetchNextPage, hasNextPage } = useInfiniteQuery({
+  const {
+    data,
+    isError,
+    isPending,
+    isFetching,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+    hasNextPage,
+    refetch,
+  } = useInfiniteQuery({
     queryKey: ["network-stock", filters],
     queryFn: ({ pageParam }) =>
       searchFn({ data: { ...filters, limit: PAGE_SIZE, offset: pageParam as number } }),
@@ -134,11 +144,18 @@ function NetworkStockPage() {
   const rows = useMemo(() => (data?.pages ?? []).flatMap((p) => p.rows), [data]);
   const total = data?.pages?.[0]?.total ?? null;
 
-  const { data: facets } = useQuery({
+  const {
+    data: facetsData,
+    isError: facetsError,
+    isPending: facetsPending,
+    isFetching: facetsFetching,
+    refetch: refetchFacets,
+  } = useQuery({
     queryKey: ["network-stock-facets"],
     queryFn: () => facetsFn(),
     staleTime: 60_000,
   });
+  const facets = facetsError ? undefined : facetsData;
 
   const vehicleHasCriteria = !!(
     search.q ||
@@ -147,7 +164,13 @@ function NetworkStockPage() {
     search.year ||
     search.vin
   );
-  const { data: catalogMatches = [], isFetching: catalogFetching } = useQuery({
+  const {
+    data: catalogMatches = [],
+    isError: catalogError,
+    isPending: catalogPending,
+    isFetching: catalogFetching,
+    refetch: refetchCatalog,
+  } = useQuery({
     queryKey: [
       "canonical-parts-catalog",
       search.q,
@@ -362,22 +385,46 @@ function NetworkStockPage() {
               )}
             </div>
 
+            {facetsError ? (
+              <div role="alert" className="space-y-2 text-sm">
+                <p>Filter options could not be loaded.</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={facetsFetching}
+                  onClick={() => {
+                    if (!facetsFetching) void refetchFacets({ cancelRefetch: false });
+                  }}
+                >
+                  Retry filters
+                </Button>
+              </div>
+            ) : facetsPending ? (
+              <p role="status" className="text-sm text-muted-foreground">
+                Loading filter options…
+              </p>
+            ) : null}
+
             <FilterSelect
               label="Category"
               value={search.category}
               options={facets?.categories ?? []}
+              disabled={facetsPending || facetsError}
               onChange={(v) => setParam({ category: v })}
             />
             <FilterSelect
               label="Brand"
               value={search.brand}
               options={facets?.brands ?? []}
+              disabled={facetsPending || facetsError}
               onChange={(v) => setParam({ brand: v })}
             />
             <FilterSelect
               label="Province"
               value={search.province}
               options={facets?.provinces ?? []}
+              disabled={facetsPending || facetsError}
               onChange={(v) => setParam({ province: v })}
             />
 
@@ -430,6 +477,7 @@ function NetworkStockPage() {
                 label="Make"
                 value={search.make}
                 options={facets?.makes ?? []}
+                disabled={facetsPending || facetsError}
                 onChange={(v) => setParam({ make: v, model: "" })}
               />
               <div>
@@ -497,10 +545,32 @@ function NetworkStockPage() {
 
         <div>
           {vehicleHasCriteria ? (
-            <CanonicalCatalogPanel matches={catalogMatches} loading={catalogFetching} />
+            <CanonicalCatalogPanel
+              matches={catalogMatches}
+              loading={catalogPending || catalogFetching}
+              error={catalogError}
+              retrying={catalogFetching}
+              onRetry={() => {
+                if (!catalogFetching) void refetchCatalog({ cancelRefetch: false });
+              }}
+            />
           ) : null}
 
-          {isFetching && rows.length === 0 ? (
+          {isError && !isFetchNextPageError ? (
+            <Card role="alert" className="p-6 space-y-3 text-sm">
+              <p>Network stock could not be loaded.</p>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={isFetching}
+                onClick={() => {
+                  if (!isFetching) void refetch({ cancelRefetch: false });
+                }}
+              >
+                Retry stock
+              </Button>
+            </Card>
+          ) : isPending || (isFetching && rows.length === 0) ? (
             <Card className="p-6 text-sm text-muted-foreground">Loading network stock…</Card>
           ) : rows.length === 0 ? (
             <Card className="p-8 text-center">
@@ -528,7 +598,8 @@ function NetworkStockPage() {
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">
                 Showing {rows.length}
-                {total != null ? ` of ${total}` : ""} live listing
+                {total != null ? ` of ${total}` : ""}{" "}
+                {isFetchNextPageError ? "previously loaded" : "live"} listing
                 {(total ?? rows.length) === 1 ? "" : "s"}
                 {search.q ? ` for "${search.q}"` : ""}
               </p>
@@ -543,14 +614,25 @@ function NetworkStockPage() {
                   filterYear={search.year}
                 />
               ))}
+              {isFetchNextPageError ? (
+                <p role="alert" className="text-sm">
+                  More network stock could not be loaded. Previously loaded listings are shown.
+                </p>
+              ) : null}
               {hasNextPage && (
                 <div className="flex justify-center pt-2">
                   <Button
                     variant="outline"
-                    onClick={() => fetchNextPage()}
-                    disabled={isFetchingNextPage}
+                    onClick={() => {
+                      if (!isFetching) void fetchNextPage();
+                    }}
+                    disabled={isFetching}
                   >
-                    {isFetchingNextPage ? "Loading…" : "Load more"}
+                    {isFetchingNextPage
+                      ? "Loading…"
+                      : isFetchNextPageError
+                        ? "Retry more stock"
+                        : "Load more"}
                   </Button>
                 </div>
               )}
@@ -578,24 +660,34 @@ function FilterSelect({
   label,
   value,
   options,
+  disabled,
   onChange,
 }: {
   label: string;
   value: string;
   options: string[];
+  disabled?: boolean;
   onChange: (v: string) => void;
 }) {
   return (
     <div>
       <Label className="text-xs">{label}</Label>
-      <Select value={value || ALL} onValueChange={(v) => onChange(v === ALL ? "" : v)}>
+      <Select
+        value={value || ALL}
+        onValueChange={(v) => {
+          if (!disabled) onChange(v === ALL ? "" : v);
+        }}
+        disabled={disabled}
+      >
         <SelectTrigger className="h-8">
           <SelectValue placeholder={`All ${label.toLowerCase()}`} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value={ALL}>All {label.toLowerCase()}</SelectItem>
+          <SelectItem value={ALL} disabled={disabled}>
+            All {label.toLowerCase()}
+          </SelectItem>
           {options.map((o) => (
-            <SelectItem key={o} value={o}>
+            <SelectItem key={o} value={o} disabled={disabled}>
               {o}
             </SelectItem>
           ))}
@@ -608,9 +700,15 @@ function FilterSelect({
 function CanonicalCatalogPanel({
   matches,
   loading,
+  error,
+  retrying,
+  onRetry,
 }: {
   matches: CatalogMatch[];
   loading: boolean;
+  error: boolean;
+  retrying: boolean;
+  onRetry: () => void;
 }) {
   return (
     <Card className="mb-5 overflow-hidden border-primary/20">
@@ -623,9 +721,18 @@ function CanonicalCatalogPanel({
             Verified fitment evidence is ranked above broad legacy compatibility.
           </p>
         </div>
-        <Badge variant="outline">{loading ? "Matching…" : `${matches.length} found`}</Badge>
+        <Badge variant="outline">
+          {error ? "Unavailable" : loading ? "Matching…" : `${matches.length} found`}
+        </Badge>
       </div>
-      {loading ? (
+      {error ? (
+        <div role="alert" className="p-4 space-y-3 text-sm">
+          <p>Canonical catalogue matches could not be loaded.</p>
+          <Button type="button" variant="outline" disabled={retrying} onClick={onRetry}>
+            Retry catalogue
+          </Button>
+        </div>
+      ) : loading ? (
         <div className="p-4 text-sm text-muted-foreground">
           Checking canonical numbers and vehicle profiles…
         </div>
