@@ -2,7 +2,65 @@
 
 ## Consolidated execution baseline (17 October 2026)
 
-**Parts inquiry privacy repair is local and synthetically validated, not published.**
+**Shop Manager home privacy repair is local and synthetically validated, not published.**
+Recorded18 October2026. Existing Auth loading/sign-out now tears down an
+account-keyed reader. Fresh account-scoped employee context precedes all six
+dashboard reads; the dashboard key includes the whole returned shop/profile/
+access snapshot. All seven reads consume AbortSignal; inherited, pending,
+failed, invalidated and refetching private data is masked. Exact current cache/
+data identity, captured retry-state and instance witnesses fence old navigation,
+retry and realtime callbacks, including A-B-A. Read failures are generic and
+retryable, not fabricated zero counts or healthy stock. The31-link source and
+dashboard arithmetic remain LF-identical to parent; server/writers/permissions
+are unchanged. Optional scoped realtime preserves all24 tables and the existing
+default caller contract. [Implementation and limits](evidence/SHOP_DASHBOARD_PRIVATE_LIFETIMES.md).
+
+FIRST route43/43 in11.18s/tests9.36s. Hook FIRST15/17: nested StrictMode did not
+exercise initial effect replay. ONE test-only root reactStrictMode:true fixture
+correction preserved all assertions/production; final17/17 in1.25s/tests36ms.
+That hook test alternative is CONSUMED; recurrence STOPS that action pending
+changed cause/source/configuration or owner direction. These are separate
+cohorts, not one60-case run. Changed parsed-YAML guard FIRST1/1 in115.0011ms.
+The new unconditional2min single-worker step follows inquiry privacy in the
+existing unit job; six jobs/budgets/quarantine/native/realOCR remain. Final
+TypeScript/lint/format/review results and exact LF pins belong in the evidence.
+
+**A12 is PARTIAL and its unsupported mapping action is STOPPED for policy.**
+Unknown/malformed/failed/empty context no longer reveals all dashboard links.
+The19 established mappings remain, but12 unmapped tools and KPI/recent/Inventory
+affordances still lack comprehensive module filtering. The retained resolver
+returns22 named modules for five privileged roles, not a31-link wildcard;
+can_manage is a different predicate. No safe alias/wildcard alternative preserves
+the existing permission contract. Needed: owner-approved tool/role/module matrix
+and subsequent least-privilege acceptance, not invented grants or a silent feature
+cut. [The audit](evidence/UI_AUDIT_2026_10_18.md) retains all16 areas.
+Next independent lane is A02 notifications-provider account/business lifetimes.
+
+Subject `Fence Shop Manager dashboard reads to the current account`, parent
+local84fc9a63; same attached draft PR68 remote577c/main70ab892a unchanged.
+NO PUSH/cancel/unchanged diagnostic fallback while published577c unit terminal
+state remains unknown and Code Review STOP persists. Manual label/final-pin,
+Auth-source/hosting/recovery and raw wildcard/Markdown-reader stops remain.
+Parent-route guessed reader used ONE successful actual-inventory correction;
+that lookup alternative is consumed. A separately guessed unit-runner filename
+was absent: that lookup is STOPPED without another guess; the already observed
+workflow supplies the actual npx command. Reviewer raw-wildcard recurrence,
+retired legacy-directory and guessed role-route extension lookups are STOPPED;
+a clipped final review used ONE successful bounded same-file read. A later bulk
+tracked-diff reader clipped again: that action is STOPPED, prior read alternative
+consumed, no unchanged retry or fallback. Source/CI and complete new-file reviews
+are clear; the overall13-file independent integrated review remains PARTIAL.
+Needed before that review resumes: changed reading configuration/source or owner
+direction. Full normal TypeScript exits0/no diagnostics; five-file ESLint exits0
+with0 errors/15 warnings, including one new Fast Refresh export warning, not a
+warning-free or pre-existing-only result. Final validation-doc patch refused
+out-of-order evidence hunks atomically before changes; ONE observed ascending-
+hunk correction succeeded. That NEW validation-edit alternative is CONSUMED;
+recurrence STOPS that edit, not the already stopped manual-driver pin action.
+No production or native execution followed. All18+N1–N3/47/12/5/2 and missedDay2 critical gates
+remain;22 October21:00Manila is at risk, not a supported full-scope forecast.
+
+**Prior Parts inquiry privacy repair is local and synthetically validated, not published.**
 Recorded18 October2026. Account/email/loading boundaries now retire contact
 drafts and old callbacks; a separately keyed public-source form also resets
 name/email/phone/quantity/message across part/supplier/snapshot/close changes.
