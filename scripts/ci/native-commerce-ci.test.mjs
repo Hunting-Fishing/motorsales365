@@ -561,7 +561,7 @@ test("Shop dashboard privacy regression stays mandatory and single-worker", () =
 test("Workspace notification privacy regression stays mandatory and single-worker", () => {
   const name = "Workspace notification private lifetimes (synthetic client, never quarantined)";
   const command =
-    "npx vitest run src/components/business-workspace/notifications-provider.private-lifetimes.test.tsx src/components/business-workspace/notification-bell.private-lifetimes.test.tsx --maxWorkers=1";
+    "npx vitest run src/components/business-workspace/notifications-provider.private-lifetimes.test.tsx src/components/business-workspace/notification-bell.private-lifetimes.test.tsx src/components/business-workspace/notifications-provider.continuity.test.tsx --maxWorkers=1";
   const job = workflow.jobs.test;
   assert.equal(job.if, undefined);
   assert.equal(job["continue-on-error"], undefined);

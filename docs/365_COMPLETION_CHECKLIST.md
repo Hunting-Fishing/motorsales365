@@ -42,7 +42,57 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
-**Workspace notification privacy is a LOCAL PARTIAL candidate, not published.**
+**Notification refresh continuity has a LOCAL PARTIAL A02 candidate, not published.**
+Recorded18October2026, parent eae63517529efcb1fe046053ddd42e55498cdd20.
+The verified account/business/owner lease now keeps one realtime channel through
+same-owner manual/focus/event refetches. Pending events never inspect/store their
+payload, IDs or bodies and create no toast/audio/browser output: only one dirty
+hint survives under that lease. An idle same-owner settlement coalesces one exact
+non-cancelling follow-up; a later event can request one later read. Error/owner/
+account/business/loading/sign-out/unmount retire hints/channel permanently,
+including observed A-B-A. Existing fresh-ready filters/copy/actions and private
+read/permission/owned-resource guards remain.
+[Implementation and limits](evidence/WORKSPACE_NOTIFICATION_REFRESH_CONTINUITY.md).
+
+Intentional read-only change: an event in invalidated-but-idle state may start
+one fresh read after validating its retained same-owner scope, WITHOUT treating
+that cached state as fresh display or native authority. The three adjusted old
+tests pin this and retained-channel usability; they do not weaken masking,
+old-context/refetch/permission or owner-retirement assertions.
+
+FIRST changed provider54/54 in35.02s/tests2.40s; FIRST new continuity24/24 in
+3.87s/tests2.14s, separate files/runs, NOT one78-case run or a new bell19 pass.
+FIRST changed YAML group1/1 in130.7095ms. Four-file ESLint exits0 with0errors/
+15warnings (one new any warning), not warning-free. Full normal TypeScript exits0
+with no diagnostics. Focused trials were serialized; lint returned still running
+and TypeScript was launched before its completion, briefly overlapping these
+read-only checks. Record this deviation; do not claim fully serialized validation
+or full-head runtime/memory headroom. No new runtime/test/SQL/lint correction or
+alternative was consumed; prior consumed alternatives/stops are not reset.
+
+**A02 remains PARTIAL, not reliable/no-loss delivery or full recovery.** Pending
+events do NOT replay individual popups. Follow-up reads reconcile only selected
+unread lists: targeted tow offers are absent from the provider-only tow query;
+status/windows/limits and A10 swallowed DAO errors further limit coverage.
+Paused/offline/real Supabase/OS delivery/native authority/API/device/owner/live
+acceptance remain unverified. No server/Auth/role/permission/writer/financial/
+stock/SQL/migration/grant/generated/dependency/Storage/hosted/Buddy/366 change,
+real notification, permission prompt, adapter activation or customer outreach.
+The bounded local channel/refresh slice is implemented and tested; next independent
+work may proceed to A03/A06 Parts Operations privacy and exact order-line drafts,
+while A02/A10 delivery acceptance remains open. All16 audit IDs and18+N1–N3 remain.
+
+Source/tests/CI have new bounded independent reviews; final document/format/pin
+outcomes belong in the evidence. Prior05069 bulk review and eae635 audit-DIFF
+reader STOP/PARTIAL remain, not resumed or inherited as accepted. A12 policy,
+manual-label/final-pin, CodeReview/Auth-source/hosting/recovery/wildcard/Markdown
+and all other stops/consumed alternatives persist. Same attached draft PR68,
+remote577c/main70ab892a unchanged. Published577c unit117292126712 is UNKNOWN:
+NO PUSH/cancel/elapsed-time inference/unchanged diagnostics or alternative-route
+fallback.22October21:00Manila remains at risk without a supported full-scope
+forecast, silently smaller MVP or waived release gates.
+
+**Prior workspace notification privacy is a LOCAL PARTIAL candidate, not published.**
 Recorded 18 October 2026. Existing Auth loading/sign-out now retires an account+
 business keyed reader. Fresh read/cached-state/instance witnesses and AbortSignal
 mask pending/failed/invalidated data and fence captured item, refresh, permission

@@ -1,5 +1,18 @@
 # Workspace notification private client lifetimes
 
+## Current continuation (18 October 2026)
+
+The [bounded refresh-continuity candidate](WORKSPACE_NOTIFICATION_REFRESH_CONTINUITY.md)
+now retains the verified same-owner channel through reads and coalesces pending
+events into fresh selected-list reads without payload storage or popup replay.
+Its FIRST new24 and changed54 passed separately; it is LOCAL PARTIAL, not actual
+delivery/A10/native/API/device/owner/live acceptance. Exact results/pins and the
+lint/TypeScript execution overlap belong in that new evidence. The historical
+ready-only gap and source pins below describe the prior eae63517 slice, not
+the current continuation. Neither stopped audit-DIFF/bulk reader was resumed.
+
+## Prior privacy implementation evidence
+
 Recorded 18 October 2026, Asia/Manila. Subject:
 `Fence workspace notifications to the current account and business`.
 Parent `05069f7a295bed57d22e20e09227c313ae0048fe`; same attached

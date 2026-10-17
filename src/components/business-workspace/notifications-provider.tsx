@@ -23,6 +23,7 @@ import {
 } from "@/hooks/use-private-read";
 
 type Counts = { tow: number; inquiries: number; bookings: number; messages: number; total: number };
+type NotificationLease = { ownerId: string | null; dirty: boolean; draining: boolean };
 
 type Ctx = {
   businessId: string;
@@ -178,23 +179,31 @@ function ScopedNotifications({
 
   // A lease survives an ordinary same-owner refresh, but a committed owner
   // change/error retires it permanently, including owner A-B-A transitions.
-  const ownerLease = useRef<{ ownerId: string | null } | undefined>(undefined);
+  const ownerLease = useRef<NotificationLease | undefined>(undefined);
+  const [realtimeLease, setRealtimeLease] = useState<NotificationLease>();
+  const [refreshHint, setRefreshHint] = useState<{ lease: NotificationLease }>();
   const currentRead = useRef<
-    { data: NonNullable<Ctx["data"]>; lease: { ownerId: string | null } } | undefined
+    { data: NonNullable<Ctx["data"]>; lease: NotificationLease } | undefined
   >(undefined);
   const seenRef = useRef<Set<string>>(new Set());
   useLayoutEffect(() => {
     if (!data) {
       currentRead.current = undefined;
       if (q.isError) {
+        if (ownerLease.current) ownerLease.current.dirty = false;
         ownerLease.current = undefined;
+        setRealtimeLease(undefined);
+        setRefreshHint(undefined);
         dismissOwned();
       }
       return;
     }
     if (!ownerLease.current || ownerLease.current.ownerId !== data.ownerId) {
+      if (ownerLease.current) ownerLease.current.dirty = false;
       dismissOwned();
-      ownerLease.current = { ownerId: data.ownerId };
+      ownerLease.current = { ownerId: data.ownerId, dirty: false, draining: false };
+      setRealtimeLease(ownerLease.current);
+      setRefreshHint(undefined);
       seenRef.current = new Set();
     }
     currentRead.current = { data, lease: ownerLease.current };
@@ -206,11 +215,51 @@ function ScopedNotifications({
   useLayoutEffect(
     () => () => {
       currentRead.current = undefined;
+      if (ownerLease.current) ownerLease.current.dirty = false;
       ownerLease.current = undefined;
       dismissOwned();
     },
     [dismissOwned],
   );
+
+  // Pending events carry only a lease-scoped dirty bit, never payloads or IDs.
+  // Claim it before dispatch so an event during this read can request one later
+  // read. The exact fetch state and per-lease latch prevent cancellation/bursts.
+  useEffect(() => {
+    const lease = refreshHint?.lease;
+    if (!lease || !lease.dirty || lease.draining || !alive.current || ownerLease.current !== lease)
+      return;
+    const state = qc.getQueryState(queryKey);
+    if (
+      state?.status !== "success" ||
+      state.fetchStatus !== "idle" ||
+      !isNotificationData(state.data) ||
+      state.data.ownerId !== lease.ownerId
+    )
+      return;
+    const read = currentRead.current;
+    if (
+      !state.isInvalidated &&
+      (read?.lease !== lease || !hasCurrentPrivateRead(qc, queryKey, read.data))
+    )
+      return;
+    lease.dirty = false;
+    lease.draining = true;
+    setRefreshHint(undefined);
+    const finish = () => {
+      lease.draining = false;
+      if (
+        lease.dirty &&
+        alive.current &&
+        ownerLease.current === lease &&
+        qc.getQueryState(queryKey)?.status === "success"
+      )
+        setRefreshHint({ lease });
+    };
+    void qc
+      .invalidateQueries({ queryKey, exact: true }, { cancelRefetch: false })
+      .then(finish, finish);
+  }, [refreshHint, data, q.fetchStatus, alive, qc, queryKey]);
 
   const requestBrowserPermission = async () => {
     const permissionLease = ownerLease.current;
@@ -261,11 +310,11 @@ function ScopedNotifications({
 
   // Realtime subscriptions
   useEffect(() => {
-    if (!data || !ownerLease.current) return;
+    if (!realtimeLease) return;
     let active = true;
-    const lease = ownerLease.current;
-    const ownerId = data.ownerId;
-    const currentEvent = () => active && isCurrent() && ownerLease.current === lease;
+    const lease = realtimeLease;
+    const ownerId = lease.ownerId;
+    const currentScope = () => active && alive.current && ownerLease.current === lease;
     const currentAction = () => {
       const read = currentRead.current;
       return (
@@ -275,6 +324,7 @@ function ScopedNotifications({
         hasCurrentPrivateRead(qc, queryKey, read.data)
       );
     };
+    const currentEvent = () => currentScope() && currentAction();
     const acceptRow = (row: any) => {
       if (
         !currentEvent() ||
@@ -286,6 +336,24 @@ function ScopedNotifications({
         return false;
       seenRef.current.add(row.id);
       return true;
+    };
+    const readEvent = (payload: any) => {
+      if (!currentScope()) return;
+      if (!currentEvent()) {
+        const state = qc.getQueryState(queryKey);
+        if (
+          state?.status === "success" &&
+          isNotificationData(state.data) &&
+          state.data.ownerId === lease.ownerId &&
+          !lease.dirty
+        ) {
+          lease.dirty = true;
+          setRefreshHint({ lease });
+        }
+        return;
+      }
+      const row = payload?.new;
+      return acceptRow(row) ? row : undefined;
     };
 
     const showToast = (
@@ -378,8 +446,8 @@ function ScopedNotifications({
           filter: `provider_id=eq.${ownerId}`,
         },
         (payload: any) => {
-          const row = payload.new;
-          if (!acceptRow(row)) return;
+          const row = readEvent(payload);
+          if (!row) return;
           showToast(
             "tow",
             "New tow request",
@@ -390,7 +458,8 @@ function ScopedNotifications({
                 params: { businessId },
               }),
           );
-          if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
+          if (currentEvent())
+            void qc.invalidateQueries({ queryKey, exact: true }, { cancelRefetch: false });
         },
       );
       // Also catch when an open request is targeted to us via requested_provider_id
@@ -403,8 +472,8 @@ function ScopedNotifications({
           filter: `requested_provider_id=eq.${ownerId}`,
         },
         (payload: any) => {
-          const row = payload.new;
-          if (!acceptRow(row)) return;
+          const row = readEvent(payload);
+          if (!row) return;
           showToast(
             "tow",
             "Tow request offered to you",
@@ -412,7 +481,8 @@ function ScopedNotifications({
             () =>
               navigate({ to: "/dashboard/business/$businessId/dispatch", params: { businessId } }),
           );
-          if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
+          if (currentEvent())
+            void qc.invalidateQueries({ queryKey, exact: true }, { cancelRefetch: false });
         },
       );
 
@@ -425,12 +495,13 @@ function ScopedNotifications({
           filter: `recipient_id=eq.${ownerId}`,
         },
         (payload: any) => {
-          const row = payload.new;
-          if (!acceptRow(row)) return;
+          const row = readEvent(payload);
+          if (!row) return;
           showToast("message", "New message", (row.body ?? "").slice(0, 120), () =>
             navigate({ to: "/dashboard/inbox" as any }),
           );
-          if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
+          if (currentEvent())
+            void qc.invalidateQueries({ queryKey, exact: true }, { cancelRefetch: false });
         },
       );
     }
@@ -444,15 +515,16 @@ function ScopedNotifications({
         filter: `business_id=eq.${businessId}`,
       },
       (payload: any) => {
-        const row = payload.new;
-        if (!acceptRow(row)) return;
+        const row = readEvent(payload);
+        if (!row) return;
         showToast(
           "inquiry",
           `New inquiry from ${row.name ?? "customer"}`,
           (row.message ?? "").slice(0, 120),
           () => navigate({ to: `/dashboard/business/${businessId}` as any }),
         );
-        if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
+        if (currentEvent())
+          void qc.invalidateQueries({ queryKey, exact: true }, { cancelRefetch: false });
       },
     );
 
@@ -465,15 +537,16 @@ function ScopedNotifications({
         filter: `business_id=eq.${businessId}`,
       },
       (payload: any) => {
-        const row = payload.new;
-        if (!acceptRow(row)) return;
+        const row = readEvent(payload);
+        if (!row) return;
         showToast(
           "booking",
           `New booking from ${row.customer_name ?? "customer"}`,
           `Starts ${new Date(row.starts_at).toLocaleString()}`,
           () => navigate({ to: `/dashboard/business/${businessId}` as any }),
         );
-        if (currentEvent()) void qc.invalidateQueries({ queryKey, exact: true });
+        if (currentEvent())
+          void qc.invalidateQueries({ queryKey, exact: true }, { cancelRefetch: false });
       },
     );
 
@@ -482,7 +555,7 @@ function ScopedNotifications({
       active = false;
       supabase.removeChannel(channel);
     };
-  }, [accountId, businessId, data, alive, isCurrent, navigate, qc, queryKey]);
+  }, [accountId, businessId, realtimeLease, alive, navigate, qc, queryKey]);
 
   const value: Ctx = {
     businessId,

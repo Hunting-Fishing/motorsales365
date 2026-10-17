@@ -651,21 +651,34 @@ describe("private workspace notification provider lifetimes", () => {
     },
   );
 
-  it("deduplicates a newly emitted event across successful same-owner refetches", async () => {
+  it("deduplicates across same-owner refetches while keeping the same channel usable", async () => {
     show();
     await ready();
     const old = registration();
+    const retained = channel();
     act(() => {
       emit(old);
     });
+    await waitFor(() => expect(state.read).toHaveBeenCalledTimes(2));
     await ready();
+    expect(channel()).toBe(retained);
+    expect(state.channels).toHaveLength(1);
     act(() => {
       emit(registration());
-      emit(old, { id: "retired-channel-new-id", body: "PRIVATE-OLD-CHANNEL" });
+      emit(old);
     });
     expect(state.toasts).toHaveLength(1);
     expect(state.play).toHaveBeenCalledTimes(1);
     expect(browserNotifications).toHaveLength(1);
+    act(() => {
+      emit(old, { id: "retained-channel-new-id", body: "PRIVATE-CURRENT-CHANNEL" });
+    });
+    expect(state.toasts).toHaveLength(2);
+    expect(state.toasts[1].options?.description).toBe("PRIVATE-CURRENT-CHANNEL");
+    expect(state.play).toHaveBeenCalledTimes(2);
+    expect(browserNotifications).toHaveLength(2);
+    await waitFor(() => expect(state.read).toHaveBeenCalledTimes(3));
+    await ready();
   });
 
   it("synchronously masks invalidated data and blocks captured read/event/permission witnesses until refresh", async () => {
@@ -674,34 +687,43 @@ describe("private workspace notification provider lifetimes", () => {
     await ready();
     const old = current();
     const callback = registration();
+    const pending = deferred<Notifications>();
+    state.read.mockReturnValueOnce(pending.promise);
     act(() => {
       void view.client.invalidateQueries({ queryKey: key(), exact: true, refetchType: "none" });
       expect(old.isCurrent()).toBe(false);
       emit(callback);
       old.requestBrowserPermission();
     });
-    masked("refresh");
+    masked("loading");
     noEventEffects();
     expect(state.permission).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Test refresh" }));
+    expect(state.read).toHaveBeenCalledTimes(2);
+    await settle(() => pending.resolve(data()));
     await ready();
     expect(old.isCurrent()).toBe(false);
   });
 
-  it("rejects captured read/event/refetch witnesses after the exact cache state changes", async () => {
+  it("rejects captured read/refetch witnesses while a nonfresh event requests one fresh read", async () => {
     const view = show();
     await ready();
     const old = current();
     const callback = registration();
+    const pending = deferred<Notifications>();
+    state.read.mockReturnValueOnce(pending.promise);
     act(() => {
       view.client.setQueryData(key(), data("REPLACED"));
       expect(old.isCurrent()).toBe(false);
       emit(callback);
       old.refetch();
     });
-    expect(state.read).toHaveBeenCalledTimes(1);
+    expect(state.read).toHaveBeenCalledTimes(2);
     noEventEffects();
-    await ready("REPLACED");
+    masked("loading");
+    await settle(() => pending.resolve(data("FRESH")));
+    await ready("FRESH");
+    expect(old.isCurrent()).toBe(false);
+    expect(state.read).toHaveBeenCalledTimes(2);
   });
 
   it("keeps owned View actions through ordinary same-owner refetch, blocked only while pending", async () => {
