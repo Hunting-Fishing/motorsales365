@@ -2,7 +2,65 @@
 
 ## Current delivery authority (18 October 2026)
 
-**Inventory Notes has a LOCAL A07 persistence candidate, not published.**
+**Notification reads have a LOCAL A10 error-contract candidate, not published.**
+Recorded18October2026; parentd7b7757d0bc5e0913ea2f42733fad545e3926632,
+containing subject `Reject failed notification reads instead of healthy empty results`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+remote577c/main70ab892a/non-main base unchanged.
+[Five source pins, exact tests and limits](evidence/NOTIFICATION_READ_ERROR_CONTRACTS.md).
+
+Workspace membership error/malformed boolean rejects generically; verified false
+alone remains Forbidden via local sentinel identity, not provider message matching.
+Owner error/malformed record rejects; successful data:null/own owner_id:null still
+skips ONLY tow/messages. Four selected list errors/nonarrays reject the whole
+response, not partial counts/default empty arrays. Personal item errors/nonarray
+and unread-count errors or counts other than nonnegative safe integers reject;
+genuine[]/0 remain valid. Transport/build exceptions are sanitized in these readers.
+No new permission policy, Auth wrapper, query/filter/window/status/limit or DTO.
+
+Independent structural query-call AST vectors match parent30workspace/17personal;
+both personal writers sit in an EXACT LF-identical1000B suffix. Server READ behavior
+intentionally changed; no financial/stock/mark-read writer or role/RLS change.
+Arrays are container-validated, NOT individual row DTO/native authority proof.
+Parallel workspace SELECTs and sequential personal item/count SELECTs are NOT
+transaction snapshots or guarantees of stable counts; rejection does not cancel
+already-started server SELECTs. Existing client privacy/read lifetimes unchanged.
+
+FIRST actual111/111 in1file3.70s/tests99ms,0fail/skip/cancel (68workspace/42personal/
+1registration), NOT actual Auth middleware/API/database execution. FIRST new YAML
+group1/1 in95.8131ms/subtest2.2496ms. FIRST four-file ESLint exit0/0errors/3warnings
+(all personal server); FIRST normal full TypeScript exit0/no diagnostics.
+No runtime/test/type/lint/SQL alternative consumed, no executable change after
+passing cohorts. Heavy validation serialized through actual exit. New mandatory
+unconditional2min single-worker CI follows Notes; six jobs/budgets/quarantine/
+native/realOCR/Docker unchanged. No own-head Linux/full-head runtime headroom,
+build/hosting/native/API/device/owner/main/live acceptance follows.
+
+ONE pretrial source correction alternative CONSUMED: runtime .some array guard
+did not narrow nullable inferred response properties; reviewed post-guard data!
+preserves types/behavior without fallback/DTO cast. ONE auxiliary-reader alternative
+CONSUMED: inferred missing private-query.ts -> actual filename inventory confirms
+no matching helper (only unrelated receipt files, not read); no second guess.
+That unnecessary lookup is retired; actual notification source was available.
+No old stopped wildcard/Markdown/audit reader resumed. Official guidance fetched
+before initial automation snapshot. NEW source/assertion/CI reviews clear;
+new six-document review is separate from older PARTIAL/stopped audit/bulk reviews.
+
+A10 remains PARTIAL: Parts network/my-requests still omit error states; current
+My Requests also lacks Auth-loading teardown/fresh private-read/realtime callback
+retirement. NEXT bounded independent lane is that actual My Requests client
+boundary, preserving inquiry server/DTO/writers. This source finding is NOT yet
+fixed/tested or an API exploit. A02 durable/no-loss delivery/coverage/mark ACK
+affected-row proof, A07 live/private Notes, all16 audit IDs/fix order and all18+N1–N3
+remain OPEN as applicable. Audit file/history is untouched, not reread/reaccepted.
+No SQL/migration/grant/generated/dependency/Storage/hosted/Buddy/366 mutation or
+real private API/notification/customer/financial/stock action. Unknown financial/
+stock/Storage outcomes require durable reconciliation. No push/cancel/deploy:
+published577c unit terminal UNKNOWN; older CodeReview/Auth-source/manual-label/
+final-pin/hosting/recovery/A12/audit-reader/bulk/wildcard/Markdown stops persist.
+22Oct21:00Manila at risk; no supported full-scope forecast or smaller MVP.
+
+**Prior inventory Notes LOCAL A07 candidate, not published.**
 Recorded18October2026; parentbf52f171eaeccb6be1c9b38430225d94e0990178,
 containing subject `Persist inventory Notes through the existing scoped item save`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

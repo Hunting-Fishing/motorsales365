@@ -15,26 +15,47 @@ export const listMyNotifications = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context as any;
-    let q = supabase
-      .from("user_notifications")
-      .select("id, category, title, body, link_url, entity_type, entity_id, metadata, read_at, created_at")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(data.limit ?? 20);
-    if (data.unreadOnly) q = q.is("read_at", null);
-    if (data.category) q = q.eq("category", data.category);
-    const { data: items, error } = await q;
-    if (error) throw new Error(error.message);
+    try {
+      let q = supabase
+        .from("user_notifications")
+        .select(
+          "id, category, title, body, link_url, entity_type, entity_id, metadata, read_at, created_at",
+        )
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(data.limit ?? 20);
+      if (data.unreadOnly) q = q.is("read_at", null);
+      if (data.category) q = q.eq("category", data.category);
+      const itemsResult = await q;
+      if (
+        !itemsResult ||
+        Array.isArray(itemsResult) ||
+        itemsResult.error ||
+        !Array.isArray(itemsResult.data)
+      )
+        throw new Error();
 
-    let unreadCountQuery = supabase
-      .from("user_notifications")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userId)
-      .is("read_at", null);
-    if (data.category) unreadCountQuery = unreadCountQuery.eq("category", data.category);
-    const { count: unreadCount } = await unreadCountQuery;
+      let unreadCountQuery = supabase
+        .from("user_notifications")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId)
+        .is("read_at", null);
+      if (data.category) unreadCountQuery = unreadCountQuery.eq("category", data.category);
+      const countResult = await unreadCountQuery;
+      if (
+        !countResult ||
+        Array.isArray(countResult) ||
+        countResult.error ||
+        typeof countResult.count !== "number" ||
+        !Number.isSafeInteger(countResult.count) ||
+        countResult.count < 0
+      )
+        throw new Error();
 
-    return { items: items ?? [], unreadCount: unreadCount ?? 0 };
+      return { items: itemsResult.data, unreadCount: countResult.count };
+    } catch {
+      throw new Error("Notifications could not be loaded.");
+    }
   });
 
 export const markNotificationRead = createServerFn({ method: "POST" })
