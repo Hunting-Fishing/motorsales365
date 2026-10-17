@@ -2,7 +2,65 @@
 
 ## Consolidated execution baseline (17 October 2026)
 
-**Personal notifications have a LOCAL A02 client candidate, not published.**
+**Personal realtime listener has a LOCAL A02 client candidate, not published.**
+Recorded18October2026; parentfcfbfabf5de8d495e2d6fd1dafb2abea21ad81fb,
+containing subject `Retire personal notification events and owned toasts with account lifetimes`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+canonical remote577c/main70ab892a and retained non-main base are unchanged.
+[Implementation, four source pins and limits](evidence/PERSONAL_NOTIFICATION_LISTENER_PRIVATE_LIFETIMES.md).
+
+Existing Auth loading/sign-out/blank-account teardown and keyed account child
+bound a committed layout-effect lease. Per-instance/generation unique channels
+avoid installed SDK topic reuse; INSERT/public/user_notifications/user filter
+and nullish toast copy/Open destination remain. Retired callbacks branch BEFORE
+payload.new; matching user_id/shape/getter-current checks precede private output.
+Per-lease seen IDs clear on retirement, not durable/global dedupe. Current events
+invalidate only that account's compatible notification prefix, never cache rows.
+
+Known nonempty owned toast IDs exist before synchronous publication. Ticket
+publishing/dismissed flags defer in-flight cleanup until registration settles and
+allow at most one owned dismissal attempt. All tickets retire before external
+cleanup; exact channel removal is attempted once after registration settles.
+Open is current/registered/one-shot, claims use before location getter, rechecks
+after getter and contains navigation exceptions without replay. No global dismiss/
+removeAll/automatic resubscribe. Calls are NOT verified transport/Sonner/browser
+cleanup or completed navigation; no native authority/durable/no-loss guarantee.
+
+FIRST focused57/57 in1file2.04s/tests232ms,0fail/skip/cancel. FIRST new parsed-YAML
+group1/1 in94.2017ms/subtest4.0203ms. FIRST three-file ESLint0errors/0warnings
+exit0; FIRST normal full TypeScript exit0/no diagnostics. Heavy checks serialized
+through actual exit; no executable source/test changed after passing cohorts.
+No runtime/test/type/lint/SQL alternative consumed. Registration-time retirement
+inside channel/on/subscribe is SOURCE-reviewed, NOT directly runtime asserted;
+setup failures, observed cleanup/StrictMode and event/toast reentry ARE tested.
+New unconditional2min single-worker CI follows personal notification reads;
+six jobs/25min unit+native/15min OCR/quarantine/native/realOCR/Docker unchanged.
+No own-head Linux/full-head runtime headroom/API/device/release inference.
+
+Two NEW alternatives CONSUMED: duplicate delete+add same-path source patch refused
+atomically -> ONE observed single Update succeeded; pretrial review's Open-action
+exception hole/cleanup repetition -> ONE reviewed action-local containment and
+deferred one-attempt cleanup correction. Recurrence stops the affected action,
+not a new budget or old stopped edit resumption. New source/assertion/CI reviews
+clear. Official guidance fetch preceded automation read/update this turn.
+
+A02 reliable delivery and A10 ignored server count errors/default0/affected-row
+proof remain OPEN. NEXT bounded independent lane is A07 inventory Notes payload/
+server whitelist persistence, verifying existing schema/provenance and preserving
+redaction/roles/financial/stock behavior. No Auth/server/role/RLS/permission/writer/
+SQL/migration/grant/generated/dependency/Storage/hosted/Buddy/366 or real private
+API/notification/OS/customer action. Unknown financial/stock/Storage outcomes
+still need durable reconciliation. All16 IDs/order and18+N1–N3/47/12/5/2 remain.
+NO PUSH/cancel/unchanged diagnostics: published577c unit117292126712 terminal
+UNKNOWN; all prior CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/
+A12 policy/bulk/audit-DIFF/wildcard/Markdown stops/consumed alternatives persist,
+already notified. No older review closure. Native authority/whole recovery/
+compatible atomic stock/hosting/device/owner/main/live/missed Day2 gates remain.
+22October21:00Manila stays at risk, no supported forecast or silent scope cut.
+Local client implementation/tests/review are NOT real-role/API/device verified,
+owner accepted, main ready or deployed/live.
+
+**Prior personal notifications LOCAL A02 client candidate, not published.**
 Recorded18October2026; parent5d7703f6effa8a35d7331a3c81ecf01cae65531d,
 containing subject `Bind personal notification reads and actions to committed account lifetimes`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
