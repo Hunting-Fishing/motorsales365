@@ -42,7 +42,62 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
-**Header business links have a LOCAL A05 client candidate, not published.**
+**Personal notifications have a LOCAL A02 client candidate, not published.**
+Recorded18October2026; parent5d7703f6effa8a35d7331a3c81ecf01cae65531d,
+containing subject `Bind personal notification reads and actions to committed account lifetimes`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+canonical remote577c/main70ab892a and retained non-main base are unchanged.
+[Implementation, six source pins and limits](evidence/PERSONAL_NOTIFICATION_PRIVATE_LIFETIMES.md).
+
+Existing Auth context, committed account/loading/enabled/options scopes and
+per-reader numeric epoch query tails mask inherited/pending/error/refetch data
+and isolate old in-flight responses on loading/enable re-entry. Exact current
+QueryState/data/alive witnesses guard refetch/retry/navigation and read-bound
+mark-one/all callbacks. Shared per-read single-flight suppresses stale/late
+ACK/error state and wrong-account invalidation; current success invalidates
+only that account's compatible prefix. Read/mark DTOs and server remain unchanged.
+Creative panel distinguishes inactive/loading/error/ready and guards stale
+click/aux/mark callbacks; caught-up needs fresh valid zero rows AND zero count.
+
+Intentional API/read-topology changes: allowlisted hook API replaces raw query/
+mutation results; mark hooks require the displayed read. Per-reader keys remove
+header/mobile request deduplication and can increase SELECT/poll traffic.
+stale0/gc0 replaces stale30s;60s polling/default focus/reconnect behavior remains.
+No global cancellation/headroom/native authority/affected-row proof follows.
+Server ignored unread-count errors/default0 remain A10 OPEN. Separate unchanged
+realtime listener/toast/Open lifetimes are NEXT bounded A02 lane, THEN A07 Notes.
+This does not repeat completed workspace-provider continuity or close A02 delivery.
+
+FIRST hook50/50 in4.01s/tests2.10s; FIRST panel24/24 in2.19s/tests933ms,
+two separate runs, NOT one combined74-case pass. FIRST new parsed-YAML group1/1
+in207.3958ms/subtest1.8954ms. FIRST five-file ESLint0errors/0warnings exit0;
+FIRST normal full TypeScript exit0/no diagnostics. Checks serialized through
+actual exit; no executable source/test changed after passing cohorts. No runtime/
+test/type/lint/SQL alternative consumed. New unconditional2min single-worker CI
+follows header privacy; six jobs/25min unit+native/15min OCR/quarantine/native/
+realOCR/Docker unchanged. No own-head Linux/full-head headroom/build acceptance.
+
+ONE pretrial source-review alternative CONSUMED: confirmed old-pending read
+re-entry race corrected with reviewed epoch isolation, not a failed runtime repair.
+ONE preparation reader alternative CONSUMED: smaller current-ledger exact range
+after aggregate clipping. Recurrence stops the affected action; no old stopped
+reader resumed. Official guidance fetch preceded automation read/update this turn.
+Independent new source/assertion/CI review is clear, not release acceptance.
+
+No Auth/server/roles/RLS/permissions/writers/SQL/migrations/grants/generated/
+dependencies/Storage/hosted/Buddy/366 or real customer/API/notification action.
+gc0 is not active global purge; abort is not server write cancellation/recovery.
+Unknown financial/stock/Storage outcomes still require durable reconciliation.
+NO PUSH/cancel/unchanged diagnostics: published577c unit117292126712 terminal
+UNKNOWN. All prior CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/
+A12 policy/bulk/audit-DIFF/wildcard/Markdown stops and consumed alternatives persist,
+already notified. No old review closure. All16 IDs/order,18+N1–N3/47/12/5/2 and
+native authority/whole recovery/compatible atomic stock/hosting/device/owner/
+main/live/missed Day2 gates remain.22October21:00Manila is at risk, no forecast.
+Local client implemented/tested/reviewed is NOT real-role/API/device verified,
+owner accepted, main ready or deployed/live.
+
+**Prior header business links LOCAL A05 client candidate, not published.**
 Recorded18October2026; parent4834ee031bdd73210c3c8ab7ef43e1a384f27a80,
 containing subject `Bind header business links to current account reads`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
