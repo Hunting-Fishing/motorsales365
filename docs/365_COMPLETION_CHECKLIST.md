@@ -42,7 +42,75 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
-**Selected public Parts server READ contracts are a LOCAL A10 candidate, not published.**
+**Requester inquiry server READ contract is a LOCAL A10 candidate, not published.**
+Recorded18October2026; parent86e5291a4d74d8896e9161146c26a1d9fc672e55,
+containing subject `Reject malformed requester inquiry read responses`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+remote577c/main70ab892a/non-main base retained; fresh initial Git/remote/artifact
+checks succeeded without stopped diagnostic calls.
+[Exact trials, source custody and limitations](evidence/REQUESTER_INQUIRY_SERVER_READ_CONTRACT.md).
+
+Only listMyNetworkInquiries READ changes: context/build/await/provider/result
+failures within the handler reject afresh with 'Requests could not be loaded.'.
+Null/undefined/nonarray data no longer becomes healthy empty; genuine[] and
+selected row-array identity remain. POST/requireSupabaseAuth/no input DTO,
+context requester filter, exact business projection, descending date and
+limit200 retain all5 query-call vectors. Everything outside this export is
+LF-identical to parent, including public readers, Auth helpers and ALL writers.
+No new userId rule/count bound/per-row schema/SDK client/Auth wrapper.
+Middleware failures BEFORE this handler are unchanged, not newly sanitized.
+
+FIRST focused38/38 in one file1.78s/tests12ms, actualexit0,0fail/skip/cancel.
+Actual handler with synthetic framework/Auth-registration/context client only;
+SDK construction throws if invoked and every case asserts zero calls. No env/
+key read or real Auth/provider/RLS/API/DB/native requester/row-ownership proof.
+FIRST new parsed-YAML group1/1 in100.7667ms/subtest4.7606ms is separate, NOT
+combined39 runtime acceptance. FIRST normal full TypeScript actualexit0/no
+diagnostics. Initial lint reporter exited1: extra invocation after catch tried
+calling its returned Promise, before any lint result was returned. ONE safe
+reporter-only syntax correction removed that invocation with SAME files/rules/
+installed ESLint API; final actualexit0/0errors/14no-explicit-any warnings
+(server14,test/guard0), NOT warning-free. Reporter alternative CONSUMED;
+recurrence stops that reporter, no second guessed correction. No executable
+source/test change after passing38; no runtime/source/type/SQL alternative
+consumed. Root validation serialized through ACTUAL process exit.
+New mandatory unconditional2min/maxWorkers1 requester CI follows public-server
+contracts; sixjobs/25min unit+native/15min OCR/quarantine/native/manual/realOCR/
+noDocker retained. No own-head Linux/full-head runtime headroom/build/live claim.
+
+Preparation aggregate-authority reader STOPPED: outer combined output10286
+tokens exceeded10000 cap and clipped ledger current-prefix tail. Nested reader
+exit0 is NOT a complete ledger read. Historical same-aggregate bounded-reader
+alternative was already consumed: no retry/reassignment/new budget was taken.
+Owner notified once. Resume affected reader only genuinely changed reading
+configuration/source or owner direction. Independent source lane continues
+under the board; old ledger-tail read acceptance remains PARTIAL and does not
+close a release prerequisite. New bounded doc-delta review is NOT that missing
+old read, nor closure of older bulk/audit/padded-reader PARTIAL reviews.
+Audit file untouched, NOT read/appended/reassigned/reaccepted.
+
+NEXT independent lane: unchanged listShopInquiries authenticated server READ
+error/container contract, preserving POST/Auth/businessId UUID/projection/
+business filter/order/limit200/DTO/writers and existing permission/RLS boundary.
+Its raw errors/rows??[] remain; no invented membership policy/native authority.
+A10 remains PARTIAL; stopped My Requests CLIENT72 is NOT reopened. A02 durable/
+no-loss/backlog/selected-tow/mark-ACK proof, A07 live Notes privacy and unnamed
+control accessibility remain OPEN. All16 audit IDs/fix order and18+N1–N3 persist.
+No schema/migration/grant/generated/dependency/Storage/hosted/Buddy/366 mutation,
+real private/customer/notification/financial/stock action, push or deployment.
+
+Do NOT rerun unchanged38/newCI1/public73/networkUI25/MyRequests72/isolated1 or
+historical cohorts. Published577c unit117292126712 terminal UNKNOWN: NO PUSH/
+cancel/elapsed-time inference/unchanged CodeReview/status/log/CLI/dashboard/
+connector fallback. All prior stops/consumed alternatives persist, including
+My Requests runtime/CodeReview/Auth-source/manual-label/final-pin/hosting/
+recovery/A12policy/bulk/auditDIFF/twoA07reader/wildcard/Markdown; no unchanged
+asks/notices. Unknown financial/stock/Storage outcomes durably reconcile first.
+Native authority/whole recovery/compatible atomic stock/hosting/device/owner/
+main/live gates remain.22Oct21:00Manila at risk, no supported full-scope
+forecast or silent smaller MVP.
+
+**Prior selected public Parts server READ contracts, LOCAL and not published.**
 Recorded18October2026; parent010436cf1facd4ce49f45631c6b1c2de49915c15,
 containing subject `Reject malformed public Parts read responses safely`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

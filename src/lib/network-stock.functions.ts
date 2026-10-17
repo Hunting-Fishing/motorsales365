@@ -419,15 +419,19 @@ export const updateNetworkInquiryStatus = createServerFn({ method: "POST" })
 export const listMyNetworkInquiries = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { supabase, userId } = context;
-    const { data: rows, error } = await supabase
-      .from("network_part_inquiries")
-      .select("*, businesses:business_id(name, slug, city, province)")
-      .eq("requester_user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(200);
-    if (error) throw error;
-    return rows ?? [];
+    try {
+      const { supabase, userId } = context;
+      const { data: rows, error } = await supabase
+        .from("network_part_inquiries")
+        .select("*, businesses:business_id(name, slug, city, province)")
+        .eq("requester_user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(200);
+      if (error || !Array.isArray(rows)) throw new Error("Requests could not be loaded.");
+      return rows;
+    } catch {
+      throw new Error("Requests could not be loaded.");
+    }
   });
 
 export const listShopInquiries = createServerFn({ method: "POST" })
