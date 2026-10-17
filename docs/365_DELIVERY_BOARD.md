@@ -12,7 +12,68 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
-**Parts network has a LOCAL A10 read-state candidate, not published.**
+**Selected public Parts server READ contracts are a LOCAL A10 candidate, not published.**
+Recorded18October2026; parent010436cf1facd4ce49f45631c6b1c2de49915c15,
+containing subject `Reject malformed public Parts read responses safely`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+remote577c/main70ab892a/non-main base retained.
+[Exact trials, source custody and limitations](evidence/PARTS_NETWORK_SERVER_READ_CONTRACTS.md).
+
+Only searchNetworkStock/getNetworkStockFacets/getCanonicalCatalogMatches READ
+handlers change. Construction/build/transport/provider/processing failures now
+reject with fixed generic messages; null/undefined/nonarray top-level data is
+not normalized into healthy empty results. Genuine[] remains valid. Stock count
+must be null (unknown) or a nonnegative safe integer; zero with nonempty rows is
+still accepted, and no count-to-row invariant or per-row schema was invented.
+Queries, validators, projection, paging, defaults, nearby calculations, ranking,
+facet coercion and successful DTOs retain selected AST correspondence.
+Everything outside those three exports is LF-identical to parent, including
+Auth helpers, all writers and the still-unfixed listMyNetworkInquiries reader.
+Prior network UI and stopped My Requests source/tests are unchanged.
+
+FIRST focused73/73 in one file2.21s/tests75ms, actualexit0,0fail/skip/cancel.
+Synthetic framework/SDK/Auth registration executes actual validators/handlers,
+not real provider/Auth/RLS/API/DB/stock/fitment/native/recovery acceptance.
+FIRST new parsed-YAML group1/1 in99.7314ms/subtest4.9457ms is separate, NOT a
+combined74 runtime cohort. FIRST four-file ESLint actualexit0/0errors/40any
+warnings (server14+26; test/guard0), NOT warning-free. FIRST normal full
+TypeScript actualexit0/no diagnostics. Root checks serialized through ACTUAL
+exit; no executable source/test change after the passing73 cohort. New mandatory
+unconditional2min/maxWorkers1 CI follows network UI read states; sixjobs,
+25min unit/native,15min OCR/quarantine/manual/native/realOCR/noDocker retained.
+No own-head Linux/full-head runtime headroom/build/device/owner/live inference.
+
+ONE NEW source-edit alternative CONSUMED: initial server batch patch expected
+the facets makes footer rather than observed final provinces footer and refused
+atomically before either server file changed; ONE exact observed-footer
+correction succeeded. Recurrence stops that affected edit, not a new guessed
+anchor budget. No runtime/test/type/lint/SQL alternative consumed. Complete NEW
+production/73assertion/CI independent reviews clear within this bounded slice,
+not closure of older bulk/audit/padded-reader/whole-candidate PARTIAL reviews.
+Audit file untouched, NOT read/appended/reassigned/reaccepted.
+
+NEXT independent bounded lane: listMyNetworkInquiries authenticated server
+READ error/container contract in actual network-stock.functions.ts; preserve
+POST/requireSupabaseAuth/requester filter/projection/order/limit200/DTO/writers.
+Its raw errors and rows??[] remain; this is NOT resuming stopped My Requests
+client72 execution. A10 remains PARTIAL; unnamed-control accessibility, A02
+durable/no-loss/backlog/selected-tow/mark-ACK proof and A07 live Notes privacy
+remain OPEN. All16 audit IDs/fix order and18+N1–N3 remain in scope.
+No schema/migration/grant/generated/dependency/Storage/hosted/Buddy/366 mutation,
+real private/customer/notification/financial/stock action, push or deployment.
+Unknown financial/stock/Storage outcomes require durable reconciliation first.
+
+My Requests UI STOP remains unchanged (71/72 then failed isolated alternative).
+Do NOT rerun unchanged73/newCI1, priorUI25/MyRequests72/isolated1 or historical
+cohorts. Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel or
+unchanged diagnostic/status/log/CLI/dashboard/connector fallback. All prior
+CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/A12policy/bulk/
+auditDIFF/twoA07reader/wildcard/Markdown stops and consumed alternatives persist;
+no unchanged asks/notices. Native authority, whole recovery, compatible atomic
+stock, hosting, device, owner, main and live gates remain.22Oct21:00Manila is
+at risk with no supported full-scope forecast or silent smaller MVP.
+
+**Prior Parts network LOCAL A10 read-state candidate, not published.**
 Recorded18October2026; parent6b77b6c1e66f1abf851f4320190bf3f8aa52dada,
 containing subject `Show Parts network read failures without empty results`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

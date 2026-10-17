@@ -53,152 +53,163 @@ export const getCanonicalCatalogMatches = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }): Promise<CatalogMatch[]> => {
-    const supabase = publicClient();
-    const { data: rows, error } = await supabase
-      .from("parts_catalog")
-      .select(
-        "id,slug,title,category,manufacturer,manufacturer_part_number,product_type,warranty_months,compatible_makes,compatible_models,year_min,year_max,parts_product_numbers(number,number_type,active),parts_fitment(fitment_status,confidence,position,parts_vehicle_profiles(make,model,variant,year_min,year_max,engine_code,chassis_code,status))",
-      )
-      .eq("active", true)
-      .eq("catalog_status", "active")
-      .limit(300);
-    if (error) throw error;
-
-    const norm = (value: unknown) =>
-      String(value ?? "")
-        .trim()
-        .toLowerCase();
-    const numberNorm = (value: unknown) =>
-      String(value ?? "")
-        .toUpperCase()
-        .replace(/[^A-Z0-9]/g, "");
-    const wantQuery = norm(data.query);
-    const wantNumber = numberNorm(data.query);
-    const wantMake = norm(data.make);
-    const wantModel = norm(data.model);
-    const wantEngine = norm(data.engine);
-    const wantChassis = norm(data.chassisCode).split("-")[0];
-
-    const scored = ((rows ?? []) as any[]).map((row) => {
-      let score = 0;
-      const reasons: string[] = [];
-      const numbers = ((row.parts_product_numbers ?? []) as any[]).filter(
-        (n) => n.active !== false,
-      );
-      const searchableNumbers = [
-        row.manufacturer_part_number,
-        ...numbers.map((n) => n.number),
-      ].filter(Boolean);
-
-      if (wantQuery) {
-        if (searchableNumbers.some((n) => numberNorm(n) === wantNumber)) {
-          score += 120;
-          reasons.push("Exact part number");
-        } else if (searchableNumbers.some((n) => numberNorm(n).includes(wantNumber))) {
-          score += 70;
-          reasons.push("Related part number");
-        }
-        if ([row.title, row.category, row.manufacturer].some((v) => norm(v).includes(wantQuery))) {
-          score += 30;
-          reasons.push("Catalogue text");
-        }
+    try {
+      const supabase = publicClient();
+      const { data: rows, error } = await supabase
+        .from("parts_catalog")
+        .select(
+          "id,slug,title,category,manufacturer,manufacturer_part_number,product_type,warranty_months,compatible_makes,compatible_models,year_min,year_max,parts_product_numbers(number,number_type,active),parts_fitment(fitment_status,confidence,position,parts_vehicle_profiles(make,model,variant,year_min,year_max,engine_code,chassis_code,status))",
+        )
+        .eq("active", true)
+        .eq("catalog_status", "active")
+        .limit(300);
+      if (error || !Array.isArray(rows)) {
+        throw new Error("Canonical catalogue matches could not be loaded.");
       }
 
-      let bestConfidence: number | null = null;
-      let fitmentConfirmed = false;
-      for (const fit of (row.parts_fitment ?? []) as any[]) {
-        const profile = Array.isArray(fit.parts_vehicle_profiles)
-          ? fit.parts_vehicle_profiles[0]
-          : fit.parts_vehicle_profiles;
-        if (!profile || fit.fitment_status !== "confirmed" || profile.status !== "approved")
-          continue;
-        const makeMatch = !wantMake || norm(profile.make) === wantMake;
-        const modelMatch = !wantModel || norm(profile.model) === wantModel;
-        const yearMatch =
-          !data.year ||
-          ((!profile.year_min || data.year >= Number(profile.year_min)) &&
-            (!profile.year_max || data.year <= Number(profile.year_max)));
-        const engineMatch =
-          !wantEngine ||
-          !profile.engine_code ||
-          wantEngine.includes(norm(profile.engine_code)) ||
-          norm(profile.engine_code).includes(wantEngine);
-        const chassisMatch =
-          !wantChassis ||
-          !profile.chassis_code ||
-          wantChassis.startsWith(norm(profile.chassis_code)) ||
-          norm(profile.chassis_code).startsWith(wantChassis);
-        if (makeMatch && modelMatch && yearMatch && engineMatch && chassisMatch) {
-          score += 100;
-          fitmentConfirmed = true;
-          bestConfidence = Math.max(bestConfidence ?? 0, Number(fit.confidence ?? 0));
-          reasons.push(
-            profile.chassis_code ? "Confirmed chassis fitment" : "Confirmed vehicle fitment",
-          );
-        }
-      }
+      const norm = (value: unknown) =>
+        String(value ?? "")
+          .trim()
+          .toLowerCase();
+      const numberNorm = (value: unknown) =>
+        String(value ?? "")
+          .toUpperCase()
+          .replace(/[^A-Z0-9]/g, "");
+      const wantQuery = norm(data.query);
+      const wantNumber = numberNorm(data.query);
+      const wantMake = norm(data.make);
+      const wantModel = norm(data.model);
+      const wantEngine = norm(data.engine);
+      const wantChassis = norm(data.chassisCode).split("-")[0];
 
-      // Preserve the original catalogue's broad make/model/year applicability.
-      if (!fitmentConfirmed && (wantMake || wantModel || data.year)) {
-        const makes = (row.compatible_makes ?? []).map(norm);
-        const models = (row.compatible_models ?? []).map(norm);
-        const broadMatch =
-          (!wantMake || makes.length === 0 || makes.includes(wantMake)) &&
-          (!wantModel || models.length === 0 || models.includes(wantModel)) &&
-          (!data.year ||
-            ((!row.year_min || data.year >= row.year_min) &&
-              (!row.year_max || data.year <= row.year_max)));
-        if (broadMatch && (makes.length > 0 || models.length > 0 || row.year_min || row.year_max)) {
-          score += 35;
-          reasons.push("Legacy vehicle range");
-        }
-      }
-
-      return {
-        row,
-        score,
-        reasons: Array.from(new Set(reasons)),
-        bestConfidence,
-        fitmentConfirmed,
-        numbers,
-      };
-    });
-
-    return scored
-      .filter((entry) => {
-        const hasCriteria = !!(
-          wantQuery ||
-          wantMake ||
-          wantModel ||
-          data.year ||
-          wantEngine ||
-          wantChassis
+      const scored = (rows as any[]).map((row) => {
+        let score = 0;
+        const reasons: string[] = [];
+        const numbers = ((row.parts_product_numbers ?? []) as any[]).filter(
+          (n) => n.active !== false,
         );
-        return hasCriteria ? entry.score > 0 : true;
-      })
-      .sort((a, b) => b.score - a.score || String(a.row.title).localeCompare(String(b.row.title)))
-      .slice(0, data.limit ?? 12)
-      .map(({ row, reasons, bestConfidence, fitmentConfirmed, numbers }) => ({
-        id: row.id,
-        slug: row.slug,
-        title: row.title,
-        category: row.category,
-        manufacturer: row.manufacturer ?? null,
-        manufacturer_part_number: row.manufacturer_part_number ?? null,
-        product_type: row.product_type ?? "replacement",
-        warranty_months: row.warranty_months ?? null,
-        compatible_makes: row.compatible_makes ?? [],
-        compatible_models: row.compatible_models ?? [],
-        year_min: row.year_min ?? null,
-        year_max: row.year_max ?? null,
-        alternate_numbers: numbers.map((n: any) => ({
-          number: n.number,
-          number_type: n.number_type,
-        })),
-        match_reason: reasons.join(" · ") || "Catalogue result",
-        fitment_confidence: bestConfidence,
-        fitment_confirmed: fitmentConfirmed,
-      }));
+        const searchableNumbers = [
+          row.manufacturer_part_number,
+          ...numbers.map((n) => n.number),
+        ].filter(Boolean);
+
+        if (wantQuery) {
+          if (searchableNumbers.some((n) => numberNorm(n) === wantNumber)) {
+            score += 120;
+            reasons.push("Exact part number");
+          } else if (searchableNumbers.some((n) => numberNorm(n).includes(wantNumber))) {
+            score += 70;
+            reasons.push("Related part number");
+          }
+          if (
+            [row.title, row.category, row.manufacturer].some((v) => norm(v).includes(wantQuery))
+          ) {
+            score += 30;
+            reasons.push("Catalogue text");
+          }
+        }
+
+        let bestConfidence: number | null = null;
+        let fitmentConfirmed = false;
+        for (const fit of (row.parts_fitment ?? []) as any[]) {
+          const profile = Array.isArray(fit.parts_vehicle_profiles)
+            ? fit.parts_vehicle_profiles[0]
+            : fit.parts_vehicle_profiles;
+          if (!profile || fit.fitment_status !== "confirmed" || profile.status !== "approved")
+            continue;
+          const makeMatch = !wantMake || norm(profile.make) === wantMake;
+          const modelMatch = !wantModel || norm(profile.model) === wantModel;
+          const yearMatch =
+            !data.year ||
+            ((!profile.year_min || data.year >= Number(profile.year_min)) &&
+              (!profile.year_max || data.year <= Number(profile.year_max)));
+          const engineMatch =
+            !wantEngine ||
+            !profile.engine_code ||
+            wantEngine.includes(norm(profile.engine_code)) ||
+            norm(profile.engine_code).includes(wantEngine);
+          const chassisMatch =
+            !wantChassis ||
+            !profile.chassis_code ||
+            wantChassis.startsWith(norm(profile.chassis_code)) ||
+            norm(profile.chassis_code).startsWith(wantChassis);
+          if (makeMatch && modelMatch && yearMatch && engineMatch && chassisMatch) {
+            score += 100;
+            fitmentConfirmed = true;
+            bestConfidence = Math.max(bestConfidence ?? 0, Number(fit.confidence ?? 0));
+            reasons.push(
+              profile.chassis_code ? "Confirmed chassis fitment" : "Confirmed vehicle fitment",
+            );
+          }
+        }
+
+        // Preserve the original catalogue's broad make/model/year applicability.
+        if (!fitmentConfirmed && (wantMake || wantModel || data.year)) {
+          const makes = (row.compatible_makes ?? []).map(norm);
+          const models = (row.compatible_models ?? []).map(norm);
+          const broadMatch =
+            (!wantMake || makes.length === 0 || makes.includes(wantMake)) &&
+            (!wantModel || models.length === 0 || models.includes(wantModel)) &&
+            (!data.year ||
+              ((!row.year_min || data.year >= row.year_min) &&
+                (!row.year_max || data.year <= row.year_max)));
+          if (
+            broadMatch &&
+            (makes.length > 0 || models.length > 0 || row.year_min || row.year_max)
+          ) {
+            score += 35;
+            reasons.push("Legacy vehicle range");
+          }
+        }
+
+        return {
+          row,
+          score,
+          reasons: Array.from(new Set(reasons)),
+          bestConfidence,
+          fitmentConfirmed,
+          numbers,
+        };
+      });
+
+      return scored
+        .filter((entry) => {
+          const hasCriteria = !!(
+            wantQuery ||
+            wantMake ||
+            wantModel ||
+            data.year ||
+            wantEngine ||
+            wantChassis
+          );
+          return hasCriteria ? entry.score > 0 : true;
+        })
+        .sort((a, b) => b.score - a.score || String(a.row.title).localeCompare(String(b.row.title)))
+        .slice(0, data.limit ?? 12)
+        .map(({ row, reasons, bestConfidence, fitmentConfirmed, numbers }) => ({
+          id: row.id,
+          slug: row.slug,
+          title: row.title,
+          category: row.category,
+          manufacturer: row.manufacturer ?? null,
+          manufacturer_part_number: row.manufacturer_part_number ?? null,
+          product_type: row.product_type ?? "replacement",
+          warranty_months: row.warranty_months ?? null,
+          compatible_makes: row.compatible_makes ?? [],
+          compatible_models: row.compatible_models ?? [],
+          year_min: row.year_min ?? null,
+          year_max: row.year_max ?? null,
+          alternate_numbers: numbers.map((n: any) => ({
+            number: n.number,
+            number_type: n.number_type,
+          })),
+          match_reason: reasons.join(" · ") || "Catalogue result",
+          fitment_confidence: bestConfidence,
+          fitment_confirmed: fitmentConfirmed,
+        }));
+    } catch {
+      throw new Error("Canonical catalogue matches could not be loaded.");
+    }
   });
 
 export type PartsBusinessOption = {

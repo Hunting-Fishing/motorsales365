@@ -115,81 +115,95 @@ export const searchNetworkStock = createServerFn({ method: "POST" })
         .parse(d),
   )
   .handler(async ({ data }): Promise<NetworkStockPage> => {
-    const supabase = publicClient();
-    const limit = data.limit ?? 20;
-    const offset = data.offset ?? 0;
-    const hasOrigin = data.originLat != null && data.originLng != null;
-    let q = supabase
-      .from("network_stock")
-      .select("*", { count: "exact" })
-      .order("updated_at", { ascending: false });
+    try {
+      const supabase = publicClient();
+      const limit = data.limit ?? 20;
+      const offset = data.offset ?? 0;
+      const hasOrigin = data.originLat != null && data.originLng != null;
+      let q = supabase
+        .from("network_stock")
+        .select("*", { count: "exact" })
+        .order("updated_at", { ascending: false });
 
-    if (data.inStockOnly !== false) q = q.gt("available_qty", 0);
+      if (data.inStockOnly !== false) q = q.gt("available_qty", 0);
 
-    const term = data.query?.trim();
-    if (term) {
-      const like = `%${term.replace(/[,()%_]/g, " ")}%`;
-      q = q.or(
-        `name.ilike.${like},sku.ilike.${like},category.ilike.${like},brand.ilike.${like},manufacturer_part_number.ilike.${like},oem_part_number.ilike.${like},catalog_part_number.ilike.${like},catalog_manufacturer.ilike.${like}`,
-      );
-    }
-    if (data.province) q = q.eq("province", data.province);
-    if (data.category) q = q.ilike("category", data.category);
-    if (data.brand) q = q.ilike("brand", data.brand);
-    if (data.make) q = q.contains("compatible_makes", [data.make]);
-    if (data.model) q = q.contains("compatible_models", [data.model]);
-    if (data.year) {
-      q = q
-        .or(`year_min.is.null,year_min.lte.${data.year}`)
-        .or(`year_max.is.null,year_max.gte.${data.year}`);
-    }
+      const term = data.query?.trim();
+      if (term) {
+        const like = `%${term.replace(/[,()%_]/g, " ")}%`;
+        q = q.or(
+          `name.ilike.${like},sku.ilike.${like},category.ilike.${like},brand.ilike.${like},manufacturer_part_number.ilike.${like},oem_part_number.ilike.${like},catalog_part_number.ilike.${like},catalog_manufacturer.ilike.${like}`,
+        );
+      }
+      if (data.province) q = q.eq("province", data.province);
+      if (data.category) q = q.ilike("category", data.category);
+      if (data.brand) q = q.ilike("brand", data.brand);
+      if (data.make) q = q.contains("compatible_makes", [data.make]);
+      if (data.model) q = q.contains("compatible_models", [data.model]);
+      if (data.year) {
+        q = q
+          .or(`year_min.is.null,year_min.lte.${data.year}`)
+          .or(`year_max.is.null,year_max.gte.${data.year}`);
+      }
 
-    // Apply a coarse bounding box before the precise Haversine calculation so
-    // nearby search does not pick an arbitrary set from a national catalogue.
-    if (hasOrigin) {
-      const radius = data.radiusKm ?? 2000;
-      const latDelta = radius / 111.32;
-      const longitudeScale = Math.max(Math.cos((data.originLat! * Math.PI) / 180), 0.01);
-      const lngDelta = radius / (111.32 * longitudeScale);
-      q = q
-        .gte("lat", data.originLat! - latDelta)
-        .lte("lat", data.originLat! + latDelta)
-        .gte("lng", data.originLng! - lngDelta)
-        .lte("lng", data.originLng! + lngDelta);
-    }
+      // Apply a coarse bounding box before the precise Haversine calculation so
+      // nearby search does not pick an arbitrary set from a national catalogue.
+      if (hasOrigin) {
+        const radius = data.radiusKm ?? 2000;
+        const latDelta = radius / 111.32;
+        const longitudeScale = Math.max(Math.cos((data.originLat! * Math.PI) / 180), 0.01);
+        const lngDelta = radius / (111.32 * longitudeScale);
+        q = q
+          .gte("lat", data.originLat! - latDelta)
+          .lte("lat", data.originLat! + latDelta)
+          .gte("lng", data.originLng! - lngDelta)
+          .lte("lng", data.originLng! + lngDelta);
+      }
 
-    // Distance requires a computed value. Pull a bounded candidate set after
-    // database filtering, then sort and page in memory. Without an origin we
-    // preserve the original database pagination path.
-    q = hasOrigin ? q.range(0, 499) : q.range(offset, offset + limit - 1);
-    const { data: rows, error, count } = await q;
-    if (error) throw error;
-    // `fitment_profiles` is typed as generic Json by the Supabase generator.
-    let list = (rows ?? []) as unknown as NetworkStockRow[];
-    let total = count ?? null;
-    if (hasOrigin) {
-      list = list
-        .map((row) => ({
-          ...row,
-          distance_km:
-            row.lat == null || row.lng == null
-              ? null
-              : haversineKm(data.originLat!, data.originLng!, Number(row.lat), Number(row.lng)),
-        }))
-        .filter(
-          (row) =>
-            data.radiusKm == null || (row.distance_km != null && row.distance_km <= data.radiusKm),
+      // Distance requires a computed value. Pull a bounded candidate set after
+      // database filtering, then sort and page in memory. Without an origin we
+      // preserve the original database pagination path.
+      q = hasOrigin ? q.range(0, 499) : q.range(offset, offset + limit - 1);
+      const { data: rows, error, count } = await q;
+      if (
+        error ||
+        !Array.isArray(rows) ||
+        !(
+          count === null ||
+          (typeof count === "number" && Number.isSafeInteger(count) && count >= 0)
         )
-        .sort((a, b) => {
-          if (a.distance_km == null) return 1;
-          if (b.distance_km == null) return -1;
-          return a.distance_km - b.distance_km;
-        });
-      total = list.length;
-      list = list.slice(offset, offset + limit);
+      ) {
+        throw new Error("Network stock could not be loaded.");
+      }
+      // `fitment_profiles` is typed as generic Json by the Supabase generator.
+      let list = rows as unknown as NetworkStockRow[];
+      let total = count ?? null;
+      if (hasOrigin) {
+        list = list
+          .map((row) => ({
+            ...row,
+            distance_km:
+              row.lat == null || row.lng == null
+                ? null
+                : haversineKm(data.originLat!, data.originLng!, Number(row.lat), Number(row.lng)),
+          }))
+          .filter(
+            (row) =>
+              data.radiusKm == null ||
+              (row.distance_km != null && row.distance_km <= data.radiusKm),
+          )
+          .sort((a, b) => {
+            if (a.distance_km == null) return 1;
+            if (b.distance_km == null) return -1;
+            return a.distance_km - b.distance_km;
+          });
+        total = list.length;
+        list = list.slice(offset, offset + limit);
+      }
+      const nextOffset = offset + list.length < (total ?? 0) ? offset + limit : null;
+      return { rows: list, nextOffset, total };
+    } catch {
+      throw new Error("Network stock could not be loaded.");
     }
-    const nextOffset = offset + list.length < (total ?? 0) ? offset + limit : null;
-    return { rows: list, nextOffset, total };
   });
 
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number) {
@@ -211,30 +225,36 @@ export type NetworkFacets = {
 
 export const getNetworkStockFacets = createServerFn({ method: "GET" }).handler(
   async (): Promise<NetworkFacets> => {
-    const supabase = publicClient();
-    const { data: rows, error } = await supabase
-      .from("network_stock")
-      .select("category, brand, province, compatible_makes")
-      .limit(2000);
-    if (error) throw error;
+    try {
+      const supabase = publicClient();
+      const { data: rows, error } = await supabase
+        .from("network_stock")
+        .select("category, brand, province, compatible_makes")
+        .limit(2000);
+      if (error || !Array.isArray(rows)) {
+        throw new Error("Filter options could not be loaded.");
+      }
 
-    const cats = new Set<string>();
-    const brands = new Set<string>();
-    const provinces = new Set<string>();
-    const makes = new Set<string>();
-    for (const r of (rows ?? []) as any[]) {
-      if (r.category) cats.add(String(r.category));
-      if (r.brand) brands.add(String(r.brand));
-      if (r.province) provinces.add(String(r.province));
-      for (const m of (r.compatible_makes ?? []) as string[]) if (m) makes.add(m);
+      const cats = new Set<string>();
+      const brands = new Set<string>();
+      const provinces = new Set<string>();
+      const makes = new Set<string>();
+      for (const r of rows as any[]) {
+        if (r.category) cats.add(String(r.category));
+        if (r.brand) brands.add(String(r.brand));
+        if (r.province) provinces.add(String(r.province));
+        for (const m of (r.compatible_makes ?? []) as string[]) if (m) makes.add(m);
+      }
+      const sort = (s: Set<string>) => Array.from(s).sort((a, b) => a.localeCompare(b));
+      return {
+        categories: sort(cats),
+        brands: sort(brands),
+        makes: sort(makes),
+        provinces: sort(provinces),
+      };
+    } catch {
+      throw new Error("Filter options could not be loaded.");
     }
-    const sort = (s: Set<string>) => Array.from(s).sort((a, b) => a.localeCompare(b));
-    return {
-      categories: sort(cats),
-      brands: sort(brands),
-      makes: sort(makes),
-      provinces: sort(provinces),
-    };
   },
 );
 
