@@ -2,6 +2,19 @@
 
 ## Consolidated execution baseline (17 October 2026)
 
+One bounded native-source prerequisite is local: fixed manual composition keeps
+all base properties and adds a separate complete77-action vector. First7/7 in
+2254.6104ms (six source contracts/ONE memory rollback smoke), changed CI5/5 in
+99.0844ms/lint0/syntax. [Exact scope](evidence/MANUAL_STOCK_NATIVE_SOURCE.md).
+Subject `Prepare fixed manual stock native source composition`, parent localc427,
+same draft PR68 target/unpublished/no push. This does not implement/run a native
+manual driver or recover Day2 native authority, whole recovery or compatible
+atomic-stock milestones. All13 flags FALSE; real-session waits/CAS/COMMIT/
+ROLLBACK/deletion/FK then all-writer/durable/API/private Storage/device/owner/
+main/live gates remain substantive work. Unknown577c unit and existing access/
+hosting/Auth-source stops persist; all18+N1–N3 retained,22 October still at risk
+without a supported full-scope forecast or a smaller accepted MVP.
+
 Owner-completed dashboard login removes the selected read-only UI access block,
 not the native-membership/authority or unrelated diagnostic/Auth-source/hosting
 stops. Source review exposed a pending-signup cross-account client handoff risk;

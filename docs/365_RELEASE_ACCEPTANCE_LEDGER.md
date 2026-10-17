@@ -10,6 +10,18 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
+P1/PA3/PA5/C3/N1/N2 receive fixed manual native-source composition, not native
+acceptance: first7/7 in2254.6104ms, separate changed wiring5/5 in99.0844ms,
+syntax/ESLint0. Every base property/75 actions/14 tables/49 spans/30 FKs stays;
+separate77 actions include both whole unchanged private candidates. All13 new
+acceptance flags FALSE. [Evidence](evidence/MANUAL_STOCK_NATIVE_SOURCE.md), subject
+`Prepare fixed manual stock native source composition`, parent localc427,
+unpublished/same draft PR68 target/no push. Exactly ONE PGlite smoke, not actual
+native process/session/COMMIT, real authority or recovery. Both preparatory
+lookup alternatives consumed after success; no test/SQL/native correction.
+Existing Code Review/Auth-source/hosting stops and unknown577c unit persist;
+native manual waits/CAS/deletion/FK and all release/workflow gates remain open.
+
 Local signup pending-account privacy guard: first synthetic74/74 in37.46s and
 changed wiring4/4 in107.6619ms, no failed runtime/alternative. Both client paths
 require non-empty matching own-data email before pending-profile I/O and keep

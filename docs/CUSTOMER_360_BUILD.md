@@ -2,6 +2,17 @@
 
 ## Current delivery authority (17 October 2026)
 
+Fixed manual native-source composition is prepared locally: all base75/14tables/
+49spans/30FK preserved, separate77-action installation with both exact private
+candidate scripts. First7/7 in2254.6104ms/changed CI5/5 in99.0844ms/lint0/syntax.
+[Exact source and isolated limits](evidence/MANUAL_STOCK_NATIVE_SOURCE.md).
+Subject `Prepare fixed manual stock native source composition`, parent localc427,
+same draft PR68 target/unpublished. Driver/native sessions are NOT implemented
+or executed; all13 new acceptance flags remain FALSE. No CRM app/grant/Auth/
+schema/deployment action or workflow acceptance. Actual native manual waits/CAS/
+COMMIT/ROLLBACK/deletion/FK/all-writer/authority/recovery gates remain before UI
+adoption; current published577c unit/access stops still prevent push.
+
 Owner login is visible at existing365 `/dashboard`, not proof of native shop
 membership. A source-review privacy defect in leftover signup details now has a
 local guard in both client appliers: first synthetic74/74 in37.46s/changed CI

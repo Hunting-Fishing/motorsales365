@@ -12,6 +12,33 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
+**Fixed manual native-source composition is local only.** Parent localc427 is
+preserved; new implementation subject
+`Prepare fixed manual stock native source composition`, same draft PR68 target
+but no push. Every base property/75 actions/12 whole sources/49 spans/14 tables/
+30 retained FKs remains unchanged; separate77-action installation explicitly adds
+the unchanged mixed candidate and whole pinned manual SQL, with no wrapper strip.
+First7/7 in2254.6104ms includes six source contracts and exactly ONE isolated
+memory rollback smoke; separate changed wiring5/5 in99.0844ms, syntax/ESLint0.
+[Exact evidence, pins and boundaries](evidence/MANUAL_STOCK_NATIVE_SOURCE.md).
+All13 new acceptance flags remain FALSE. Dedicated native manual driver is NOT
+implemented/executed; no original-human/native authority or whole recovery claim.
+Existing runner/admission/cleanup/marker vector, app, Auth, SQL/migrations/grants
+and dependencies are unchanged. New mandatory2min serialized memory gate uses
+OCR headroom, all six jobs/budgets/realOCR/native/quarantine retained. No unchanged
+7/5/new source or older74/auth5/stock12/full-Windows suite rerun by inference.
+
+Read-only preparation: an inferred nonexistent module filename received ONE
+actual-inventory path correction; unsupported Markdown content type received ONE
+direct official changelog fetch. Both succeeded/alternatives consumed, no SQL/
+native failure or test correction. Recurrence stops affected lookups; no bypass
+of older stopped actions. Current Code Review/Auth-source/hosting stops and
+unknown published577c unit still prohibit push/cancellation/acceptance. Next
+dedicated native waits/CAS/COMMIT/ROLLBACK/deletion/late-FK graph proof must precede
+all-writer/native authority/durable/API/private Storage/recovery/adoption gates.
+This prerequisite does not recover missed Day2 authority/recovery/atomic stock
+milestones; all18+N1–N3/47/12/5/2/device/owner/main/live stay open,22 October at risk.
+
 **Pending signup client privacy guard is local, not published.** Source review
 after the owner login found legacy pending profile application lacked an email
 binding; the modern path also admitted missing/blank identities. Both now share

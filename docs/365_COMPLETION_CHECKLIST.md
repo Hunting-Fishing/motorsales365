@@ -42,6 +42,19 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-17)
 
+New local manual native-source builder preserves every base property/75 actions
+and exposes complete77-action composition of unchanged source/candidates. First
+7/7 in2254.6104ms (six source contracts/ONE memory rollback smoke), changed CI
+wiring5/5 in99.0844ms/syntax/three-script ESLint0; all13 acceptance flags FALSE.
+[Exact source and limits](evidence/MANUAL_STOCK_NATIVE_SOURCE.md). Subject
+`Prepare fixed manual stock native source composition`, parent localc427, same
+draft PR68 target/unpublished/no push. Two preparatory read failures used ONE
+successful alternative each (actual file inventory/direct changelog fetch),
+consumed on recurrence; no SQL/runtime/test alternative or stopped-route retry.
+No driver/native independent session, ordinary grant/app/migration/live change
+or workflow acceptance. Actual native manual/mixed proof and existing strict
+authority/recovery/device/owner/main/live gates remain, published577c unit unknown.
+
 Local pending-signup privacy slice binds both real client application paths to
 non-empty matching own-data email before pending profile I/O. First synthetic
 74/74 in37.46s; updated YAML guard4/4 in107.6619ms; no runtime failure/alternative.
