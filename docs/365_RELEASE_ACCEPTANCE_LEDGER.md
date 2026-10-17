@@ -10,7 +10,43 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
-**Parts inventory client privacy repair is local and validated, not published.**
+**Parts B2B order-dialog privacy repair is local and validated, not published.**
+The dialog now scopes its private reader/form to account, source snapshot and
+work order, tears down during Auth loading/sign-out, consumes read abort signals
+and requires a fresh current-mount membership/location read. Invalidation/refetch
+destroys requester/location/quantity/note/fulfillment drafts. Exact cache and
+instance witnesses fence captured handlers and late completion, including A-B-A;
+single-flight prevents overlapping dispatch. Transfers validate current source
+and destination membership. Existing signed-out/setup paths and the complete
+464-byte order-call block remain unchanged; this is not N2 consumer checkout.
+[Exact implementation, trials and limits](evidence/PARTS_ORDER_DIALOG_PRIVATE_LIFETIMES.md).
+FIRST38/38 synthetic cases in4.64s (tests2.32s), FIRST changed CI guard9/9
+in149.726ms, FIRST full normal TypeScript exit0/no diagnostics and three-file
+ESLint0 errors/0 warnings. No runtime/SQL/test/typecheck/lint alternative consumed.
+Existing six jobs, budgets, quarantine, native and real OCR remain; the new
+unconditional2min single-worker synthetic step uses the existing unit runner.
+No own-head Linux/headroom/native authority, durable reconciliation, API/device,
+owner or live acceptance is inferred. Client abort is not server write rollback.
+Subject `Fence Parts ordering drafts to the current account and source`,
+parent localbf6c57da, same attached draft PR68 remote577c/main70ab892a unchanged.
+NO PUSH/cancellation/unchanged diagnostics while published577c unit completion
+remains unknown and Code Review STOP is unchanged. Manual label/final-pin,
+Auth-source, hosting and recovery stops remain. All18+N1–N3/47/12/5/2 and
+missed Day2 gates remain;22 October21:00Manila remains at risk.
+Next independent source lane: `NetworkPartInquiryDialog` retains contact fields
+across account/guest/source lifetimes and lacks late-submit callback fencing.
+Inspect/fix/test that client boundary while preserving its intentional guest
+path, server DTO/writer and numeric conversions; no customer outreach or live
+write test by inference. Source finding only, not yet implemented or exploited.
+One reviewer read-only lookup used an invalid rg option; ONE valid same-scope
+directory lookup succeeded, consuming that lookup alternative. No stopped
+wildcard search or manual-driver correction was resumed.
+
+Initial document patch resolved relative paths at the task parent and refused
+before changes. ONE verified absolute-checkout-path alternative succeeded;
+that path-edit alternative is CONSUMED, recurrence STOPS the affected edit.
+
+**Prior Parts inventory client privacy repair is local and validated, not published.**
 Inventory, inquiries, capability and kind reads now use account+business keys
 and fresh-only witnesses. Invalidation tears down rows, inquiry drafts and
 editor/catalogue dialogs. The editor and network exposure/audit children also
