@@ -10,7 +10,103 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
-**Used/salvage Parts hub reads are a LOCAL A10 candidate, not published.**
+**Used-parts browse server READ is a LOCAL A10 candidate, not published.**
+Recorded 18 October 2026; parent 23050767c59a0c1184c81285df244345a2a8c709,
+containing subject `Reject malformed used-parts browse read responses`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+fresh clean-head/branch/remote/artifact checks retain remote577c/main70ab892a/
+non-main base and zero attached worktrees. No stopped diagnostic call, push,
+cancellation or deployment.
+[Exact trials, source custody and limitations](evidence/USED_PARTS_BROWSE_SERVER_READ_CONTRACT.md).
+
+Only browseUsedParts in parts-search.functions.ts changes. Its handler body
+catches import/access/build/transport/provider/result-extraction/mapping throws
+and emits a fresh fixed 'Used parts could not be loaded.'. A top-level
+Array.isArray guard rejects nullish/nonarray listings instead of normalizing
+them to healthy empty. Genuine[] still maps to[]; unchanged mapListing maps
+each accepted array row. This is NOT a complete row/media/price schema.
+Nonthrowing undefined fields, NaN and other legacy mapper outcomes remain.
+
+POST, the original plain validator, dynamic supabaseAdmin import, exact
+projection/status/category/order/limit query and mapListing(l,0) are preserved.
+systems remains accepted but unused; limit retains Math.min/default120-cap
+behavior including original negative/fractional/coercion edge cases.
+Validator and handler parameter-binding failures BEFORE the body catch are
+unchanged, NOT newly sanitized. Existing privileged public-reader boundary
+is retained, not newly granted/endorsed or proved by synthetic tests.
+Both other exports and ALL helpers outside the selected export remain
+whole-span LF-identical to parent. No Auth/role/RLS/permission/writer change;
+this is an intentional selected SERVER READ error/container contract change.
+
+Two independent production reviews and selected AST correspondence clear:
+seven query vectors, method/validator/parameters and retained statements
+match after ONLY intentional guards/nullish-wrapper normalization.
+FIRST actual focused73/73 in one file2.04s/tests135ms, exit0, zero fail/skip/
+cancel. Actual validator/handler/mapListing execute with synthetic framework/
+dynamic export getter/fluent transport; SDK construction is forbidden/zero.
+Exact queries/DTO/defaults/legacy inputs, generic error identity, every fluent
+throw, malformed envelopes/containers/getters, mapping throws and deferred
+settlement covered. Fake queries RECORD, not execute filters/projections/
+ordering/limits. NOT actual import-loader rejection, provider/API/Auth/RLS/
+DB/native authority/row privacy/schema/device/durable recovery acceptance.
+FIRST new parsed-YAML1/1 in126.8759ms/subtest4.8717ms, exit0, is separate,
+NOT combined74 runtime acceptance or a new pass of prior network73/hub27.
+
+FIRST full-file CLI lint exit1 reported304 errors/six warnings; raw output
+was clipped, NOT a complete diagnostic. ONE installed-ESLint LF/parent
+diagnosis found two identical parent format errors and six warnings.
+ONE reviewed LINT alternative CONSUMED: mechanical304 CRLF→LF normalization
+preserved tested LF hash, then SAME installed rules/config and SAME three
+files used the repository fatal/changed-line policy over working/staged
+git diff HEAD, including ALL598 new test lines. Actual exit0: zero changed
+errors/warnings; two errors/six warnings remain pre-existing elsewhere.
+NOT whole-file lint clean. Recurrence STOP affected lint action, no second
+guessed correction/new budget. FIRST normal full TypeScript exit0/no
+diagnostics. Heavy validation serialized through ACTUAL exit. No executable
+source/test behavior changed after73. Selected export formatting only;
+unrelated parent formatting retained. New unconditional2min/maxWorkers1
+server-read CI follows hub UI; sixjobs/25min unit+native/15min OCR/quarantine/
+native/manual/realOCR/noDocker retained. No own-head Linux/full-head runtime
+headroom/build/API/native/device/owner/live inference.
+
+One reviewer count-decomposition arithmetic correction retained total73
+(10 plain+63 parameterized); original14+59 decomposition NOT accepted.
+No source/test/runtime change or new trial. One pre-review evidence-only
+export-name documentation correction CONSUMED uses observed suggestCatalogParts;
+no production change or new runtime trial. One metadata-command alternative
+CONSUMED: PowerShell parsed unquoted HEAD^{tree} incorrectly, actual exit1;
+ONE literal-quoted revision argument returned exact HEAD/tree, actual exit0.
+No files/tests changed; recurrence stops that affected command, no new budget.
+Current authority prefixes were
+read separately with strict unique ordered markers/full metadata. OLD
+aggregate-authority ledger-tail/audit/bulk/padded-reader PARTIAL stops remain
+unresumed/unclosed; consumed alternatives retained, no unchanged asks.
+Audit file untouched, NOT read/appended/reassigned/reaccepted.
+All16 audit IDs/fix order and all18+N1–N3 retained; A10 remains PARTIAL.
+
+NEXT bounded independent server READ lane: searchUsedParts in the SAME
+module still throws raw fitment/listing errors and normalizes nullish arrays.
+Source-only finding, NOT implemented/accepted/API-exploited here. Preserve
+its original validator/fitment/listing filters/projection/ordering/ranking/
+limit/map and permission boundary; no invented Auth/membership/row schema.
+Do NOT rerun unchanged new73/newCI1/hub27/selector18/Shop48/requester38/
+prior public73/networkUI25/MyRequests72/isolated1/historical cohorts.
+My Requests UI STOP remains first71/72+failed isolated alternative; nothing
+here reopens it. Published577c unit117292126712 terminal UNKNOWN: NO PUSH/
+cancel/elapsed-time inference/unchanged CodeReview/status/log/CLI/dashboard/
+connector fallback. Older CodeReview/Auth-source/manual-label/final-pin/
+hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/oldledger/wildcard/
+Markdown stops and consumed alternatives persist, no unchanged notices.
+A02 durable/no-loss/backlog/selected-tow/mark-ACK and A07 live Notes privacy
+remain OPEN. No SQL/schema/migration/grant/generated/dependency/Storage/
+hosted/Buddy/366 mutation or real private/customer/notification/financial/
+stock action. Unknown financial/stock/Storage outcomes durably reconcile
+before retry. All18+N1–N3/47/12/5/2 and missed Day2 native authority/whole
+recovery/compatible atomic commerce-stock/hosting/QA-device/owner/main/live
+gates remain.22Oct21:00Manila at risk, no supported full-scope forecast or
+silent smaller MVP. This bounded read slice does not close those milestones.
+
+**Prior used/salvage Parts hub reads, LOCAL and not published.**
 Recorded 18 October 2026; parent 2503abb746fbc3b71515306befa486fe87cda025,
 containing subject `Distinguish used Parts browse failures from empty results`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
