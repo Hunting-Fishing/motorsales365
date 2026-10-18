@@ -42,7 +42,80 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
-**A08 guided-finder context is a LOCAL implementation, not published.**
+**A16 Parts mode names are a LOCAL partial implementation, not published.**
+Recorded 18 October 2026; parent ddfae26900942cf29298555cefda4450221f5c7f,
+containing subject `Name Parts modes when responsive text is hidden`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
+branch completion/365-seven-day-integration. Initial clean Git/branch/canonical
+remote/artifact checks retain remote577c/main70ab892a/non-main base and no attached
+worktrees. No push, cancellation, deployment or stopped external diagnostic.
+[A16 mode-name evidence](evidence/PARTS_MODE_ACCESSIBLE_NAMES.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+Only ONE35-LF-byte `aria-label={label}` line is added to mapped FitmentBar mode
+buttons, reusing exact By Vehicle/By VIN/Part number strings. Existing type=button,
+aria-pressed, icons/CSS/hidden text and every mode/draft/callback/string-year/storage/
+navigation contract remain LF-identical outside that line. Pretrial mechanical
+247CRLF-to-LF normalization preserves the entire normalized text; no new behavior.
+Independent whole-source comparison clear, not real-browser/AT/device acceptance.
+
+FIRST focused9/9 in one file87.37s/tests4.33s, actual exit0, zero failures/skips/
+cancellations.9=2plain+3mode+2VIN+2part-number. Actual React/FitmentBar/data/native
+controls/Button/Input/DOM sessionStorage; ONLY useNavigate mocked. Tests directly
+hide and verify responsive label spans, then require exact explicit accessible
+names, pressed state and mode activation. Draft retention/string-YMM callback/
+storage/numeric search DTO/VIN trim-uppercase/part-number trim-case preserved.
+This synthetic label-unavailable condition is NOT Tailwind breakpoint, viewport,
+real browser/device/keyboard/AT/fitment/decoder or full-A16 proof.
+
+FIRST parsed-YAML1/1 in125.4208ms/subtest3.337ms, actual exit0 BEFORE9; separate,
+NOT combined10 runtime acceptance. New mandatory unconditional2min/maxWorkers1
+mode-name step follows Guided finder. Whole workflow/guard outside ONLY4new/
+47new lines match parent LF;6jobs/25unit+native/15OCR/quarantine/native/manual/
+realOCR/noDocker retained. FIRST existing fatal-or-changed-line ESLint policy,
+same installed config/rules, actual exit0:0changed errors/warnings/fatal; exact
+1source/197new-test/47guard lines included.5source errors+5warnings OUTSIDE changed
+lines remain, NOT whole-file lint/format clean or parent-lint attribution.
+FIRST normal full TypeScript actual exit0/no diagnostics; original process fully
+awaited, no rerun/cancel/process-cause/headroom inference.
+Runtime/lint/type checks serialized through actual exits; no executable behavior/
+test change after9. No runtime/lint/type/SQL alternative consumed.
+
+Two NEW preparation alternatives consumed and resolved: requested nonexistent
+CI guard filename -> ONE observed existing native-commerce-ci.test.mjs path;
+independent source reader's PowerShell bare-for pipe parser refusal -> ONE
+same-file assigned-array JSON reader. Both alternatives actual exit0; no further
+guess/retry budget, source/test change or owner help/schedule impact from these
+resolved preparation actions. Any unchanged recurrence stops that affected action.
+
+Current authority prefixes/preambles were read SEPARATELY under exact unique
+ordered markers/full completion metadata. This does NOT resume/close the stopped
+aggregate authority/ledger tails, bulk/audit/padded readers or whole-candidate
+PARTIAL reviews. Audit content untouched/not read/reassigned/reaccepted; metadata
+custody only. All older stops and consumed alternatives remain, no unchanged asks.
+
+A16 remains PARTIAL: inventory dialog title and other disconnected labels still
+require repair/verification; mobile mode source/synthetic portion alone is not
+full closure. **Fully closed0/16**; original IDs/requirements/fix order unchanged.
+Four primary fixes A11/A13/A14/A15, A08/A09 verification, A12 approved policy and
+applicable privacy/role/browser/device/owner/release/live gates remain. Broader18+
+N1–N3 only concrete dependencies of original16; no all365 completion claim.
+
+Do NOT rerun unchanged9/newCI1/old20/42/50/95/112 or historical cohorts.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time
+inference/unchanged CodeReview/status/log/CLI/dashboard/connector fallback.
+My Requests first71/72+failed isolated alternative remains STOPPED, no new trial,
+instrumentation/reassignment/deadline weakening. CodeReview/Auth-source/manual-
+label/final-pin/hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/oldledger/
+wildcard/Markdown stops persist. A02 durable/selected-tow/mark-ACK and A07 live
+Notes privacy stay open. Unknown money/stock/Storage outcomes require DURABLE
+reconciliation. No SQL/schema/migration/grant/generated/dependency/Storage/hosted/
+Buddy/366 or real private/customer/notification/financial/stock mutation.
+22Oct2026 21:00Manila target remains at risk, not a supported forecast.
+NEXT bounded A16 lane: inspect actual inventory dialog title/label source before
+editing; do not infer closure or repeat already accepted label checks.
+
+**Prior A08 guided-finder context, LOCAL and not published.**
 Recorded 18 October 2026; parent b3ff3265551a5d5c9cce0a489b5764060908e894,
 containing subject `Keep guided finder make and parent context aligned`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
