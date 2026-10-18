@@ -42,6 +42,30 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
+**A11 public comparison is locally integrated/tested; original acceptance remains open.**
+
+Actual ListingCard can pin up to4 public IDs and opens actual /compare; public
+specs/three separate PHP price bases/opt-in straight-line distance and filtered
+median/range/count/read-time/sample limits now work in synthetic local coverage.
+Fresh anonymous publishable-key fixed reads, hidden-price redaction, no userJWT/
+admin/subscription fallback or hosted changes. Detail entry/full category specs/
+supported seller trust-tier remain incomplete, not a smaller substitute accepted.
+FIRST newserver41/41 and UI-store-helper35/35 passed in TWO separate runs;
+separate newCI1/1 before runtime, not combined76/77 application acceptance.
+First9-file existing-policy lint1/two changed CR-only errors; ONE reviewed LF-only
+alternative preserves entire normalized card+test sources, final0 changed errors/
+warnings/fatal;3errors3warnings remain OUTSIDE. Alternative consumed. First full
+TSC1/sole synthetic position type; ONE reviewed erased-only assertion consumed,
+whole runtime-test source reconstructs exactly; changed-test lint0 and FINAL full
+TSC0/no diagnostics. No runtime assertions/source/deadline changes or41/35 rerun.
+Six other destinations plus comparison/detail/trust/spec and original AI/native/
+privacy/durable Storage/browser-device/owner/release/live gates remain;0/16 closed.
+Existing stops/consumed alternatives persist; optional copy edit retired after
+refusal+one empty/no-op correction; no repeat/reassignment. No push/cancel/unknown
+published577c CI diagnostic fallback. Same draftPR68/non-main base unreconciled;
+22Oct21:00Manila target AT RISK, not a forecast or all365 completion.
+[New comparison implementation, exact checks, limits and stops](evidence/PUBLIC_LISTING_COMPARISON.md).
+
 **A11 LTO server read now rejects failures; original acceptance remains open.**
 
 Existing LTO getListingVerification now rejects either provider error or malformed

@@ -421,6 +421,10 @@ jobs:
         timeout-minutes: 2
         run: npx vitest run src/lib/listing-verification.read.test.ts --maxWorkers=1
 
+      - name: Public listing comparison (synthetic UI and server, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/lib/listing-comparison.read.test.ts src/components/listings/listing-comparison.test.tsx --maxWorkers=1
+
       - name: Retail lead assignment caller and private lifetimes (never quarantined)
         run: npx vitest run src/lib/leads.functions.test.ts 'src/routes/dashboard.team.leads_.$id.test.tsx' --maxWorkers=1
 
