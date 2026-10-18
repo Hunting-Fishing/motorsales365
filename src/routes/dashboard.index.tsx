@@ -36,6 +36,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { formatPHP, formatDate } from "@/lib/format";
+import { getListingExpiryState } from "@/lib/listing-expiry";
 import placeholderCar from "@/assets/placeholder-car.webp";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { ListingQr } from "@/components/listing-qr";
@@ -306,9 +307,7 @@ function MyListings() {
           {listings.map((l) => {
             const photo = (l.listing_media ?? []).find((m: any) => m.type === "photo");
             const boosted = l.boost_until && new Date(l.boost_until) > new Date();
-            const expiring =
-              l.expires_at &&
-              new Date(l.expires_at).getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000;
+            const expiryState = getListingExpiryState(l.expires_at, Date.now());
             const actionBtnCls =
               "flex h-auto flex-col items-center gap-1 rounded-md px-2 py-1.5 text-[10px] font-medium leading-tight";
             return (
@@ -332,11 +331,12 @@ function MyListings() {
                         </Badge>
                       )}
                       {l.plan === "upgraded" && <Badge variant="secondary">Upgraded</Badge>}
-                      {expiring && l.status === "active" && (
-                        <Badge variant="outline" className="border-warning text-warning">
-                          Expiring soon
-                        </Badge>
-                      )}
+                      {l.status === "active" &&
+                        (expiryState === "expired" || expiryState === "expiring-soon") && (
+                          <Badge variant="outline" className="border-warning text-warning">
+                            {expiryState === "expired" ? "Expired" : "Expiring soon"}
+                          </Badge>
+                        )}
                     </div>
                     <Link
                       to="/listing/$id"

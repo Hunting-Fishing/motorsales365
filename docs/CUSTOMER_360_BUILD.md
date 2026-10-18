@@ -2,7 +2,84 @@
 
 ## Current delivery authority (18 October 2026)
 
-**A11 six feature destinations are a LOCAL partial implementation, not published.**
+**A13 listing expiry presentation is a LOCAL implementation, not published.**
+Recorded18 October2026; parent02e2de37929ff76f4fb94ade90cb3c116781dbea,
+containing subject `Separate expired listings from expiring soon`, same branch
+completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
+Fresh clean Git/canonical remote/artifacts retain remote577c/main70ab892a/non-main
+base/no attached worktrees. No push/cancel/deploy/stopped external diagnostic.
+[Exact evidence](evidence/LISTING_EXPIRY_PRESENTATION.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+New pure helper compares native parsed epoch milliseconds with the caller's
+render-time Date.now: invalid/missing/nonfinite clock → unknown; remaining<=0 →
+expired; strictly0<remaining<7days → expiring-soon; >=7days → future. No rounding,
+new timezone policy or timer. Active-row date badge now says Expired or Expiring
+soon; stored status badge stays unchanged. This is expiry-date DISPLAY, NOT server
+status/publication eligibility, renewal, finance or stock policy. Whole dashboard
+outside ONLY helper import/calculation/badge equals fixed parent LF, including all
+eight retained read/writer/status declarations, queries/DTOs/Auth/links/boost/renew.
+Existing invalid-date formatting remains; no strict ISO parser or real clock authority.
+
+FIRST focused39/39 in one file35.45s/tests1.11s, actual0/zero fail-skip-cancel.
+39=19helper+13activeUI+6nonactive+1mixed/read-vector case. Actual React/helper/page/
+Badge/Button/format; complete SDK and Auth/router/financial-QR-profile/image/confirm/
+toast boundaries synthetic. Every case asserts zero forbidden writes/Auth/RPC/
+Storage/realtime/confirm/toast; seven read vectors RECORD, not execute SQL/RLS.
+Only Date is faked, real waits/deadlines retained.6Oct+17Oct expiry timestamps use
+18Oct fixed clock, NOT exact historical audit-clock reproduction. No action clicks,
+continuous rollover, renewal, provider/API/native/browser/device/live acceptance.
+
+FIRST selected parsed-YAML1/1 actual0 in132.1523ms/sub5.8562 BEFORE39, separate NOT
+combined40 runtime. Mandatory unconditional2min/maxWorkers1 follows feature-target
+step; whole CI/guard outside4/46 formatted lines equal parent. All6jobs/budgets/
+quarantine/native/manual/realOCR/noDocker retained; preformat47→formatted46 is
+formatting only. FIRST same-rule four-file fatal-or-changed-line lint actual0:
+8 route/15 helper/447 ALL new-test/46 guard lines included, zero changed errors/
+warnings/fatal;8 route errors+11 warnings OUTSIDE changed lines remain. Not whole-
+dashboard lint/format clean or parent-lint attribution. FIRST normal full TypeScript
+actual0/no diagnostics, original process fully awaited. Heavy validation serialized
+through ACTUAL exits; no source/test behavior change after39 or runtime/type/lint/
+SQL alternative consumed. Do NOT rerun unchanged39/newCI1/historical cohorts.
+
+New preparation alternatives CONSUMED: official search output clipped12624>10000,
+matching first page visible; ONE direct matching official-page fetch completed,
+no whole/raw-search acceptance or reread. Root broad AST includes predicate matched
+outer/inner JSX nodes and refused BEFORE file write; ONE diagnosis plus ONE exact
+expression-prefix alternative proves whole outside3changes equal. Independent new-
+test reader refused changed length327→447 during root formatting BEFORE content;
+ONE observed447-line bounded alternative completed. Unchanged recurrence stops
+each affected action. Root604CRLF→LF and test formatting were BEFORE39 and preserve
+semantic text; no failed test or production repair followed these preparations.
+ONE reviewed record-wording correction clarifies expiry badges alone are active-only;
+the existing stored-status badge remains for all statuses. No source/test change.
+
+Board FIRST/current prefixes+preambles read separately with strict unique ordered
+markers/full actual metadata. Supabase skill preserved access/data boundaries;
+no hosted query/new SDK feature/stopped changelog retry. OpenAI Docs actual fetch
+preceded initial automation snapshot. New bounded reviews/LF custody do NOT close
+old bulk/audit/aggregate/ledger-tail/whole-candidate PARTIAL acceptance. Audit
+untouched/not content-read/reassigned; metadata identity only. No Auth/server/role/
+permission/writer/SQL/schema/grant/migration/generated/dependency/Storage/hosted/
+Buddy/366 or real private/customer/notification/money/stock mutation.
+
+**Fully closed0/16.** A13 source fix locally implemented/tested/reviewed, NOT fully
+closed/integrated/published. Relevant real-browser/representative-device and owner/
+release/live acceptance remain unaccepted. Other15 rows/original16 requirements/
+fix order and broader18+N1–N3 scope retained; broader work only concrete16 dependencies.
+22Oct2026 21:00Manila target remains at risk, not a supported forecast.
+Next independent A15: inspect actual feature-count/status/duplicate claims before
+repair; do not invent live acceptance or silently change feature-status policy.
+
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/
+unchanged CodeReview/status/log/CLI/dashboard/connector fallback. MyRequests FIRST71/72
+plus failed isolated alternative remains STOPPED. All older CodeReview/Auth-source/
+manual-label/final-pin/hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/oldledger/
+wildcard/Markdown stops/consumed alternatives persist; no unchanged asks/notices.
+Unknown money/stock/Storage outcomes require DURABLE reconciliation before retry.
+Same chat/cadence/automation; disable ONLY genuine16/16, not all365 completion.
+
+**Prior A11 six feature destinations, LOCAL and not published.**
 Recorded 18 October 2026; parent d5d48b46e36d98acbb1353d1a7ba4b5224a07fae,
 containing subject `Repair six feature catalogue destinations`, same branch
 completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
