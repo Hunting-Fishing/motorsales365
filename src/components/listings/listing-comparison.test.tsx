@@ -11,6 +11,16 @@ import type {
   PublicComparisonListing,
 } from "@/lib/listing-comparison.functions";
 import { comparisonDistanceKm, summarizeComparisonPrices } from "@/lib/comparison-summary";
+import {
+  COMPARISON_CATEGORY_SPEC_KEYS,
+  COMPARISON_CATEGORY_SPEC_PROJECTION,
+  COMPARISON_CATEGORY_SPECS,
+  formatComparisonCategorySpec,
+  getComparisonCategorySpecs,
+  type ComparisonCategory,
+  type ComparisonCategorySpecKey,
+} from "@/lib/comparison-category-specs";
+import { BODY_TYPES } from "@/lib/category-attributes";
 
 const transport = vi.hoisted(() => ({ listings: vi.fn(), market: vi.fn() }));
 
@@ -86,6 +96,9 @@ function listing(id: string = IDS[0], title = "Alpha public car"): PublicCompari
       partBrand: null,
       oemAftermarket: null,
     },
+    categorySpecs: Object.fromEntries(
+      COMPARISON_CATEGORY_SPEC_KEYS.map((key) => [key, null]),
+    ) as PublicComparisonListing["categorySpecs"],
     seller: { type: "private", verification: "unavailable", tier: "unavailable" },
   };
 }
@@ -953,5 +966,384 @@ describe("actual pure comparison calculations", () => {
     ] as const;
     for (const [origin, destination] of cases)
       expect(comparisonDistanceKm(origin, destination)).toBeNull();
+  });
+});
+
+const categoryDefinitions = [
+  {
+    category: "car",
+    fields: [
+      ["body_type", "Body type"],
+      ["drivetrain", "Drivetrain"],
+      ["mileage_km", "Mileage (km)"],
+    ],
+  },
+  {
+    category: "motorcycle",
+    fields: [
+      ["moto_type", "Motorcycle type"],
+      ["engine_cc", "Engine displacement (cc)"],
+      ["moto_condition", "Motorcycle condition"],
+    ],
+  },
+  {
+    category: "equipment",
+    fields: [
+      ["equipment_type", "Equipment type"],
+      ["brand", "Equipment brand"],
+      ["hours", "Vehicle capacity rating (as listed)"],
+      ["operating_weight_tons", "Operating weight (tons)"],
+      ["attachment_type", "Attachment type"],
+      ["rental_or_sale", "Rental or sale"],
+      ["with_operator", "With operator"],
+    ],
+  },
+  {
+    category: "boat",
+    fields: [
+      ["boat_type", "Boat type"],
+      ["hull_material", "Hull material"],
+      ["boat_engine_type", "Boat engine type"],
+      ["length_ft", "Boat length (ft)"],
+      ["boat_usage", "Boat usage"],
+      ["trailer_included", "Trailer included"],
+    ],
+  },
+  {
+    category: "airplane",
+    fields: [
+      ["airworthiness", "Airworthiness"],
+      ["maintenance_logs", "Maintenance logs"],
+      ["engine_hours", "Aircraft engine hours"],
+      ["airport_code", "Home airport code"],
+      ["aircraft_seller", "Aircraft seller type"],
+      ["inspection_required", "Inspection required before sale"],
+    ],
+  },
+] as const;
+
+describe("public category technical specification registry", () => {
+  it("admits exactly25 literal public keys/labels and unique JSON aliases, not identifiers or private/trust fields", () => {
+    const expected = categoryDefinitions.flatMap<{
+      key: ComparisonCategorySpecKey;
+      label: string;
+      categories: readonly ComparisonCategory[];
+    }>(({ category, fields }) =>
+      fields.map(([key, label]) => ({ key, label, categories: [category] })),
+    );
+    const keys = expected.map(({ key }) => key);
+    expect(COMPARISON_CATEGORY_SPEC_KEYS).toEqual(keys);
+    expect(keys).toHaveLength(25);
+    expect(
+      COMPARISON_CATEGORY_SPECS.map(({ key, label, categories }) => ({ key, label, categories })),
+    ).toEqual(expected);
+    expect(COMPARISON_CATEGORY_SPEC_PROJECTION.split(",")).toEqual(
+      keys.map((key) => `${key}:attributes->>${key}`),
+    );
+    expect(
+      new Set(COMPARISON_CATEGORY_SPEC_PROJECTION.split(",").map((value) => value.split(":")[0]))
+        .size,
+    ).toBe(25);
+    for (const key of [
+      "vin",
+      "vin_chassis",
+      "serial",
+      "serial_no",
+      "plate",
+      "plate_no",
+      "registration",
+      "boat_reg_status",
+      "owner_name",
+      "contact",
+      "email",
+      "phone",
+      "documents",
+      "doc_url",
+      "private_notes",
+      "seller_tier",
+      "seller_verification",
+    ]) {
+      expect(keys).not.toContain(key);
+    }
+    expect(COMPARISON_CATEGORY_SPEC_PROJECTION).not.toContain("*");
+    expect(COMPARISON_CATEGORY_SPEC_PROJECTION.split(",")).not.toContain("attributes");
+  });
+  it.each(categoryDefinitions)(
+    "maps only the exact $category category in stable registry order",
+    ({ category, fields }) => {
+      const selected = getComparisonCategorySpecs(category);
+      expect(selected.map(({ key, label }) => [key, label])).toEqual(fields);
+      expect(selected).toBe(getComparisonCategorySpecs(category));
+      expect(Object.isFrozen(selected)).toBe(true);
+      expect(
+        selected.every(
+          (entry) => entry.categories.length === 1 && entry.categories[0] === category,
+        ),
+      ).toBe(true);
+    },
+  );
+  it("deep-freezes its keys, descriptors and category arrays using copied editor enum options", () => {
+    expect(Object.isFrozen(COMPARISON_CATEGORY_SPEC_KEYS)).toBe(true);
+    expect(Object.isFrozen(COMPARISON_CATEGORY_SPECS)).toBe(true);
+    for (const entry of COMPARISON_CATEGORY_SPECS) {
+      expect(Object.isFrozen(entry)).toBe(true);
+      expect(Object.isFrozen(entry.categories)).toBe(true);
+      expect(Object.isFrozen(entry.options)).toBe(true);
+      for (const option of entry.options) expect(Object.isFrozen(option)).toBe(true);
+    }
+    const body = COMPARISON_CATEGORY_SPECS.find(({ key }) => key === "body_type")!;
+    expect(body.options).toEqual(BODY_TYPES);
+    expect(body.options).not.toBe(BODY_TYPES);
+    expect(body.options[0]).not.toBe(BODY_TYPES[0]);
+  });
+  it("does not invent category aliases and returns a stable frozen empty definition for unknown categories", () => {
+    const unknown = getComparisonCategorySpecs("unknown");
+    expect(unknown).toEqual([]);
+    expect(Object.isFrozen(unknown)).toBe(true);
+    for (const category of ["truck", "Car", " car", "aircraft", "marine", ""])
+      expect(getComparisonCategorySpecs(category)).toBe(unknown);
+  });
+  it("formats selected enum labels, all three boolean flags, zero and unknown strings without inventing units", () => {
+    const cases: Array<[ComparisonCategorySpecKey, string, string]> = [
+      ["body_type", "suv", "SUV / Crossover"],
+      ["drivetrain", "awd", "AWD (all-wheel drive)"],
+      ["moto_type", "big_bike", "Big bike"],
+      ["moto_condition", "stock", "Stock / unmodified"],
+      ["equipment_type", "excavator", "Excavator / backhoe"],
+      ["rental_or_sale", "rental", "For rent"],
+      ["boat_type", "banca", "Banca / outrigger"],
+      ["hull_material", "wood", "Wood"],
+      ["boat_engine_type", "sail", "Sail / no engine"],
+      ["boat_usage", "commercial", "Commercial"],
+      ["airworthiness", "in_process", "In process / renewing"],
+      ["maintenance_logs", "complete", "Complete logs"],
+      ["aircraft_seller", "broker", "Broker"],
+      ["engine_cc", "0", "0"],
+      ["engine_hours", "0", "0"],
+      ["hours", "unknown capacity", "unknown capacity"],
+      ["body_type", "  FUTURE_BODY  ", "  FUTURE_BODY  "],
+    ];
+    for (const [key, value, expected] of cases)
+      expect(formatComparisonCategorySpec(key, value)).toBe(expected);
+    for (const key of ["with_operator", "trailer_included", "inspection_required"] as const) {
+      expect(formatComparisonCategorySpec(key, "false")).toBe("No");
+      expect(formatComparisonCategorySpec(key, "true")).toBe("Yes");
+      expect(formatComparisonCategorySpec(key, "FALSE")).toBe("FALSE");
+    }
+    for (const key of COMPARISON_CATEGORY_SPEC_KEYS)
+      for (const value of [null, "", "   ", "\t\n"]) {
+        expect(formatComparisonCategorySpec(key, value)).toBeNull();
+      }
+  });
+});
+
+const categoryExamples: Array<{
+  category: ComparisonCategory;
+  values: Partial<Record<ComparisonCategorySpecKey, string>>;
+  expected: Array<[string, string]>;
+}> = [
+  {
+    category: "car",
+    values: { body_type: "suv", drivetrain: "awd", mileage_km: "0" },
+    expected: [
+      ["Body type", "SUV / Crossover"],
+      ["Drivetrain", "AWD (all-wheel drive)"],
+      ["Mileage (km)", "0"],
+    ],
+  },
+  {
+    category: "motorcycle",
+    values: { moto_type: "big_bike", engine_cc: "0", moto_condition: "stock" },
+    expected: [
+      ["Motorcycle type", "Big bike"],
+      ["Engine displacement (cc)", "0"],
+      ["Motorcycle condition", "Stock / unmodified"],
+    ],
+  },
+  {
+    category: "equipment",
+    values: {
+      equipment_type: "excavator",
+      brand: "Seller brand",
+      hours: "0",
+      operating_weight_tons: "2.5",
+      attachment_type: "Unknown custom attachment",
+      rental_or_sale: "rental",
+      with_operator: "false",
+    },
+    expected: [
+      ["Equipment type", "Excavator / backhoe"],
+      ["Equipment brand", "Seller brand"],
+      ["Vehicle capacity rating (as listed)", "0"],
+      ["Operating weight (tons)", "2.5"],
+      ["Attachment type", "Unknown custom attachment"],
+      ["Rental or sale", "For rent"],
+      ["With operator", "No"],
+    ],
+  },
+  {
+    category: "boat",
+    values: {
+      boat_type: "banca",
+      hull_material: "wood",
+      boat_engine_type: "sail",
+      length_ft: "0",
+      boat_usage: "commercial",
+      trailer_included: "false",
+    },
+    expected: [
+      ["Boat type", "Banca / outrigger"],
+      ["Hull material", "Wood"],
+      ["Boat engine type", "Sail / no engine"],
+      ["Boat length (ft)", "0"],
+      ["Boat usage", "Commercial"],
+      ["Trailer included", "No"],
+    ],
+  },
+  {
+    category: "airplane",
+    values: {
+      airworthiness: "in_process",
+      maintenance_logs: "complete",
+      engine_hours: "0",
+      airport_code: "ZZZZ",
+      aircraft_seller: "broker",
+      inspection_required: "false",
+    },
+    expected: [
+      ["Airworthiness", "In process / renewing"],
+      ["Maintenance logs", "Complete logs"],
+      ["Aircraft engine hours", "0"],
+      ["Home airport code", "ZZZZ"],
+      ["Aircraft seller type", "Broker"],
+      ["Inspection required before sale", "No"],
+    ],
+  },
+];
+
+function technicalListing(
+  category: string,
+  values: Partial<Record<ComparisonCategorySpecKey, string | null>> = {},
+  id: string = IDS[0],
+  title = "Technical listing",
+) {
+  const value = listing(id, title);
+  value.categorySlug = category;
+  value.categorySpecs = { ...value.categorySpecs, ...values };
+  return value;
+}
+const technicalCells = (label: string) =>
+  within(row(label))
+    .getAllByRole("cell")
+    .map((cell) => cell.textContent);
+const capacityNote =
+  "Vehicle capacity rating uses the listing editor's label; the stored hours field has no verified unit.";
+
+describe("actual comparison category technical rows", () => {
+  it.each(categoryExamples)(
+    "renders only $category category technical fields with declared labels and units",
+    async ({ category, values, expected }) => {
+      transport.listings.mockResolvedValue({
+        listings: [technicalListing(category, values)],
+        unavailableIds: [],
+      });
+      const f = await fixture([IDS[0]]);
+      f.renderPage();
+      await ready();
+      for (const [label, value] of expected) expect(technicalCells(label)).toEqual([value]);
+      const own = new Set(getComparisonCategorySpecs(category).map(({ key }) => key));
+      for (const field of COMPARISON_CATEGORY_SPECS)
+        if (!own.has(field.key)) {
+          expect(screen.queryByRole("rowheader", { name: field.label })).not.toBeInTheDocument();
+        }
+      expect(
+        screen.getByText(/Category-specific technical details are seller-supplied claims/),
+      ).toHaveTextContent(
+        "They do not establish verified condition, airworthiness or the completeness or authenticity of maintenance logs.",
+      );
+      if (category === "equipment") expect(screen.getByText(capacityNote)).toBeInTheDocument();
+      else expect(screen.queryByText(capacityNote)).not.toBeInTheDocument();
+      expect(row("Seller verification")).toHaveTextContent(
+        "Not available in this public comparison source",
+      );
+      expect(row("Seller tier")).toHaveTextContent(
+        "Not available in this public comparison source",
+      );
+      expect(transport.market).not.toHaveBeenCalled();
+    },
+  );
+  it("uses the selected-category union and distinguishes other-category from own-category missing values", async () => {
+    const car = technicalListing(
+      "car",
+      { body_type: "sedan", mileage_km: "0", brand: "MUST NOT SHOW" },
+      IDS[0],
+      "Car",
+    );
+    const equipment = technicalListing(
+      "equipment",
+      { equipment_type: "forklift", with_operator: "false", body_type: "MUST NOT SHOW" },
+      IDS[1],
+      "Equipment",
+    );
+    transport.listings.mockResolvedValue({ listings: [car, equipment], unavailableIds: [] });
+    const f = await fixture([IDS[0], IDS[1]]);
+    f.renderPage();
+    await ready();
+    expect(technicalCells("Body type")).toEqual(["Sedan", "Not applicable"]);
+    expect(technicalCells("Mileage (km)")).toEqual(["0", "Not applicable"]);
+    expect(technicalCells("Equipment type")).toEqual(["Not applicable", "Forklift"]);
+    expect(technicalCells("Equipment brand")).toEqual(["Not applicable", "Not provided"]);
+    expect(technicalCells("With operator")).toEqual(["Not applicable", "No"]);
+    expect(document.body).not.toHaveTextContent("MUST NOT SHOW");
+    expect(screen.getByText(capacityNote)).toBeInTheDocument();
+    expect(screen.queryByRole("rowheader", { name: "Boat type" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("rowheader", { name: "Motorcycle type" })).not.toBeInTheDocument();
+  });
+  it("shows missing and blank as not provided while preserving unknown strings and zero", async () => {
+    const first = technicalListing(
+      "car",
+      { body_type: "UNRECOGNIZED_BODY", drivetrain: "", mileage_km: "0" },
+      IDS[0],
+      "First",
+    );
+    const second = technicalListing(
+      "car",
+      { body_type: null, drivetrain: "   ", mileage_km: null },
+      IDS[1],
+      "Second",
+    );
+    transport.listings.mockResolvedValue({ listings: [first, second], unavailableIds: [] });
+    const f = await fixture([IDS[0], IDS[1]]);
+    f.renderPage();
+    await ready();
+    expect(technicalCells("Body type")).toEqual(["UNRECOGNIZED_BODY", "Not provided"]);
+    expect(technicalCells("Drivetrain")).toEqual(["Not provided", "Not provided"]);
+    expect(technicalCells("Mileage (km)")).toEqual(["0", "Not provided"]);
+  });
+  it("keeps the existing nine basic spec rows but invents no technical fields for unknown categories", async () => {
+    transport.listings.mockResolvedValue({
+      listings: [technicalListing("unknown", { body_type: "MUST NOT SHOW" })],
+      unavailableIds: [],
+    });
+    const f = await fixture([IDS[0]]);
+    f.renderPage();
+    await ready();
+    for (const label of [
+      "make",
+      "model",
+      "year",
+      "engine",
+      "transmission",
+      "fuel",
+      "part Type",
+      "part Brand",
+      "oem Aftermarket",
+    ]) {
+      expect(screen.getByRole("rowheader", { name: label })).toBeInTheDocument();
+    }
+    for (const field of COMPARISON_CATEGORY_SPECS)
+      expect(screen.queryByRole("rowheader", { name: field.label })).not.toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent("MUST NOT SHOW");
+    expect(screen.queryByText(capacityNote)).not.toBeInTheDocument();
   });
 });

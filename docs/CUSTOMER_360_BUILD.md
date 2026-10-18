@@ -2,6 +2,46 @@
 
 ## Current delivery authority (18 October 2026)
 
+**A11 category-specific comparison is locally tested; original acceptance remains open.**
+
+The existing /compare candidate now adds25 seller-supplied technical fields across
+car3/motorcycle3/equipment7/boat6/airplane6, with fixed public JSON aliases,
+own-field validation, category redaction, meaningful labels/units and
+Not applicable versus Not provided. Original9 specs, price/market/filter/tray and
+distance behavior retained. No raw attributes, identifiers, private documents,
+subscription/admin enrichment, hosted/SQL/grant/dependency/CI change.
+FIRST changed server47/47 and UI-store-helper52/52 passed in TWO separate runs,
+not one combined99 pass. Original41/35 assertions retained under changed fixtures;
+17new UI/registry expanded cases and6new server cases. Whole5-file normal lint0,
+zero errors/warnings/fatal. FIRST normal full TypeScript0/no diagnostics, original
+13582 fully awaited; no runtime/type/lint correction alternative consumed.
+Complete new production/assertion reviews clear; new server/route source-only
+outside6/4 enumerated changes equals parent, not old compiled/history proof.
+NEW17-table independent hash verification STOPPED before nested command: known
+V8 builder failure/alternative exhausted. Table content read, validation PARTIAL;
+root17 metadata remains separate, not takeover. Owner notified once; no retry.
+Resume only approved changed reader configuration; independent custody stays open.
+Equipment hours storage is labeled Vehicle capacity rating by existing editor and
+filter. Unit/meaning unverified; ONE new owner question sent, pending/not approval,
+do not repeat. Values preserved/as-listed note visible, no invented conversion.
+Owner replied requesting on-screen context before deciding. Existing live
+/browse/equipment is now visible with Equipment details expanded and the actual
+capacity field above Operating weight (tons); user-requested clarification
+reprompt sent ONCE. This is not new comparison-candidate browser acceptance.
+Detail entry, full category/semantic coverage, seller trust-tier, six other actual
+destinations and item-appropriate shared native/privacy/browser-device/owner/
+release/live acceptance remain; fully closed0/16, local candidate NOT PUBLISHED.
+New category-filter reader refused oversized numbered JSON before content; ONE
+measured two-chunk alternative actual0/consumed.
+Browser tab binding timed out/reset before input; ONE same-existing-URL binding
+alternative succeeded/consumed. No Resume/Discard/field edit/submit/publish action.
+All other stops/consumed alternatives persist; no stopped detail/copy/audit/
+history/compiled retry/takeover.
+Published577c unit117292126712 terminal unknown still prohibits push/cancel or
+unchanged diagnostic fallback. Same draftPR68/non-main base unreconciled;
+22Oct2026 21:00Manila target AT RISK, not a forecast or all365 completion.
+[New category-specification evidence, exact checks and open scope](evidence/PUBLIC_LISTING_COMPARISON_CATEGORY_SPECS.md).
+
 **A11 public comparison is locally integrated/tested; original acceptance remains open.**
 
 Actual ListingCard can pin up to4 public IDs and opens actual /compare; public
