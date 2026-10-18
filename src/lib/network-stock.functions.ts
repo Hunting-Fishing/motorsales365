@@ -440,15 +440,19 @@ export const listShopInquiries = createServerFn({ method: "POST" })
     z.object({ businessId: z.string().uuid() }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    const { supabase } = context;
-    const { data: rows, error } = await supabase
-      .from("network_part_inquiries")
-      .select("*")
-      .eq("business_id", data.businessId)
-      .order("created_at", { ascending: false })
-      .limit(200);
-    if (error) throw error;
-    return rows ?? [];
+    try {
+      const { supabase } = context;
+      const { data: rows, error } = await supabase
+        .from("network_part_inquiries")
+        .select("*")
+        .eq("business_id", data.businessId)
+        .order("created_at", { ascending: false })
+        .limit(200);
+      if (error || !Array.isArray(rows)) throw new Error("Shop inquiries could not be loaded.");
+      return rows;
+    } catch {
+      throw new Error("Shop inquiries could not be loaded.");
+    }
   });
 
 // ============================================================

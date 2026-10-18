@@ -2,7 +2,71 @@
 
 ## Current delivery authority (18 October 2026)
 
-**Requester inquiry server READ contract is a LOCAL A10 candidate, not published.**
+**Shop inquiry server READ contract is a LOCAL A10 candidate, not published.**
+Recorded18October2026; parenta09934cd0bba2c636726c734402da05bb2b3f396,
+containing subject `Reject malformed shop inquiry read responses`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+fresh clean-head/remote/artifact checks retain remote577c/main70ab892a/
+non-main base, without stopped diagnostic calls.
+[Exact trials, source custody and limitations](evidence/SHOP_INQUIRY_SERVER_READ_CONTRACT.md).
+
+Only listShopInquiries READ changes. Handler context/build/await/provider/
+result failures reject afresh with 'Shop inquiries could not be loaded.'.
+Null/undefined/nonarray data no longer becomes healthy empty; genuine[] and
+selected row-array identity remain. POST/requireSupabaseAuth/exact businessId
+UUID validator and all5 select\*/business-filter/order-desc/limit200 query
+vectors remain. Validator/middleware failures BEFORE the handler are unchanged,
+not newly sanitized. No new membership/userId/count/per-row DTO rule, Auth
+wrapper or SDK construction. Entire file outside this export is LF-identical
+to parent, including requester/public readers, Auth helpers and ALL writers.
+
+FIRST focused48/48 in one file1.87s/tests24ms, actualexit0,0fail/skip/cancel.
+Actual validator/handler with synthetic framework/Auth-marker/context client;
+zero SDK calls each case, no env/key/other export/writer access. Invalid-input
+cases prove before HANDLER context/query I/O, NOT before real middleware/Auth
+I/O. No native membership/ownership/RLS/API/DB/fresh-session proof.
+FIRST new parsed-YAML group1/1 in98.1182ms/subtest4.8788ms is separate, NOT
+combined49 runtime acceptance. FIRST three-file ESLint actualexit0/0errors/
+14no-explicit-any warnings (server14,test/guard0), NOT warning-free.
+FIRST normal full TypeScript actualexit0/no diagnostics. Root validation
+serialized through ACTUAL exit; no source/test behavior change after passing48.
+No NEW source/runtime/test/type/lint/SQL/preparation alternative consumed.
+New unconditional mandatory2min/maxWorkers1 shop CI follows requester step;
+sixjobs/25min unit+native/15min OCR/quarantine/native/manual/realOCR/noDocker
+retained. No own-head Linux/full-head headroom/build/device/owner/live inference.
+
+Only NEW current prefixes/preambles were read separately with strict markers
+and complete metadata; old aggregate-authority ledger-tail STOP remains
+PARTIAL/unresumed, alternative consumed, owner already notified. No repeated
+ask or acceptance closure. All older bulk/audit/padded-reader stops persist.
+Audit file untouched, NOT read/appended/reassigned/reaccepted.
+All16 audit IDs/fix order and all18+N1–N3 retained; A10 remains PARTIAL.
+
+NEXT independent UI lane: explicit stable label/control associations for four
+Parts network facet selectors (Category/Brand/Province/Make) and conditional
+Within-radius selector in actual parts.network.tsx. Source shows Label has no
+htmlFor/control ID and Trigger no explicit stable label association; selected
+text may still name it at runtime. Not browser/assistive-tech unnamed-proof,
+not a new audit-ID mapping/full accessibility closure, and NOT implemented here.
+Preserve queries/values/options/callbacks, Make-clears-Model, disabled callback/
+ALL-item fences, radius String/Number semantics and all error states.
+
+Do NOT rerun unchanged48/newCI1/requester38/public73/networkUI25/MyRequests72/
+isolated1/historical cohorts. My Requests UI STOP remains first71/72+failed
+isolated alternative; nothing here reopens it. Published577c unit117292126712
+terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/unchanged CodeReview/
+status/log/CLI/dashboard/connector fallback. Prior CodeReview/Auth-source/
+manual-label/final-pin/hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/
+wildcard/Markdown stops and consumed alternatives persist, no unchanged asks.
+A02 durable/no-loss/backlog/selected-tow/mark-ACK proof, A07 live Notes privacy,
+native authority/whole recovery/compatible atomic stock/hosting/device/owner/
+main/live remain OPEN. No schema/migration/grant/generated/dependency/Storage/
+hosted/Buddy/366 mutation or real private/customer/notification/financial/stock
+action, push or deployment. Unknown financial/stock/Storage outcomes durably
+reconcile first.22Oct21:00Manila at risk, no supported full-scope forecast or
+silent smaller MVP.
+
+**Prior requester inquiry server READ contract, LOCAL and not published.**
 Recorded18October2026; parent86e5291a4d74d8896e9161146c26a1d9fc672e55,
 containing subject `Reject malformed requester inquiry read responses`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
