@@ -10,7 +10,82 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
-**Wuling catalogue consolidation is a LOCAL A09 candidate, not published.**
+**A01–A16 priority and Wuling picker verification are LOCAL, not published.**
+Recorded 18 October 2026; parent 4fc338e2896c64d409500871fd2106e4657257f9,
+containing subject `Verify Wuling picker and track original audit completion`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
+branch completion/365-seven-day-integration; fresh clean-head/branch/canonical
+remote/artifact checks retain remote577c/main70ab892a/non-main base and no worktrees.
+No push, cancellation, deployment or stopped external diagnostic call.
+[Picker evidence](evidence/WULING_FITMENT_PICKER.md) and
+[original sixteen-row completion record](365_A01_A16_COMPLETION_RECORD.md).
+
+OWNER PRIORITY: this existing schedule now focuses on fully completing original
+A01–A16, preserving original IDs/requirements/criteria and fix order A04/A01/A12/
+A02/A03/A06/A05/A07/A10/A09/A08/A16/A11/A13/A15/A14. Broader18+N1–N3 remain
+recorded project scope, worked here only for concrete dependencies of these items.
+The new record distinguishes local candidates from integration, independent
+verification and owner/release/live acceptance. **Fully closed remains0/16.**
+Only genuine16/16 closure triggers disabling this existing follow-up, not whole365
+completion; no replacement automation/chat archive. Existing30min cadence retained.
+The priority change does NOT reopen stopped actions or waive shared gates.
+
+FIRST actual new picker42/42 in one file3.87s/tests1.49s, actual exit0, zero
+failures/skips/cancellations. Actual unchanged FitmentBar/CAR_MAKES/native selects/
+Button/Input/sessionStorage execute with ONLY useNavigate mocked. Exact18 stable
+Wuling options selectable,8 second-only stored strings hydrate/remount, callback
+and365_parts_ymm keep yearSTRING, Search uses numeric year and exact /parts/search
+DTO. Same/different/empty-make rules, raw non-year-filtered behavior, blank/partial
+search and VIN/part-number/tab behavior retain existing contracts.42=6plain+36
+parameterized. No once-only/StrictMode callback contract, production rewrite,
+actual routing/VIN decoder/year fact/browser/device/native/full-A09 proof.
+
+FIRST new parsed-YAML1/1 in101.0882ms/subtest4.875ms, actual exit0, BEFORE42;
+separate, NOT combined43 runtime acceptance. New mandatory unconditional2min/
+maxWorkers1 picker CI follows Wuling data CI. Whole workflow/guard outside ONLY
+4new step lines/46new guard lines match parent LF. Sixjobs/25unit+native/15OCR/
+quarantine/native/manual/realOCR/noDocker retained. FIRST normal two-file ESLint
+actual exit0/0errors/0warnings; FIRST normal full TypeScript actual exit0/no diagnostics.
+Root heavy validation serialized through ACTUAL exits. No executable source/test
+behavior changed after42. No unchanged50/95/112 or historical cohorts rerun.
+
+Original16 requirement cells were read via a genuinely changed strict per-cell
+configuration, not old padded-prefix/bulk/audit-DIFF readers. Global16 unique/
+ordered IDs and consistent columns validated BEFORE each single-row JSON output;
+exact serialized output capped6000UTF8bytes before print,8000token tool budget,
+actual completion/full metadata for all16. Original audit21477LF bytes/12a728f6...c3c8
+is UNCHANGED. This selected-row custody is NOT whole-audit review or closure of old
+prefix/diff/aggregate-ledger-tail STOP/PARTIAL. ONE pre-use review correction made
+bold IDs bare-or-paired strict; five invalid synthetic fixtures reject. Code-handoff
+store mismatch used ONE successful direct-code handoff; both preparation alternatives
+CONSUMED, no old retry budget reset. ONE NEW metadata-reader PowerShell quoting
+failure was diagnosed; ONE quote-only correction passed exact same checks, alternative
+CONSUMED. No app/test/rule/assertion/timer change, owner input or schedule impact.
+
+All older stops/alternatives persist: CodeReview/Auth-source/manual-label/final-pin/
+hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/oldledger/wildcard/Markdown.
+My Requests first71/72+failed isolated alternative stays STOPPED, no new trial/
+instrumentation/reassignment/deadline weakening. Published577c unit117292126712
+terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/unchanged status/log/
+CLI/dashboard/connector fallback. A02 durable/selected-tow/mark-ACK and A07 live
+Notes privacy remain open. Unknown money/stock/Storage outcomes require durable
+reconciliation before retry. No SQL/schema/grant/migration/generated/dependency/
+Storage/hosted/Buddy/366 or real private/customer/notification/money/stock mutation.
+
+ONE reviewed NEW record wording correction distinguishes five pending primary
+fixes (A08/A11/A13/A14/A15) from A09 broader verification; not six unimplemented
+repairs. Documentation correction CONSUMED; no item closure/reclassification,
+source/test/assertion/timer change or42 rerun.
+
+NEXT safe original-item lane after this A09 synthetic consumer check: A08 actual
+guided finder make/model callback ordering, now identified from its exact original
+row. Inspect source and preserve current context/DTO/permissions before implementing;
+no A09-to-A08 remap and no repeated data50/picker42. Earlier accepted portions are
+not repeat work. A12 policy and publication/native/privacy/device/owner gates stay
+open; target22Oct2026 21:00Manila is at risk, not a supported forecast. No unrelated
+broader feature lane or disabled substitute may be called original-item completion.
+
+**Prior Wuling catalogue consolidation, LOCAL and not published.**
 Recorded 18 October 2026; parent 82820f9a3f7d775de68289c76a8e3fe01f0f3e33,
 containing subject `Consolidate Wuling catalogue without losing models`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
