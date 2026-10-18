@@ -10,7 +10,93 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
-**Used-parts browse server READ is a LOCAL A10 candidate, not published.**
+**Used-parts search server READ is a LOCAL A10 candidate, not published.**
+Recorded 18 October 2026; parent 64deacbd040dab19a2e789b696a6f0af84b677f2,
+containing subject `Reject malformed used-parts search read responses`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+fresh clean-head/branch/canonical remote/artifact checks retain remote577c/
+main70ab892a/non-main base and zero attached worktrees. No stopped diagnostic
+call, push, cancellation or deployment.
+[Exact trials, custody and limitations](evidence/USED_PARTS_SEARCH_SERVER_READ_CONTRACT.md).
+
+Only searchUsedParts in parts-search.functions.ts changes. Handler-body
+try/catch emits fresh fixed 'Used parts search could not be loaded.' for
+import/access/build/await/provider/result extraction/filter/scoring/rank/map
+throws. Fitment top arrays are required ONLY when a truthy make invokes that
+query; listings top arrays are always required. Nullish/nonarrays no longer
+normalize to healthy empty; genuine[] remains valid. No-make local[] seed
+remains legitimate. Array checks are NOT full fitment/listing/media schemas;
+nonthrowing NaN/default/falsy/coercion behavior remains.
+
+POST, original plain validator and async parameter-binding boundary remain.
+Those BEFORE-body failures are NOT newly sanitized. Original input defaults,
+part-number trim, Math.min(default60,120), Math.max(limit\*2,120), native
+slice semantics, all12 SDK query vectors (4fitment+7listing+optional OR),
+fitment4000 limit, ID dedupe/OR, local keys/systems/OEM/part-number filters,
+1/2/3 maximum scoring/attribute fallback, year bounds, boost/score/created
+sort and mapListing(l,score) remain. Array.from is NOT a thirteenth SDK query.
+Existing privileged public-reader boundary retained, not newly granted or
+endorsed. Entire prefix/suffix outside this export match parent LF, including
+mapper/browseUsedParts/suggestCatalogParts. No Auth/role/RLS/permission/
+financial-stock writer change; intentional selected SERVER READ change.
+
+Two independent production reviews and complete retained AST parity clear.
+FIRST focused112/112 in one file2.10s/tests282ms, actual exit0, zero fail/skip/
+cancel. Actual validator/handler/mapper with synthetic framework/admin export/
+fluent responses; SDK construction forbidden/zero every case, no env/key/
+real client.server/provider/other-export/writer I/O.112expanded=18plain+
+94parameterized, independently counted. Exact queries/DTO/frozen fixtures,
+legacy limits/native slice/local filters/score/ranking/Date-only clock,
+both source failures/containers/getters/deferred settlement and pre-body
+boundaries covered. Fake queries RECORD rather than execute SQL; dynamic
+export getter is NOT actual rejected-loader proof. Not real framework
+serialization/Auth/API/RLS/DB/native authority/privacy/live stock/recovery.
+
+FIRST new parsed-YAML1/1 in121.4897ms/subtest3.3203ms, exit0, zero fail/skip/
+cancel; separate and ran before112, NOT combined113 runtime acceptance.
+FIRST normal three-file CLI ESLint exit0/zero errors/six source any warnings
+(test/guard zero), NOT warning-free. FIRST normal full TypeScript actual
+exit0/no diagnostics; actual completion awaited before further validation.
+Heavy root checks serialized; no executable source/test behavior changed
+after112. New unconditional2min/maxWorkers1 search CI follows browse READ;
+sixjobs/25min unit+native/15min OCR/quarantine/native/manual/realOCR/noDocker
+retained. No own-head Linux/full-head runtime headroom/build/API/native/
+device/owner/live inference. No NEW failure or alternative consumed.
+All historical stops/consumed alternatives persist; no new retry budget.
+
+Board read FIRST. Current64deacbd prefixes/preambles read SEPARATELY with
+strict unique ordered markers/full actual exit metadata. OLD aggregate-
+authority ledger-tail/audit/bulk/padded-reader PARTIAL stops remain unresumed/
+unclosed. Audit file untouched, NOT read/appended/reassigned/reaccepted.
+All16 audit IDs/fix order and all18+N1–N3 retained; A10 remains PARTIAL.
+A02 durable/no-loss/offline/backlog/selected-tow/mark-ACK affected-row proof
+and A07 live Notes privacy remain OPEN.
+
+NEXT independent SERVER READ finding: unchanged suggestCatalogParts in
+this module still throws raw provider errors and maps (rows??[]) to
+successful empty suggestions. Source-only, NOT implemented/accepted/API-
+exploited here. Preserve its POST/plain validator, query, token scoring,
+make/model/year weights, ranking/slice and seven-field DTO/Number conversion.
+No invented Auth/membership/per-row schema/native authority/database adoption.
+
+Do NOT rerun unchanged112/newCI1/usedbrowse73/hub27/selector18/Shop48/
+requester38/oldpublic73/networkUI25/MyRequests72/isolated1/historical cohorts.
+My Requests UI STOP remains first71/72+failed isolated alternative, exact
+stage/cause unconfirmed; nothing here reopens it. Published577c unit
+117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/
+unchanged CodeReview/status/log/CLI/dashboard/connector fallback.
+All older CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/
+A12policy/bulk/auditDIFF/twoA07reader/oldledger/wildcard/Markdown stops and
+consumed alternatives persist, no unchanged notices/asks. No SQL/schema/
+migration/grant/generated/dependency/Storage/hosted/Buddy/366 mutation or
+real private/customer/notification/financial/stock action. Unknown financial/
+stock/Storage outcomes durably reconcile before retry. All18+N1–N3/47/12/5/2
+and missed Day2 native authority/whole recovery/compatible atomic commerce-
+stock/hosting/QA-device/owner/main/live gates remain.22Oct21:00Manila at risk,
+no supported full-scope forecast or silent smaller MVP; this bounded read
+slice does not close those failed milestones/access/capacity/policy gaps.
+
+**Prior used-parts browse server READ, LOCAL and not published.**
 Recorded 18 October 2026; parent 23050767c59a0c1184c81285df244345a2a8c709,
 containing subject `Reject malformed used-parts browse read responses`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

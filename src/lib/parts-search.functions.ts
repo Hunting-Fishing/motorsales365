@@ -27,135 +27,147 @@ export const searchUsedParts = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    // 1) Fitment rows for the chosen make (full row, used for scoring).
-    type FitRow = {
-      listing_id: string;
-      make: string;
-      model: string;
-      year_min: number | null;
-      year_max: number | null;
-    };
-    let fitmentRows: FitRow[] = [];
-    if (data.make) {
-      const { data: rows, error: fErr } = await supabaseAdmin
-        .from("listing_fitment")
-        .select("listing_id,make,model,year_min,year_max")
-        .ilike("make", data.make)
-        .limit(4000);
-      if (fErr) throw fErr;
-      fitmentRows = (rows ?? []) as FitRow[];
-    }
-    const fitmentListingIds = data.make
-      ? Array.from(new Set(fitmentRows.map((r) => r.listing_id))).filter(Boolean)
-      : null;
-
-    // 2) Pull candidate listings.
-    let q = supabaseAdmin
-      .from("listings")
-      .select(
-        "id,title,price_php,negotiable,price_hidden,region,city,seller_type,boost_until,status,category_slug,view_count,attributes,user_id,created_at,listing_media(url,type)",
-      )
-      .eq("status", "active")
-      .in("category_slug", ["parts", "salvage"])
-      .order("boost_until", { ascending: false, nullsFirst: false })
-      .order("created_at", { ascending: false })
-      .limit(Math.max(data.limit * 2, 120));
-
-    if (data.make) {
-      const orParts: string[] = [];
-      if (fitmentListingIds && fitmentListingIds.length > 0) {
-        orParts.push(`id.in.(${fitmentListingIds.join(",")})`);
+      // 1) Fitment rows for the chosen make (full row, used for scoring).
+      type FitRow = {
+        listing_id: string;
+        make: string;
+        model: string;
+        year_min: number | null;
+        year_max: number | null;
+      };
+      let fitmentRows: FitRow[] = [];
+      if (data.make) {
+        const { data: rows, error: fErr } = await supabaseAdmin
+          .from("listing_fitment")
+          .select("listing_id,make,model,year_min,year_max")
+          .ilike("make", data.make)
+          .limit(4000);
+        if (fErr || !Array.isArray(rows)) {
+          throw new Error("Used parts search could not be loaded.");
+        }
+        fitmentRows = rows as FitRow[];
       }
-      orParts.push(`attributes->>make.ilike.${data.make}`);
-      q = q.or(orParts.join(","));
-    }
+      const fitmentListingIds = data.make
+        ? Array.from(new Set(fitmentRows.map((r) => r.listing_id))).filter(Boolean)
+        : null;
 
-    const { data: listings, error } = await q;
-    if (error) throw error;
+      // 2) Pull candidate listings.
+      let q = supabaseAdmin
+        .from("listings")
+        .select(
+          "id,title,price_php,negotiable,price_hidden,region,city,seller_type,boost_until,status,category_slug,view_count,attributes,user_id,created_at,listing_media(url,type)",
+        )
+        .eq("status", "active")
+        .in("category_slug", ["parts", "salvage"])
+        .order("boost_until", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false })
+        .limit(Math.max(data.limit * 2, 120));
 
-    // 3) Filter (part keys/systems/oem/part number) + score.
-    const wantKeys = new Set((data.partKeys ?? []).filter(Boolean));
-    const wantSystems = new Set((data.systems ?? []).filter(Boolean));
-    const oemPref = data.oemPreference;
-    const wantPN = data.partNumber ? data.partNumber.toLowerCase() : null;
-    const makeLc = data.make?.toLowerCase() ?? null;
-    const modelLc = data.model?.toLowerCase() ?? null;
+      if (data.make) {
+        const orParts: string[] = [];
+        if (fitmentListingIds && fitmentListingIds.length > 0) {
+          orParts.push(`id.in.(${fitmentListingIds.join(",")})`);
+        }
+        orParts.push(`attributes->>make.ilike.${data.make}`);
+        q = q.or(orParts.join(","));
+      }
 
-    // Group fitment by listing for fast scoring.
-    const fitByListing = new Map<string, FitRow[]>();
-    for (const r of fitmentRows) {
-      const arr = fitByListing.get(r.listing_id) ?? [];
-      arr.push(r);
-      fitByListing.set(r.listing_id, arr);
-    }
+      const { data: listings, error } = await q;
+      if (error || !Array.isArray(listings)) {
+        throw new Error("Used parts search could not be loaded.");
+      }
 
-    const scored = (listings ?? [])
-      .filter((l: any) => {
-        // part keys / systems
-        if (wantKeys.size > 0 || wantSystems.size > 0) {
-          const keys: string[] = Array.isArray(l.attributes?.part_keys) ? l.attributes.part_keys : [];
-          const systems: string[] = Array.isArray(l.attributes?.part_systems)
-            ? l.attributes.part_systems
-            : l.attributes?.part_system
-              ? [l.attributes.part_system]
+      // 3) Filter (part keys/systems/oem/part number) + score.
+      const wantKeys = new Set((data.partKeys ?? []).filter(Boolean));
+      const wantSystems = new Set((data.systems ?? []).filter(Boolean));
+      const oemPref = data.oemPreference;
+      const wantPN = data.partNumber ? data.partNumber.toLowerCase() : null;
+      const makeLc = data.make?.toLowerCase() ?? null;
+      const modelLc = data.model?.toLowerCase() ?? null;
+
+      // Group fitment by listing for fast scoring.
+      const fitByListing = new Map<string, FitRow[]>();
+      for (const r of fitmentRows) {
+        const arr = fitByListing.get(r.listing_id) ?? [];
+        arr.push(r);
+        fitByListing.set(r.listing_id, arr);
+      }
+
+      const scored = listings
+        .filter((l: any) => {
+          // part keys / systems
+          if (wantKeys.size > 0 || wantSystems.size > 0) {
+            const keys: string[] = Array.isArray(l.attributes?.part_keys)
+              ? l.attributes.part_keys
               : [];
-          const keyHit = wantKeys.size === 0 || keys.some((k) => wantKeys.has(k));
-          const sysHit = wantSystems.size === 0 || systems.some((s) => wantSystems.has(s));
-          if (!(keyHit && sysHit)) return false;
-        }
-        // OEM/aftermarket
-        if (oemPref !== "any") {
-          const raw = String(l.attributes?.oem_or_aftermarket ?? l.attributes?.oem_aftermarket ?? "").toLowerCase();
-          if (oemPref === "oem" && !raw.includes("oem")) return false;
-          if (oemPref === "aftermarket" && !raw.includes("after")) return false;
-        }
-        // Part number substring
-        if (wantPN) {
-          const pn = String(l.attributes?.part_number ?? "").toLowerCase();
-          if (!pn.includes(wantPN)) return false;
-        }
-        return true;
-      })
-      .map((l: any) => {
-        let score = 0;
-        if (makeLc) {
-          const rows = fitByListing.get(l.id) ?? [];
-          for (const r of rows) {
-            if (r.make.toLowerCase() !== makeLc) continue;
-            const modelOk = !modelLc || r.model.toLowerCase() === modelLc;
-            let s = 1; // make match
-            if (modelOk) s = 2;
-            if (modelOk && data.year != null) {
-              const yMin = r.year_min ?? -Infinity;
-              const yMax = r.year_max ?? Infinity;
-              if (data.year >= yMin && data.year <= yMax) s = 3;
-            }
-            if (s > score) score = s;
+            const systems: string[] = Array.isArray(l.attributes?.part_systems)
+              ? l.attributes.part_systems
+              : l.attributes?.part_system
+                ? [l.attributes.part_system]
+                : [];
+            const keyHit = wantKeys.size === 0 || keys.some((k) => wantKeys.has(k));
+            const sysHit = wantSystems.size === 0 || systems.some((s) => wantSystems.has(s));
+            if (!(keyHit && sysHit)) return false;
           }
-          if (score === 0) {
-            // attribute fallback
-            const am = String(l.attributes?.make ?? "").toLowerCase();
-            const amm = String(l.attributes?.model ?? "").toLowerCase();
-            if (am === makeLc) {
-              score = modelLc && amm === modelLc ? 2 : 1;
+          // OEM/aftermarket
+          if (oemPref !== "any") {
+            const raw = String(
+              l.attributes?.oem_or_aftermarket ?? l.attributes?.oem_aftermarket ?? "",
+            ).toLowerCase();
+            if (oemPref === "oem" && !raw.includes("oem")) return false;
+            if (oemPref === "aftermarket" && !raw.includes("after")) return false;
+          }
+          // Part number substring
+          if (wantPN) {
+            const pn = String(l.attributes?.part_number ?? "").toLowerCase();
+            if (!pn.includes(wantPN)) return false;
+          }
+          return true;
+        })
+        .map((l: any) => {
+          let score = 0;
+          if (makeLc) {
+            const rows = fitByListing.get(l.id) ?? [];
+            for (const r of rows) {
+              if (r.make.toLowerCase() !== makeLc) continue;
+              const modelOk = !modelLc || r.model.toLowerCase() === modelLc;
+              let s = 1; // make match
+              if (modelOk) s = 2;
+              if (modelOk && data.year != null) {
+                const yMin = r.year_min ?? -Infinity;
+                const yMax = r.year_max ?? Infinity;
+                if (data.year >= yMin && data.year <= yMax) s = 3;
+              }
+              if (s > score) score = s;
+            }
+            if (score === 0) {
+              // attribute fallback
+              const am = String(l.attributes?.make ?? "").toLowerCase();
+              const amm = String(l.attributes?.model ?? "").toLowerCase();
+              if (am === makeLc) {
+                score = modelLc && amm === modelLc ? 2 : 1;
+              }
             }
           }
-        }
-        return { l, score };
-      })
-      .filter(({ score }) => (makeLc ? score > 0 : true))
-      .sort((a, b) => {
-        const ab = a.l.boost_until && new Date(a.l.boost_until) > new Date() ? 1 : 0;
-        const bb = b.l.boost_until && new Date(b.l.boost_until) > new Date() ? 1 : 0;
-        if (ab !== bb) return bb - ab;
-        if (b.score !== a.score) return b.score - a.score;
-        return String(b.l.created_at).localeCompare(String(a.l.created_at));
-      })
-      .slice(0, data.limit);
+          return { l, score };
+        })
+        .filter(({ score }) => (makeLc ? score > 0 : true))
+        .sort((a, b) => {
+          const ab = a.l.boost_until && new Date(a.l.boost_until) > new Date() ? 1 : 0;
+          const bb = b.l.boost_until && new Date(b.l.boost_until) > new Date() ? 1 : 0;
+          if (ab !== bb) return bb - ab;
+          if (b.score !== a.score) return b.score - a.score;
+          return String(b.l.created_at).localeCompare(String(a.l.created_at));
+        })
+        .slice(0, data.limit);
 
-    return { listings: scored.map(({ l, score }) => mapListing(l, score)) };
+      return { listings: scored.map(({ l, score }) => mapListing(l, score)) };
+    } catch {
+      throw new Error("Used parts search could not be loaded.");
+    }
   });
 
 function mapListing(r: any, matchScore = 0) {
