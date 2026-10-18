@@ -202,6 +202,26 @@ function cover(value: unknown): string | null {
     throw new Error("Invalid cover URL.");
   return url;
 }
+function attachmentNames(value: unknown): string | null {
+  if (value === null) return null;
+  if (!Array.isArray(value) || value.length === 0 || value.length > 200)
+    throw new Error("Invalid attachments.");
+  const names = new Set<string>();
+  return Array.from(value, (name, index) => {
+    if (
+      !Object.hasOwn(value, index) ||
+      typeof name !== "string" ||
+      name.length === 0 ||
+      name.length > 100 ||
+      name.trim() !== name ||
+      names.has(name.toLowerCase())
+    ) {
+      throw new Error("Invalid attachment name.");
+    }
+    names.add(name.toLowerCase());
+    return name;
+  }).join(", ");
+}
 function categorySpecs(
   row: Record<string, unknown>,
   category: string,
@@ -210,7 +230,7 @@ function categorySpecs(
   return Object.fromEntries(
     COMPARISON_CATEGORY_SPEC_KEYS.map((key) => {
       // Validate every selected own alias before redacting other categories.
-      const value = nullableText(row[key]);
+      const value = key === "attachments" ? attachmentNames(row[key]) : nullableText(row[key]);
       return [key, allowed.has(key) ? value : null];
     }),
   ) as Record<ComparisonCategorySpecKey, string | null>;

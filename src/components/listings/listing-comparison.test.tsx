@@ -991,9 +991,12 @@ const categoryDefinitions = [
     fields: [
       ["equipment_type", "Equipment type"],
       ["brand", "Equipment brand"],
-      ["hours", "Vehicle capacity rating (as listed)"],
+      ["capacity_tonnes", "Capacity (tonnes)"],
+      ["operating_hours", "Operating hours"],
+      ["attachments", "Attachments"],
+      ["hours", "Legacy capacity value (unit unconfirmed)"],
       ["operating_weight_tons", "Operating weight (tons)"],
-      ["attachment_type", "Attachment type"],
+      ["attachment_type", "Legacy attachment text (unconfirmed)"],
       ["rental_or_sale", "Rental or sale"],
       ["with_operator", "With operator"],
     ],
@@ -1023,7 +1026,7 @@ const categoryDefinitions = [
 ] as const;
 
 describe("public category technical specification registry", () => {
-  it("admits exactly25 literal public keys/labels and unique JSON aliases, not identifiers or private/trust fields", () => {
+  it("admits exactly28 literal public keys/labels and unique JSON aliases, not identifiers or private/trust fields", () => {
     const expected = categoryDefinitions.flatMap<{
       key: ComparisonCategorySpecKey;
       label: string;
@@ -1033,17 +1036,21 @@ describe("public category technical specification registry", () => {
     );
     const keys = expected.map(({ key }) => key);
     expect(COMPARISON_CATEGORY_SPEC_KEYS).toEqual(keys);
-    expect(keys).toHaveLength(25);
+    expect(keys).toHaveLength(28);
     expect(
       COMPARISON_CATEGORY_SPECS.map(({ key, label, categories }) => ({ key, label, categories })),
     ).toEqual(expected);
     expect(COMPARISON_CATEGORY_SPEC_PROJECTION.split(",")).toEqual(
-      keys.map((key) => `${key}:attributes->>${key}`),
+      keys.map((key) =>
+        key === "attachments"
+          ? "attachments:attributes->attachments"
+          : `${key}:attributes->>${key}`,
+      ),
     );
     expect(
       new Set(COMPARISON_CATEGORY_SPEC_PROJECTION.split(",").map((value) => value.split(":")[0]))
         .size,
-    ).toBe(25);
+    ).toBe(28);
     for (const key of [
       "vin",
       "vin_chassis",
@@ -1120,6 +1127,9 @@ describe("public category technical specification registry", () => {
       ["aircraft_seller", "broker", "Broker"],
       ["engine_cc", "0", "0"],
       ["engine_hours", "0", "0"],
+      ["capacity_tonnes", "2.5", "2.5"],
+      ["operating_hours", "0", "0"],
+      ["attachments", "Bucket, Fork", "Bucket, Fork"],
       ["hours", "unknown capacity", "unknown capacity"],
       ["body_type", "  FUTURE_BODY  ", "  FUTURE_BODY  "],
     ];
@@ -1165,6 +1175,9 @@ const categoryExamples: Array<{
     values: {
       equipment_type: "excavator",
       brand: "Seller brand",
+      capacity_tonnes: "2.5",
+      operating_hours: "1200",
+      attachments: "Bucket, Fork",
       hours: "0",
       operating_weight_tons: "2.5",
       attachment_type: "Unknown custom attachment",
@@ -1174,9 +1187,12 @@ const categoryExamples: Array<{
     expected: [
       ["Equipment type", "Excavator / backhoe"],
       ["Equipment brand", "Seller brand"],
-      ["Vehicle capacity rating (as listed)", "0"],
+      ["Capacity (tonnes)", "2.5"],
+      ["Operating hours", "1200"],
+      ["Attachments", "Bucket, Fork"],
+      ["Legacy capacity value (unit unconfirmed)", "0"],
       ["Operating weight (tons)", "2.5"],
-      ["Attachment type", "Unknown custom attachment"],
+      ["Legacy attachment text (unconfirmed)", "Unknown custom attachment"],
       ["Rental or sale", "For rent"],
       ["With operator", "No"],
     ],
@@ -1237,7 +1253,7 @@ const technicalCells = (label: string) =>
     .getAllByRole("cell")
     .map((cell) => cell.textContent);
 const capacityNote =
-  "Vehicle capacity rating uses the listing editor's label; the stored hours field has no verified unit.";
+  "Capacity (tonnes) and Operating hours use separate fields. Legacy capacity and attachment text remain unreconciled; old values are not converted or split.";
 
 describe("actual comparison category technical rows", () => {
   it.each(categoryExamples)(
@@ -1345,5 +1361,44 @@ describe("actual comparison category technical rows", () => {
       expect(screen.queryByRole("rowheader", { name: field.label })).not.toBeInTheDocument();
     expect(document.body).not.toHaveTextContent("MUST NOT SHOW");
     expect(screen.queryByText(capacityNote)).not.toBeInTheDocument();
+  });
+  it("displays canonical tonnes, operating hours and multiple attachment names separately from legacy values", async () => {
+    transport.listings.mockResolvedValue({
+      listings: [
+        technicalListing("equipment", {
+          capacity_tonnes: "2.5",
+          operating_hours: "1200",
+          attachments: "Bucket, Fork",
+          hours: "UNCONFIRMED OLD VALUE",
+          attachment_type: "bucket,fork|hammer",
+        }),
+      ],
+      unavailableIds: [],
+    });
+    const f = await fixture([IDS[0]]);
+    f.renderPage();
+    await ready();
+    expect(technicalCells("Capacity (tonnes)")).toEqual(["2.5"]);
+    expect(technicalCells("Operating hours")).toEqual(["1200"]);
+    expect(technicalCells("Attachments")).toEqual(["Bucket, Fork"]);
+    expect(technicalCells("Legacy capacity value (unit unconfirmed)")).toEqual([
+      "UNCONFIRMED OLD VALUE",
+    ]);
+    expect(technicalCells("Legacy attachment text (unconfirmed)")).toEqual(["bucket,fork|hammer"]);
+    expect(screen.getByText(capacityNote)).toBeInTheDocument();
+    expect(transport.market).not.toHaveBeenCalled();
+  });
+  it("does not relabel a legacy capacity value as tonnes/hours or split old attachment text into canonical names", async () => {
+    transport.listings.mockResolvedValue({
+      listings: [technicalListing("equipment", { hours: "1200", attachment_type: "Bucket,Fork" })],
+      unavailableIds: [],
+    });
+    const f = await fixture([IDS[0]]);
+    f.renderPage();
+    await ready();
+    for (const label of ["Capacity (tonnes)", "Operating hours", "Attachments"])
+      expect(technicalCells(label)).toEqual(["Not provided"]);
+    expect(technicalCells("Legacy capacity value (unit unconfirmed)")).toEqual(["1200"]);
+    expect(technicalCells("Legacy attachment text (unconfirmed)")).toEqual(["Bucket,Fork"]);
   });
 });

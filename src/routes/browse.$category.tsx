@@ -64,6 +64,30 @@ const optBool = () =>
     .optional()
     .transform((v) => (v === true || v === "1" || v === "true" ? true : undefined));
 const optNum = () => z.coerce.number().optional();
+const equipmentMax = z.preprocess((value) => {
+  if (typeof value !== "string") return value;
+  const trimmed = value.trim();
+  if (trimmed === "") return undefined;
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(trimmed) ? Number(trimmed) : NaN;
+}, z.number().finite().nonnegative().optional());
+const equipmentName = z
+  .string()
+  .min(1)
+  .max(100)
+  .refine((value) => value.trim() === value);
+const equipmentBrand = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  equipmentName.optional(),
+);
+const equipmentAttachments = z.preprocess(
+  (value) => (Array.isArray(value) && value.length === 0 ? undefined : value),
+  z
+    .array(equipmentName)
+    .min(1)
+    .max(200)
+    .refine((values) => new Set(values.map((value) => value.toLowerCase())).size === values.length)
+    .optional(),
+);
 
 const searchSchema = z.object({
   q: optStr(),
@@ -108,6 +132,10 @@ const searchSchema = z.object({
   weight_min: optNum(),
   weight_max: optNum(),
   attachment_type: optStr(),
+  capacity_tonnes_max: equipmentMax,
+  operating_hours_max: equipmentMax,
+  equipment_brand: equipmentBrand,
+  attachments: equipmentAttachments,
   rental_or_sale: optStr(),
   with_operator: optBool(),
   inspection_available: optBool(),
@@ -234,7 +262,13 @@ function BrowsePage() {
       "airworthiness","maintenance_logs","engine_hours_min","engine_hours_max",
       "airport_code","aircraft_seller","inspection_required",
     ] as const;
-    for (const k of keys) {
+    for (const k of [
+      ...keys,
+      "capacity_tonnes_max",
+      "operating_hours_max",
+      "equipment_brand",
+      "attachments",
+    ]) {
       const v = (search as any)[k];
       if (v === undefined || v === null || v === "") continue;
       init[k] = typeof v === "number" ? String(v) : v;
@@ -320,7 +354,10 @@ function BrowsePage() {
         model: vModel || undefined,
         engine: vEngine || undefined,
         ...(Object.fromEntries(
-          Object.entries(catFilters).filter(([, v]) => v !== undefined && v !== "" && v !== false),
+          Object.entries(catFilters).filter(
+            ([, v]) =>
+              v !== undefined && v !== "" && v !== false && (!Array.isArray(v) || v.length > 0),
+          ),
         ) as any),
       },
     });
@@ -366,10 +403,18 @@ function BrowsePage() {
     });
   }
   for (const [k, v] of Object.entries(catFilters)) {
-    if (v === undefined || v === "" || v === false) continue;
+    if (v === undefined || v === "" || v === false || (Array.isArray(v) && v.length === 0)) continue;
+    const equipmentLabels: Record<string, string> = {
+      capacity_tonnes_max: "Maximum capacity (tonnes)",
+      operating_hours_max: "Maximum operating hours",
+      equipment_brand: "Equipment brand",
+      attachments: "Has all attachments",
+      hours_min: "Legacy capacity minimum (stored hours; unit not inferred)",
+      hours_max: "Legacy capacity maximum (stored hours; unit not inferred)",
+    };
     chips.push({
       key: k,
-      label: `${k.replace(/_/g, " ")}: ${v === true ? "yes" : v}`,
+      label: `${equipmentLabels[k] ?? k.replace(/_/g, " ")}: ${Array.isArray(v) ? v.join(", ") : v === true ? "yes" : v}`,
       clear: () => {
         const next = { ...catFilters };
         delete next[k];

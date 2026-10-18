@@ -1,6 +1,7 @@
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { EquipmentFields } from "@/components/equipment-fields";
 import {
   Select,
   SelectContent,
@@ -66,6 +67,10 @@ export const CATEGORY_ATTR_KEYS: Record<string, string[]> = {
     "hours",
     "operating_weight_tons",
     "attachment_type",
+    "capacity_tonnes",
+    "operating_hours",
+    "attachments",
+    "fuel",
     "rental_or_sale",
     "with_operator",
     "inspection_available",
@@ -259,10 +264,8 @@ export function CategoryAttributesEditor({ category, value, onChange }: Props) {
     return (
       <div className="space-y-3">
         <Sel label="Equipment type" field="equipment_type" opts={EQUIPMENT_TYPES} value={value} onChange={onChange} />
-        <Text label="Brand" field="brand" placeholder="e.g. Caterpillar" value={value} onChange={onChange} />
-        <Text label="VEHICLE CAPACITY RATING" field="hours" type="number" placeholder="e.g. 1200" value={value} onChange={onChange} />
+        <EquipmentFields value={value} onChange={onChange} />
         <Text label="Operating weight (tons)" field="operating_weight_tons" type="number" placeholder="e.g. 12" value={value} onChange={onChange} />
-        <Text label="Attachment type" field="attachment_type" placeholder="e.g. bucket, fork, hammer" value={value} onChange={onChange} />
         <Sel label="Rental or sale" field="rental_or_sale" opts={RENTAL_OR_SALE} value={value} onChange={onChange} />
         <Bool label="With operator" field="with_operator" value={value} onChange={onChange} />
         <Bool label="Inspection available" field="inspection_available" value={value} onChange={onChange} />

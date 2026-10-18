@@ -2,6 +2,49 @@
 
 ## Current delivery authority (18 October 2026)
 
+**A11 equipment refinement implements the received tonnes/catalogue direction locally; release remains open.**
+
+Owner direction RECEIVED: load/lifting capacity in tonnes with Max only, separate
+operating hours and fuel type, a table-backed Brand dropdown and multi-attachment
+selection. This supersedes the historical unit-pending checkpoint below; do not
+re-ask it. New canonical fields do not reinterpret legacy hours/attachment text.
+Existing equipment type, operating weight, rental/operator and trust controls remain.
+
+Local editor/filter/URL/server/comparison integration now uses separate canonical
+fields, named catalogue options and match-all attachments. Canonical editor values
+are JSON numbers; new maxima use nonnegative JSON numeric intervals, not horizontal
+casts. Existing legacy predicates and all other category behavior remain unchanged.
+The new fixed anonymous catalogue reader targets only proposed equipment_brands /
+equipment_attachments tables. Its two-table SQL is PRIVATE UNAPPLIED, not an applied
+migration/grant. Hosted existence, deployment and real API/native-role acceptance
+are UNVERIFIED; no static fallback is called a table-backed live feature.
+
+FIRST catalogue51/51 (49 synthetic + source contract + isolated PGlite smoke),
+changed comparison119/119 (server65 + UI54 in one two-file run), and final changed
+equipment UI11/11 passed. Initial browse20/20 (server12 + URL8) recorded an unsupported
+cast approach; this is retained interim synthetic evidence, not working API proof.
+Reviewed canonical-only correction and final server verification are recorded in
+[equipment evidence](evidence/EQUIPMENT_CAPACITY_CATALOG_FILTERS.md). New parsed-YAML
+guard1/1 passed separately. Corrected numeric browse server13/13 passed; URL8 runtime
+was not repeated for the one type-only correction. Lint STOPPED after its first
+pre-execution wrapper failure and ONE alternative found one new route406 formatting
+error; no second repair/trial. One owner question requests that exact correction and
+bounded UI review; pending is not approval. FINAL normal full TSC0/no diagnostics,
+original45846 fully awaited (`9dfdec`); this does not close lint/review/release gates.
+
+Independent catalogue/CI and comparison-source/assertion reviews clear; whole new
+equipment UI review is PARTIAL/STOPPED after known aggregate-output clipping with
+its alternative exhausted. A concrete stale-catalogue callback finding led to a
+pretrial exact-read/form/lifetime guard and regression; this does not close that
+reader stop. The earlier independent17-pin stop and every other stopped action /
+consumed alternative remain. No retry, reassignment, unknown-CI push/cancel or
+publication. Same branch/draftPR68; source parent8568856, local/unpublished.
+
+Fully closed **0/16**, A11 PARTIAL. Detail/full semantic coverage/supported trust-tier,
+six other destinations, original AI-document promise and all applicable native/
+privacy/browser/representative-device/owner/release/live gates remain. The target
+22 October2026,21:00Manila remains AT RISK, not a forecast; no all365 completion.
+
 **A11 category-specific comparison is locally tested; original acceptance remains open.**
 
 The existing /compare candidate now adds25 seller-supplied technical fields across

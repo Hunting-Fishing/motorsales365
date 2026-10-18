@@ -25,6 +25,9 @@ export const COMPARISON_CATEGORY_SPEC_KEYS = Object.freeze([
   "moto_condition",
   "equipment_type",
   "brand",
+  "capacity_tonnes",
+  "operating_hours",
+  "attachments",
   "hours",
   "operating_weight_tons",
   "attachment_type",
@@ -89,10 +92,13 @@ export const COMPARISON_CATEGORY_SPECS: readonly ComparisonCategorySpec[] = Obje
   spec("moto_condition", "motorcycle", "Motorcycle condition", MOTO_CONDITION),
   spec("equipment_type", "equipment", "Equipment type", EQUIPMENT_TYPES),
   spec("brand", "equipment", "Equipment brand"),
-  // The existing editor calls the stored `hours` key VEHICLE CAPACITY RATING; no unit is established.
-  spec("hours", "equipment", "Vehicle capacity rating (as listed)"),
+  spec("capacity_tonnes", "equipment", "Capacity (tonnes)"),
+  spec("operating_hours", "equipment", "Operating hours"),
+  spec("attachments", "equipment", "Attachments"),
+  // New canonical fields do not reinterpret or convert the old editor's stored `hours` value.
+  spec("hours", "equipment", "Legacy capacity value (unit unconfirmed)"),
   spec("operating_weight_tons", "equipment", "Operating weight (tons)"),
-  spec("attachment_type", "equipment", "Attachment type"),
+  spec("attachment_type", "equipment", "Legacy attachment text (unconfirmed)"),
   spec("rental_or_sale", "equipment", "Rental or sale", RENTAL_OR_SALE),
   spec("with_operator", "equipment", "With operator", BOOLEAN_OPTIONS),
   spec("boat_type", "boat", "Boat type", BOAT_TYPES),
@@ -109,9 +115,9 @@ export const COMPARISON_CATEGORY_SPECS: readonly ComparisonCategorySpec[] = Obje
   spec("inspection_required", "airplane", "Inspection required before sale", BOOLEAN_OPTIONS),
 ]);
 
-// Only compile-time literal keys above can contribute a JSON text alias; never raw attributes.
-export const COMPARISON_CATEGORY_SPEC_PROJECTION = COMPARISON_CATEGORY_SPEC_KEYS.map(
-  (key) => `${key}:attributes->>${key}`,
+// Only compile-time literal keys above can contribute JSON aliases; never raw attributes.
+export const COMPARISON_CATEGORY_SPEC_PROJECTION = COMPARISON_CATEGORY_SPEC_KEYS.map((key) =>
+  key === "attachments" ? "attachments:attributes->attachments" : `${key}:attributes->>${key}`,
 ).join(",");
 
 const EMPTY_SPECS: readonly ComparisonCategorySpec[] = Object.freeze([]);

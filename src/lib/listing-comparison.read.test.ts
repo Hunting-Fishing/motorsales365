@@ -85,6 +85,9 @@ const categoryFields = [
   ["moto_condition", "motorcycle"],
   ["equipment_type", "equipment"],
   ["brand", "equipment"],
+  ["capacity_tonnes", "equipment"],
+  ["operating_hours", "equipment"],
+  ["attachments", "equipment"],
   ["hours", "equipment"],
   ["operating_weight_tons", "equipment"],
   ["attachment_type", "equipment"],
@@ -112,6 +115,9 @@ const categoryDefaults = {
   moto_condition: null,
   equipment_type: null,
   brand: null,
+  capacity_tonnes: null,
+  operating_hours: null,
+  attachments: null,
   hours: null,
   operating_weight_tons: null,
   attachment_type: null,
@@ -131,7 +137,11 @@ const categoryDefaults = {
   inspection_required: null,
 };
 const categoryProjection = categoryFields
-  .map(([field]) => `${field}:attributes->>${field}`)
+  .map(([field]) =>
+    field === "attachments"
+      ? "attachments:attributes->attachments"
+      : `${field}:attributes->>${field}`,
+  )
   .join(",");
 const projection =
   "id,title,category_slug,status,price_php,monthly_php,down_payment_php,price_hidden,negotiable,region,city,lat,lng,seller_type," +
@@ -456,23 +466,31 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
     expect(first.listings[0].specs).not.toBe(second.listings[0].specs);
     expect(first.listings[0].categorySpecs).not.toBe(second.listings[0].categorySpecs);
   });
-  it("selects exactly the additional 25 technical JSON-text aliases without raw/private fields", async () => {
+  it("selects exactly the additional 28 technical aliases, including one JSON array, without raw/private fields", async () => {
     const transport = wire(response([row()]));
     const result = await runListings();
     const selected = transport.calls.find((call) => call.method === "select")?.args[0];
     expect(selected).toBe(projection);
-    expect(categoryFields).toHaveLength(25);
-    expect(new Set(categoryFields.map(([field]) => field)).size).toBe(25);
+    expect(categoryFields).toHaveLength(28);
+    expect(new Set(categoryFields.map(([field]) => field)).size).toBe(28);
     expect(Object.keys(result.listings[0].categorySpecs)).toEqual(
       categoryFields.map(([field]) => field),
     );
     expect(typeof selected).toBe("string");
     const aliases = (selected as string)
       .split(",")
-      .filter((part) => part.includes(":attributes->>"));
-    expect(aliases).toHaveLength(34); // Original nine plus these 25 additive fields.
+      .filter((part) => part.includes(":attributes->"));
+    expect(aliases).toHaveLength(37); // Original nine plus these 28 additive fields.
     for (const [field] of categoryFields)
-      expect(aliases.filter((part) => part === `${field}:attributes->>${field}`)).toHaveLength(1);
+      expect(
+        aliases.filter(
+          (part) =>
+            part ===
+            (field === "attachments"
+              ? "attachments:attributes->attachments"
+              : `${field}:attributes->>${field}`),
+        ),
+      ).toHaveLength(1);
     for (const forbidden of [
       "*",
       "user_id",
@@ -492,10 +510,12 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
     ])
       expect(selected).not.toContain(forbidden);
   });
-  it("keeps only each exact supported category's values while returning all 25 own nullable keys", async () => {
+  it("keeps only each exact supported category's values while returning all 28 own nullable keys", async () => {
     for (const category of ["car", "motorcycle", "equipment", "boat", "airplane", "parts", "Car"]) {
       const source: Record<string, unknown> = { ...row(), category_slug: category };
-      for (const [field] of categoryFields) source[field] = `  ${field} synthetic value  `;
+      for (const [field] of categoryFields)
+        source[field] =
+          field === "attachments" ? ["Bucket", "Fork"] : `  ${field} synthetic value  `;
       Object.freeze(source);
       wire(response([source]));
       const result = await runListings();
@@ -504,7 +524,11 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
         Object.fromEntries(
           categoryFields.map(([field, allowed]) => [
             field,
-            category === allowed ? `  ${field} synthetic value  ` : null,
+            category === allowed
+              ? field === "attachments"
+                ? "Bucket, Fork"
+                : `  ${field} synthetic value  `
+              : null,
           ]),
         ),
       );
@@ -528,7 +552,7 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
       }
     }
   });
-  it("validates all 25 nullable-string aliases before unsupported-category redaction", async () => {
+  it("validates all 28 aliases, including the nullable JSON array, before unsupported-category redaction", async () => {
     for (const [field] of categoryFields) {
       wire(response([{ ...row(), category_slug: "parts", [field]: 123 }]));
       await generic(runListings(), listingError);
@@ -546,7 +570,7 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
         enumerable: true,
         get: () => {
           reads.set(field, (reads.get(field) ?? 0) + 1);
-          return `${field} snapshot`;
+          return field === "attachments" ? ["Bucket", "Fork"] : `${field} snapshot`;
         },
       });
     for (const field of [
@@ -605,6 +629,94 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
     expect(second).not.toBe(first);
     expect(second).not.toBe(privateFailure);
   });
+  it("keeps canonical capacity/hours and multiple attachment names separate from unreconciled legacy values", async () => {
+    const names = Object.freeze(["Bucket", "Fork", "Hammer"]);
+    wire(
+      response([
+        {
+          ...row(),
+          category_slug: "equipment",
+          capacity_tonnes: "2.5",
+          operating_hours: "1200",
+          attachments: names,
+          hours: "1200 OLD UNKNOWN UNIT",
+          attachment_type: "bucket, fork | hammer",
+        },
+      ]),
+    );
+    const result = await runListings();
+    expect(result.listings[0].categorySpecs).toMatchObject({
+      capacity_tonnes: "2.5",
+      operating_hours: "1200",
+      attachments: "Bucket, Fork, Hammer",
+      hours: "1200 OLD UNKNOWN UNIT",
+      attachment_type: "bucket, fork | hammer",
+    });
+    expect(names).toEqual(["Bucket", "Fork", "Hammer"]);
+  });
+  it("does not backfill canonical values by converting legacy capacity or splitting legacy attachment text", async () => {
+    wire(
+      response([
+        { ...row(), category_slug: "equipment", hours: "1200", attachment_type: "Bucket,Fork" },
+      ]),
+    );
+    expect((await runListings()).listings[0].categorySpecs).toMatchObject({
+      capacity_tonnes: null,
+      operating_hours: null,
+      attachments: null,
+      hours: "1200",
+      attachment_type: "Bucket,Fork",
+    });
+  });
+  it("accepts200 distinct selected attachment names without reordering, coercion or source mutation", async () => {
+    const names = Object.freeze(Array.from({ length: 200 }, (_, n) => `Attachment ${n + 1}`));
+    wire(
+      response([
+        {
+          ...row(),
+          category_slug: "equipment",
+          capacity_tonnes: "0",
+          operating_hours: "0",
+          attachments: names,
+        },
+      ]),
+    );
+    expect((await runListings()).listings[0].categorySpecs).toMatchObject({
+      capacity_tonnes: "0",
+      operating_hours: "0",
+      attachments: names.join(", "),
+    });
+    expect(names).toHaveLength(200);
+    expect(names[0]).toBe("Attachment 1");
+  });
+  it.each([
+    { name: "legacy string", value: "Bucket,Fork" },
+    { name: "empty array", value: [] },
+    { name: "exact duplicate", value: ["Bucket", "Bucket"] },
+    { name: "case-folded duplicate", value: ["Bucket", "bucket"] },
+    { name: "blank name", value: [""] },
+    { name: "leading whitespace", value: [" Bucket"] },
+    { name: "trailing whitespace", value: ["Fork "] },
+    { name: "null name", value: [null] },
+    { name: "numeric name", value: [1] },
+    { name: "boolean name", value: [true] },
+    { name: "object name", value: [{}] },
+    { name: "oversized name", value: ["a".repeat(101)] },
+    { name: "201 names", value: Array.from({ length: 201 }, (_, n) => `Name ${n}`) },
+    { name: "sparse index", value: new Array(1) },
+    {
+      name: "inherited index",
+      value: Object.setPrototypeOf(new Array(1), { 0: "Bucket", length: 1 }),
+    },
+  ])(
+    "rejects malformed canonical attachments $name even before other-category redaction",
+    async ({ value }) => {
+      for (const category_slug of ["equipment", "parts"]) {
+        wire(response([{ ...row(), category_slug, attachments: value }]));
+        await generic(runListings(), listingError);
+      }
+    },
+  );
   it.each([
     ["asking", "price_php", 100001],
     ["monthly", "monthly_php", 12001],

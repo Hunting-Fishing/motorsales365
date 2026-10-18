@@ -190,8 +190,8 @@ function ComparisonRead({ ids }: { ids: readonly string[] }) {
               </p>
               {listings.some((listing) => listing.categorySlug === "equipment") && (
                 <p>
-                  Vehicle capacity rating uses the listing editor&apos;s label; the stored hours
-                  field has no verified unit.
+                  Capacity (tonnes) and Operating hours use separate fields. Legacy capacity and
+                  attachment text remain unreconciled; old values are not converted or split.
                 </p>
               )}
             </div>

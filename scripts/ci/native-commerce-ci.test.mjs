@@ -2149,6 +2149,60 @@ test("public listing comparison stays mandatory and single-worker", () => {
   );
 });
 
+test("equipment catalogue and canonical fields stay mandatory and single-worker", () => {
+  const name =
+    "Equipment catalogue and canonical fields (isolated and synthetic, never quarantined)";
+  const command =
+    "npx vitest run src/lib/equipment-catalog.read.test.ts src/lib/browse-equipment.filters.test.ts src/routes/browse-equipment.url.test.ts src/components/equipment-fields.test.tsx --maxWorkers=1";
+  const job = workflow.jobs.test;
+  const matches = job.steps.filter((value) => value.name === name);
+  assert.equal(matches.length, 1);
+  const step = matches[0];
+  assert.equal(step.run, command);
+  assert.equal(step["timeout-minutes"], 2);
+  assert.equal(step.if, undefined);
+  assert.equal(step["continue-on-error"], undefined);
+  assert.equal(step.env, undefined);
+  assert.equal(step.shell, undefined);
+  assert.equal(job["timeout-minutes"], 25);
+  assert.equal(
+    Object.values(workflow.jobs)
+      .flatMap((value) => value.steps)
+      .filter((value) => value.run === command).length,
+    1,
+  );
+  const previous = job.steps.findIndex(
+    (value) =>
+      value.name === "Public listing comparison (synthetic UI and server, never quarantined)",
+  );
+  assert.ok(previous >= 0);
+  assert.equal(job.steps.indexOf(step), previous + 1);
+  assert.deepEqual(Object.keys(workflow.jobs).sort(), [
+    "build",
+    "lint",
+    "parts-rls",
+    "receipt-ocr-browser",
+    "test",
+    "typecheck",
+  ]);
+  const native = workflow.jobs["parts-rls"];
+  assert.equal(native["timeout-minutes"], 25);
+  assert.equal(native.services, undefined);
+  assert.equal(native.container, undefined);
+  assert.doesNotMatch(JSON.stringify(native), /docker|postgres:17|systemctl start/i);
+  assert.equal(workflow.jobs["receipt-ocr-browser"]["timeout-minutes"], 15);
+  assert.ok(
+    native.steps.some(
+      (value) => value.run === "bash scripts/ci/run-native-manual-stock-postgres.sh --run",
+    ),
+  );
+  assert.ok(
+    workflow.jobs["receipt-ocr-browser"].steps.some(
+      (value) => value.run === "npm run test:receipt-ocr:browser",
+    ),
+  );
+});
+
 test("manual stock native driver is mandatory, serialized after retained stock and always cleaned", () => {
   const parts = workflow.jobs["parts-rls"];
   const steps = parts.steps;

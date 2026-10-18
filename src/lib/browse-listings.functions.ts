@@ -7,6 +7,30 @@ import type { ListingCardData } from "@/components/listing-card";
 const optStr = z.string().optional();
 const optNum = z.coerce.number().optional();
 const optBool = z.boolean().optional();
+const equipmentMax = z.preprocess((value) => {
+  if (typeof value !== "string") return value;
+  const trimmed = value.trim();
+  if (trimmed === "") return undefined;
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(trimmed) ? Number(trimmed) : NaN;
+}, z.number().finite().nonnegative().optional());
+const equipmentName = z
+  .string()
+  .min(1)
+  .max(100)
+  .refine((value) => value.trim() === value);
+const equipmentBrand = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  equipmentName.optional(),
+);
+const equipmentAttachments = z.preprocess(
+  (value) => (Array.isArray(value) && value.length === 0 ? undefined : value),
+  z
+    .array(equipmentName)
+    .min(1)
+    .max(200)
+    .refine((values) => new Set(values.map((value) => value.toLowerCase())).size === values.length)
+    .optional(),
+);
 
 const filtersSchema = z.object({
   category: z.string().min(1).max(40),
@@ -49,6 +73,10 @@ const filtersSchema = z.object({
   weight_min: optNum,
   weight_max: optNum,
   attachment_type: optStr,
+  capacity_tonnes_max: equipmentMax,
+  operating_hours_max: equipmentMax,
+  equipment_brand: equipmentBrand,
+  attachments: equipmentAttachments,
   rental_or_sale: optStr,
   with_operator: optBool,
   inspection_available: optBool,
@@ -153,6 +181,20 @@ export const getBrowseListings = createServerFn({ method: "POST" })
       gte("operating_weight_tons", search.weight_min);
       lte("operating_weight_tons", search.weight_max);
       ilike("attachment_type", search.attachment_type);
+      // Canonical equipment fields are additive; legacy hours/text filters above retain their meaning.
+      if (category === "equipment") {
+        if (search.capacity_tonnes_max !== undefined)
+          q = q
+            .gte("attributes->capacity_tonnes", 0)
+            .lte("attributes->capacity_tonnes", search.capacity_tonnes_max);
+        if (search.operating_hours_max !== undefined)
+          q = q
+            .gte("attributes->operating_hours", 0)
+            .lte("attributes->operating_hours", search.operating_hours_max);
+        eq("brand", search.equipment_brand);
+        if (search.attachments !== undefined)
+          q = q.contains("attributes", { attachments: search.attachments });
+      }
       eq("rental_or_sale", search.rental_or_sale);
       isTrue("with_operator", search.with_operator);
       isTrue("inspection_available", search.inspection_available);

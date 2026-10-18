@@ -1,6 +1,7 @@
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
+import { EquipmentFields } from "@/components/equipment-fields";
 import {
   Select,
   SelectContent,
@@ -32,7 +33,7 @@ import {
   type Opt,
 } from "@/lib/category-attributes";
 
-export type CategoryFilterValue = Record<string, string | boolean | undefined>;
+export type CategoryFilterValue = Record<string, string | boolean | string[] | undefined>;
 
 interface Props {
   category: string;
@@ -242,10 +243,12 @@ export function CategoryFilters({ category, value, onChange, section = "all" }: 
         {showDetails && (
           <DetailsGrid>
             <Sel label="Equipment type" field="equipment_type" opts={EQUIPMENT_TYPES} value={value} onChange={onChange} />
-            <TextField label="Brand" field="brand" placeholder="e.g. Caterpillar" value={value} onChange={onChange} />
-            <Range label="VEHICLE CAPACITY RATING" minField="hours_min" maxField="hours_max" value={value} onChange={onChange} />
+            <EquipmentFields
+              value={value}
+              onChange={(next) => onChange(next as CategoryFilterValue)}
+              filter
+            />
             <Range label="Operating weight (tons)" minField="weight_min" maxField="weight_max" value={value} onChange={onChange} />
-            <TextField label="Attachment type" field="attachment_type" placeholder="bucket, fork…" value={value} onChange={onChange} />
             <Sel label="Rental or sale" field="rental_or_sale" opts={RENTAL_OR_SALE} value={value} onChange={onChange} />
             <Sel label="Registered owner" field="registered_owner" opts={YES_NO_UNKNOWN} value={value} onChange={onChange} />
           </DetailsGrid>
