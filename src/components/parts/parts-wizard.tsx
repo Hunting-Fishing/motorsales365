@@ -163,7 +163,6 @@ export function PartsWizard({
                 value={make}
                 onChange={(e) => {
                   setMake(e.target.value);
-                  setModel("");
                 }}
                 className="w-full rounded-md border border-border bg-background px-2 py-2 text-sm"
               >

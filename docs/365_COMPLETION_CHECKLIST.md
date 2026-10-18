@@ -42,7 +42,83 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
-**A01–A16 priority and Wuling picker verification are LOCAL, not published.**
+**A08 guided-finder context is a LOCAL implementation, not published.**
+Recorded 18 October 2026; parent b3ff3265551a5d5c9cce0a489b5764060908e894,
+containing subject `Keep guided finder make and parent context aligned`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
+branch completion/365-seven-day-integration. Fresh initial Git/status/branch/
+canonical remote/artifact checks retain remote577c/main70ab892a/non-main base
+and zero attached worktrees. No push, cancellation, deployment or stopped external
+CodeReview/Auth-source/hosting diagnostic call.
+[A08 evidence](evidence/GUIDED_FINDER_VEHICLE_CONTEXT.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+Only ONE32-LF-byte `setModel("")` call is removed from the Make onChange handler.
+Existing setMake already changes the make, clears model and publishes the NEW
+make/empty model/current string year. The redundant call used the old render's
+make and overwrote parent context. Same-make model clearing remains. Whole
+production file outside this one deletion is LF-identical to parent18198→18166
+bytes; all setter definitions, search/suggestion/navigation argument ASTs and
+other steps/drafts/OEM/raw-part-number/payload/results/badge/reset/Field logic
+remain unchanged. No new state/lifetime/privacy/error/Auth/permission policy.
+
+FIRST actual focused20/20 in one file4.10s/tests2.08s, actual exit0, zero
+failures/skips/cancellations.20=10plain+10parameterized(4make transitions/
+4vehicle DTO/2OEM). Actual React/PartsWizard/native controls/data/Button/Input;
+entire server-function module, identity useServerFn, router and thin result/feedback
+boundaries are synthetic. Every make-event callback emission must contain the
+NEW make/empty model/retained year, not just the last callback. Actual parent
+consumer, A–B–A/subsequent model/year, exact null/numeric-year/array/raw-part-number/
+ordered-label/60+6 DTOs, steps/back/reset/wanted prefill/deferred dual reads/results
+covered. No invented once-only/StrictMode/global single-flight contract. Mock calls
+RECORD DTOs, not server/API/RLS/native/fitment/year-fact/browser/device proof.
+
+FIRST new parsed-YAML1/1 in125.1857ms/subtest5.3985ms, actual exit0, BEFORE20;
+separate, NOT combined21 runtime acceptance. New mandatory unconditional2min/
+maxWorkers1 Guided finder CI follows Wuling picker. Whole workflow/guard outside
+ONLY4new step lines/47new guard lines match parent LF;6jobs/25unit+native/15OCR/
+quarantine/native/manual/realOCR/noDocker retained. FIRST installed3file ESLint
+using EXISTING fatal-or-changed-line policy actual exit0:0changed errors/warnings/
+fatal. ALL466new test lines and47guard lines included; production is exactly one
+DELETED line/zero added lines, not a missing-file/zero-fallback.466source errors/
+1warning OUTSIDE changed lines remain, NOT whole-file lint/format clean or a
+parent-lint attribution. FIRST normal full TypeScript actual exit0/no diagnostics;
+original process fully awaited. Runtime/lint/type serialized through ACTUAL exits.
+No source/test behavior changed after20; no runtime/lint/type/SQL alternative used.
+
+NEW RECURRENCE of aggregate authority READER STOP: outer output11653 tokens
+exceeded10000 cap, clipping current plan/ledger sections and source-capture
+completion metadata. Nested success is NOT complete read acceptance. The old
+aggregate-reader alternative was already CONSUMED; no corrected reread,
+reassignment/fallback/new budget or old-tail acceptance. Owner notified ONCE.
+Affected reading needs genuinely changed configuration/source or owner direction;
+full authority/release review remains PARTIAL. Independent selected component/
+assertion/CI/new-doc reviews are not resumption of missing old authority sections.
+Board FIRST/current board-only read is complete; earlier aggregate stop persists.
+
+A08 is now locally implemented/tested/reviewed, NOT fully closed. Original16 IDs,
+requirements/fix order retained; **fully closed0/16**. Four primary fixes still
+pending A11/A13/A14/A15, plus A08/A09 verification and original A16 accessibility,
+A12 approved policy and applicable privacy/browser/device/owner/release acceptance.
+Broader18+N1–N3 only concrete dependencies of these16; no scope reduction/all365 claim.
+NEXT bounded original-item lane A16 mobile Parts mode names: actual FitmentBar
+buttons have aria-pressed but only `hidden sm:inline` text; proposed minimal
+`aria-label={label}` reuses existing By Vehicle/By VIN/Part number strings. No fix/
+new A16 test/browser acceptance yet; inventory title/other labels remain separate.
+
+Do NOT rerun unchanged20/newCI1/old42/50/95/112 or historical cohorts. Published577c
+unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/unchanged
+CodeReview/status/log/CLI/dashboard/connector fallback. My Requests first71/72+
+failed isolated alternative stays STOPPED; no new trial/instrumentation/reassignment/
+deadline weakening. All older CodeReview/Auth-source/manual-label/final-pin/hosting/
+recovery/A12policy/bulk/auditDIFF/twoA07reader/oldledger/wildcard/Markdown stops and
+consumed alternatives persist. A02 durable/selected-tow/mark-ACK and A07 live Notes
+privacy remain open. Unknown money/stock/Storage outcomes require DURABLE reconciliation.
+No SQL/schema/migration/grant/generated/dependency/Storage/hosted/Buddy/366 or real
+private/customer/notification/financial/stock mutation.22Oct2026 21:00Manila remains
+at risk, not a supported forecast; no security/recovery/owner/release gate waived.
+
+**Prior A01–A16 priority and Wuling picker verification, LOCAL and not published.**
 Recorded 18 October 2026; parent 4fc338e2896c64d409500871fd2106e4657257f9,
 containing subject `Verify Wuling picker and track original audit completion`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
