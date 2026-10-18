@@ -12,7 +12,84 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
-**A15 explicit capability identities are LOCAL, not published.**
+**A14 operational masthead is a LOCAL implementation, not published.**
+Recorded18 October2026; parent26f6f52b3b6554cea6f4e98e476979fe2ac86f93,
+subject `Keep operational pages focused with compact masthead layout`, same
+completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
+Fresh initial clean Git/canonical remote/artifacts retain remote577c/main70ab892a,
+same attached PR68/no attached worktrees. Recorded non-main base is unreconciled;
+no fresh PR-base/CI-log acceptance. No push/cancel/deploy/stopped diagnostic.
+[Exact evidence](evidence/OPERATIONAL_MASTHEAD_LAYOUT.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+Original A14 remains "Full-width masthead consumes operational first screen."
+A new pure pathname helper recognizes ONLY exact /dashboard, /workspace, /admin
+or root-plus-slash descendants. These three source-established operational
+families omit the WHOLE marketing image/home/eight-tile hotspot block in its
+existing JSX slot. Public default and lookalike/case paths retain it. No image-only
+crop, caller rewrite, guessed role policy, destination change or disabled workflow.
+Payment-test banner, compact sticky SiteHeader, main/ref/background policy, footer,
+cookies/help/mobile/listener and scroll effect remain. Seven chrome sources are
+whole-parent LF-identical. Entire SiteLayout LF equals parent after reversing ONLY
+one import and conditional wrapper plus common two-space banner indentation.
+All banner/image/hotspot data/callbacks remain exact; no compiled/markup proof.
+
+FIRST focused39/39 onefile2.10s/tests314ms, actual0/zero fail-skip-cancel.
+39=37parameterized+2plain:20 path boundaries,8 public DOM,9 operational DOM,
+one retained-instance and one deterministic-scroll case. Actual helper/SiteLayout;
+router and seven chrome modules are stateful synthetic boundaries, not real
+Auth/private/session/header behavior. Public image+all9hotspot DOM props/styles,
+operational absence, main/chrome and observed instance retention across all three
+families/public restoration covered. ScrollY/geometry are synthetic/restored,
+not real first-screen pixels, viewport/device/native/owner acceptance. Historical
+593px/752px audit measurement is NOT current-device proof.
+FIRST selected parsed-YAML1/1 actual0 in110.553ms/sub5.7593 BEFORE runtime,
+separate not combined40. New unconditional2min/maxWorkers1 follows capability
+identity; CI/guard outside4/47 lines equal parent, six jobs/budgets/quarantine/
+native/manual/realOCR/noDocker retained. FIRST same-rule four-file changed-line
+lint actual0:42/9/366/47 lines, ALL new helper/test lines required,0 changed errors/
+warnings/fatal. Eight errors OUTSIDE remain, not whole-file lint/format clean or
+parent attribution. FIRST normal full TypeScript actual0/no diagnostics; original
+19380 process fully awaited. Heavy checks serialized through actual exits.
+No executable source/test behavior edits after39; no runtime/lint/type/SQL alternative.
+
+Preparation custody: root auxiliary selected dashboard reader repeated known
+nested V8 command-string SyntaxError BEFORE nested exec/file edits. Prior builder
+alternative already consumed; affected reader STOPPED, no corrected reread/
+fallback/reassignment/new budget. Independent source-family review predated that
+failure and is not its closure. Actual SiteLayout was completely read by root.
+New selected JSX formatter guard refused raw CRLF/LF marker mismatch before patch;
+ONE diagnosis and ONE LF-normalized selected-fragment alternative succeeded/
+CONSUMED. Mechanical129CRLF→LF retained whole normalized source. ONE observed
+formatter-generated leading JSX whitespace expression was removed by an exact-line
+PRETRIAL source correction/CONSUMED, not a runtime or formatter retry.
+Independent new source-custody comparison first refused an unanchored close
+matching the deeper map closure; ONE exact newline+indent alternative passed/
+CONSUMED, no source edit/old compiled proof. Recurrences stop affected actions.
+All older stops/alternatives persist; no new owner help or scope-delay from these
+bounded preparations and no repeated unchanged ask/notice.
+
+**Fully closed0/16.** A14 source portion is locally implemented/tested/reviewed,
+not published/integrated or independently browser/device/owner/release/live
+accepted. Original desktop/representative phone/tablet first-screen and owner
+acceptance remain; no smaller substitute called complete. Next independent A11:
+inspect actual workflow source for remaining absent destinations before any
+target repair; no guessed aliases/landing substitute or A12 policy invention.
+Other15 rows/16 original requirements/fix order and broader18+N1–N3 retained;
+broader work only concrete16 dependencies.22Oct21:00Manila target remains at risk.
+
+Old bulk/audit/aggregate/ledger-tail/whole-candidate PARTIAL reviews remain unclosed;
+audit untouched/not content-read/reassigned, metadata identity only. Whole compiled
+comparison STOP/failed alternative remains OPEN; new LF custody is not that proof.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed inference/
+unchanged CodeReview/status/log/CLI/dashboard/connector fallback. MyRequests
+FIRST71/72 plus failed isolated alternative and ALL older stops persist. Unknown
+money/stock/Storage outcomes require DURABLE reconciliation. No Auth/server/role/
+permission/writer/SQL/schema/grant/migration/generated/dependency/Storage/hosted/
+Buddy/366 or real private/customer/notification/money/stock mutation. Same chat/
+cadence/automation; disable only genuine16/16.
+
+**Prior A15 explicit capability identities, LOCAL and not published.**
 Recorded18 October2026; parented58fd88756d9eeb01cca0fd2b225b3f38ed13b9,
 subject `Count declared capabilities without dropping catalogue articles`, same
 completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
