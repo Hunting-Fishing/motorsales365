@@ -42,6 +42,55 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
+**Appointments client privacy is locally implemented and tested; A11 and release acceptance remain open.**
+
+19 October 2026, Asia/Manila. The owner's request to finish all sixteen items remains
+the objective, not permission to reduce their criteria. Starting custody is
+`6f3014c508e3876a6a258aa605acfca87e9d6b95`, same
+`completion/365-seven-day-integration` checkout and attached draft PR68.
+
+The existing appointments day-list/editor now has account/read/form/callback
+isolation, fresh customer/vehicle choices, associated field labels, owned dialog
+focus return, and a form-local operation ticket that blocks duplicate scheduling
+after its originating read retires. This is an A11 dependency, NOT the missing
+technician/bay calendar, a new destination, native tenant authority or durable
+unknown-write reconciliation. The original three SELECT vectors and six-field
+create payload/defaults are retained apart from consumed read AbortSignals.
+
+FIRST focused application trial: **37/37**, one file, actual exit0, zero
+failed/pending; JSON start-to-last35.026661621s/file5.088661621s. FIRST separate
+parsed-YAML guard: **1/1**, actual exit0,104.8067ms/sub6.5281ms; not38 application
+tests. FIRST whole scoped four-file ESLint: actual0,0errors/5warnings, NOT
+warning-free. FIRST normal full TypeScript: actual0/no diagnostics, original7385
+fully awaited. Heavy checks were serialized through actual exits. No application
+source/test behavior changed after37; no unchanged historical cohort was rerun.
+
+ONE new selected-source comparison initially returned partial at day-group token
+parity (c704a6). Its sole diagnosis025aab identified only an added trailing object
+comma; ONE reviewed exact-context comma-only normalization passed31a7db, with all
+other selected contracts rechecked. Alternative CONSUMED; recurrence STOP, no
+second normalization/diagnosis or old compiled/pin/history proof takeover.
+
+See [appointments evidence](evidence/APPOINTMENTS_PRIVATE_LIFETIMES.md). Migration,
+grant, dependency, hosted/provider and deployment impact: NONE. This bounded
+implementation is committed only with its associated records; NOT PUBLISHED.
+No exact-head Linux/full-pipeline/native/API/browser/device/owner/live acceptance
+is inherited. **Fully closed: 0/16; A11 PARTIAL.**
+
+The original sixteen-row record, IDs, meanings, acceptance criteria and fix order
+remain intact; ONLY a new introduction note is added, not a content rereview/reacceptance of
+its stopped latest A11-row receipt. Old17-pin, row-reader, bulk/audit/compiled and
+all other stops/consumed alternatives remain. Published577c unit117292126712 is
+still terminal-UNKNOWN: NO PUSH/cancel/unchanged diagnostic fallback. Unknown
+money/stock/Storage outcomes require durable reconciliation before retry.
+Native privacy/policy, full comparison/detail/equipment catalogue adoption, the
+six remaining actual A11 destinations, atomic HR/expiry delivery and appropriate
+browser/representative-device/owner/release/live acceptance remain open.
+22 October2026,21:00Manila remains AT RISK, not a verified forecast. Same follow-up
+and cadence; disable only genuine16/16, with broader365 work separately reported.
+
+**End of 19 October appointments client checkpoint.**
+
 **Owner-authorized equipment checks passed; original item and release acceptance remain open.**
 
 19 October 2026, Asia/Manila. The owner answered "Authorize these two bounded

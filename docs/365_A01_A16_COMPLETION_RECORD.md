@@ -2,6 +2,13 @@
 
 Updated 18 October 2026, Asia/Manila. **Fully closed: 0/16.**
 
+19 October appointments checkpoint: existing day-list/editor client privacy is
+locally implemented/tested (FIRST37/37 plus separate CI-source1/1; scoped lint0
+errors/5warnings; full TypeScript0). A11 remains PARTIAL, fully closed0/16.
+This is NOT the missing technician/bay calendar or native/release acceptance.
+The original table/latest stopped A11-row receipt is neither content reviewed nor accepted
+by this introduction. See [appointments evidence](evidence/APPOINTMENTS_PRIVATE_LIFETIMES.md).
+
 19 October owner-authorized checkpoint: scoped equipment lint and four-file UI
 content review passed; A11 remains PARTIAL, fully closed0/16. The original table
 and latest A11-row TSC receipt are not reread/reaccepted by this note. See the
