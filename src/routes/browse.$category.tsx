@@ -403,7 +403,8 @@ function BrowsePage() {
     });
   }
   for (const [k, v] of Object.entries(catFilters)) {
-    if (v === undefined || v === "" || v === false || (Array.isArray(v) && v.length === 0)) continue;
+    if (v === undefined || v === "" || v === false || (Array.isArray(v) && v.length === 0))
+      continue;
     const equipmentLabels: Record<string, string> = {
       capacity_tonnes_max: "Maximum capacity (tonnes)",
       operating_hours_max: "Maximum operating hours",

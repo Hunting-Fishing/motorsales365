@@ -2,6 +2,11 @@
 
 Updated 18 October 2026, Asia/Manila. **Fully closed: 0/16.**
 
+19 October owner-authorized checkpoint: scoped equipment lint and four-file UI
+content review passed; A11 remains PARTIAL, fully closed0/16. The original table
+and latest A11-row TSC receipt are not reread/reaccepted by this note. See the
+[bounded owner-review receipt](evidence/EQUIPMENT_OWNER_AUTHORIZED_REVIEW.md).
+
 New received equipment refinement: tonnes/Max-only capacity, separate operating
 hours/fuel, table-backed Brand and multi-Attachments are locally integrated under
 A11. Legacy data stays unreconciled; new canonical data is separate. Catalogue SQL

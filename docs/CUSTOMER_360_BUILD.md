@@ -2,6 +2,50 @@
 
 ## Current delivery authority (18 October 2026)
 
+**Owner-authorized equipment checks passed; original item and release acceptance remain open.**
+
+19 October 2026, Asia/Manila. The owner answered "Authorize these two bounded
+corrections" for the one-line browse formatting correction and separate size-checked
+equipment UI review. A subsequent source-context command failed before content
+(`6caeb0`, Expected unicode escape); the known command-builder alternative was
+already consumed, so that reader stopped. The owner then explicitly answered
+"Authorize this bounded reader configuration" for literal-path lines399–410.
+That changed reader completed (`874100`, actual0); only the newline at route406
+was corrected. Earlier failures remain historical; no other stopped reader resumed.
+
+Resumed installed ESLint on the same16 equipment paths passed (`d08cff`, actual0):
+zero changed-line errors/warnings/fatal errors, exact nonempty coverage and whole
+new-file coverage. Whole-file120errors/40warnings OUTSIDE remain; no whole-file
+cleanliness or parent attribution. Source change is only2insertions/1deletion
+(LF33752→33758); all non-whitespace characters match the prior whole route
+(`1e0f7b`). No runtime, TypeScript or historical cohort was rerun.
+
+Independent UI content review is now CLEAR under the owner-approved changed
+configuration: four whole files,1248lines,64 separate20-line/tail JSON sections;
+each actual0/full completion,440–2014serialized UTF8bytes, checked<=6000 before
+emission. All11 existing UI cases were reviewed, not rerun. No required correction
+was found. This is source/assertion review, not browser/device/native acceptance.
+See the [bounded owner-review receipt](evidence/EQUIPMENT_OWNER_AUTHORIZED_REVIEW.md).
+
+The separate aggregate metadata report failed before execution (`fe6f42`,
+PowerShell empty-pipe parser recurrence); it remains STOPPED/retired, with no
+corrected report, fallback or takeover. It is not required for this bounded receipt.
+New evidence-draft hash-row patch refused before changes at an extra trailing cell;
+ONE applied-draft diagnosis/exact-row correction succeeded, alternative CONSUMED.
+This corrects only new receipt text, not the stopped old final-pin action.
+The independent17-pin stop, latest A11-row TSC-receipt stop and all other stops/
+consumed alternatives remain unchanged. The record table was not reread or edited.
+
+Fully closed **0/16**, A11 PARTIAL; original IDs/requirements/fix order unchanged.
+Same checkout/branch/draftPR68, LOCAL/UNPUBLISHED. Unknown577c unit still prohibits
+push/cancel/unchanged diagnostics or fallback. No hosted/schema/grant/provider/
+Storage/Buddy/366/private-customer/financial/stock action or deployment. Catalogue
+SQL remains PRIVATE UNAPPLIED. Applicable integration/native/privacy/browser/
+representative-device/owner/release/live gates remain.22October21:00Manila is
+AT RISK, not a forecast. Appointments preparation made no source/test changes.
+
+**End of 19 October owner-authorized equipment checkpoint.**
+
 **A11 equipment refinement implements the received tonnes/catalogue direction locally; release remains open.**
 
 Owner direction RECEIVED: load/lifting capacity in tonnes with Max only, separate
