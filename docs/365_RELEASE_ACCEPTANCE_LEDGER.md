@@ -10,6 +10,61 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
+**A11 leave-request client privacy is locally implemented; release remains open.**
+18 October2026; parent `c12e0dbc5710d262eab4a0ab43aa38b1b8298fc5`, same
+completion/365-seven-day-integration and draft PR68. No push, cancellation or
+deployment; published577c unit117292126712 remains terminal UNKNOWN and its
+diagnostic STOP is unchanged. Fresh initial Git was clean; canonical remote577c,
+main70ab892a and attached PR68 remain, with no attached worktrees.
+[Exact evidence](evidence/LEAVE_REQUEST_PRIVATE_LIFETIMES.md);
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+The actual leave-request screen now has existing-Auth loading/sign-out teardown,
+account+reader query isolation, consumed database-read signals, fresh exact
+QueryState/data witnesses, per-read draft retirement and captured callback fences.
+Original query arguments, role calculations and all three write DTOs are retained.
+Shared synchronous busy and uncertainty latches are FORM-local, not durable or
+global idempotency. Already-dispatched writes cannot be cancelled by these guards.
+Approval remains a non-atomic request update followed by balance read/update;
+balance provider errors/affected rows still lack acceptance. No new role policy,
+native authority, backend grant or tenant/RLS acceptance.
+
+FIRST combined runtime75/76 FAILED on a newline assumption in one native text-input
+fixture. ONE diagnosed/reviewed TEST-only correction retained the supplied newline,
+added an explicit native-value assertion and preserved the exact DTO assertion.
+FINAL changed direct52/52 passed separately (5.9437s JSON start-to-last-file,
+4.5347s tests). The changed HR composition file passed24/24 within the FIRST
+failed combined run, not a final76 pass; it was not repeated. Separate new CI1/1
+passed before runtime. Four-file full lint:0 errors/10 source warnings
+(nine explicit-any plus one new snapshot-epoch dependency warning), other3 zero.
+No executable behavior changes after final52. FIRST normal full TypeScript
+failed with one new test flatMap TS2345. ONE reviewed explicit ReactNode
+type-parameter correction (erased only)/CONSUMED; changed-test lint0/0.
+FINAL normal full TypeScript actual0/no diagnostics; original34995 fully awaited.
+
+**Fully closed0/16.** A11 remains PARTIAL: eight absent destinations, balances/
+certificates account/read/callback isolation, approval atomicity, expiry delivery
+and appropriate real-role/privacy/browser/device/owner/release/live acceptance
+remain. Other original requirements/fix order remain unchanged; broader18+N1–N3
+only concrete16 dependencies.22Oct21:00Manila target remains at risk.
+
+The prior documentation-history compound STOP remains OPEN with its failed sole
+alternative and pending owner question; this new content is not a retry,
+reassignment or closure of that check or older bulk/audit/ledger/compiled stops.
+New selected-source parity used ONE trivia-only token-comparison alternative
+after a printer-layout mismatch;29 SDK vectors/three DTOs retained, not compiled
+or whole-history proof. ONE pretrial uncertainty-ref correction and ONE runtime
+fixture alternative are CONSUMED; recurrence stops those affected actions.
+Unneeded guessed lib/helper and nested history-component readers returned1 and
+were retired; observed filename inventories supplied the actual paths, no further
+guesses or old stopped-reader resumption. The initial official abortSignal URL404
+used ONE observed official search/page alternative successfully/CONSUMED.
+No hosted/Auth/permission/SQL/schema/migration/generated/dependency/Storage/
+Buddy/366 or real customer/notification/money/stock mutation.
+Same chat/cadence/automation, disable only genuinely closed16/16.
+
+Prior HR composition checkpoint follows; its former next steps are historical.
+
 **A11 HR workflows are locally connected, not published or fully accepted.**
 Recorded18 October2026; parent e9d796bb5ecaf90a2ff31ff1ccefe874fd13072a,
 subject `Connect the existing HR workflows at their catalogue destination`,

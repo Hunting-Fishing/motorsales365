@@ -23,6 +23,7 @@ const state = vi.hoisted(() => ({
   loading: false,
   responses: {} as Record<string, Response>,
   reads: [] as QueryRecord[],
+  signals: [] as AbortSignal[],
   realtime: [] as RealtimeRecord[],
   getUser: vi.fn(),
   rpc: vi.fn(),
@@ -104,6 +105,10 @@ vi.mock("@/lib/shop-manager/db", () => ({
           record.single = true;
           return query;
         },
+        abortSignal(signal: AbortSignal) {
+          state.signals.push(signal);
+          return query;
+        },
         insert: (...args: unknown[]) => state.insert(...args),
         update: (...args: unknown[]) => state.update(...args),
         delete: (...args: unknown[]) => state.remove(...args),
@@ -124,7 +129,19 @@ vi.mock("@/lib/shop-manager/db", () => ({
   },
   supabase: {
     auth: { getUser: (...args: unknown[]) => state.getUser(...args) },
-    rpc: (...args: unknown[]) => state.rpc(...args),
+    rpc: (...args: unknown[]) => {
+      const response = state.rpc(...args);
+      const query = {
+        abortSignal(signal: AbortSignal) {
+          state.signals.push(signal);
+          return query;
+        },
+        then(resolve: (result: Result) => unknown, reject: (reason: unknown) => unknown) {
+          return Promise.resolve(response).then(resolve, reject);
+        },
+      };
+      return query;
+    },
   },
 }));
 
@@ -284,7 +301,7 @@ function show(client = newClient(), Page = HrPage) {
 }
 async function ready(client: QueryClient, kind: Kind) {
   await waitFor(() => {
-    for (const key of queryKeys[kind]) {
+    for (const key of kind === "requests" ? [requestKey(client)] : queryKeys[kind]) {
       expect(client.getQueryState(key)?.status).toBe("success");
     }
     expect(
@@ -297,6 +314,14 @@ async function ready(client: QueryClient, kind: Kind) {
       ),
     ).toBeInTheDocument();
   });
+}
+function requestKey(client: QueryClient) {
+  const active = client
+    .getQueryCache()
+    .findAll({ queryKey: queryKeys.requests[0] })
+    .filter((query) => query.getObserversCount() > 0 && query.queryKey[2] === state.account);
+  expect(active).toHaveLength(1);
+  return active[0].queryKey;
 }
 function tab(kind: Kind) {
   return within(screen.getByRole("tablist", { name: "HR workflows" })).getByRole("tab", {
@@ -355,6 +380,7 @@ beforeEach(() => {
   state.loading = false;
   state.responses = fixtures();
   state.reads = [];
+  state.signals = [];
   state.realtime = [];
   state.getUser.mockReset().mockImplementation(async () => ({
     data: { user: state.account === null ? null : { id: state.account } },
@@ -454,7 +480,7 @@ describe("HR workspace composition and preserved read workflows", () => {
         .getQueryCache()
         .getAll()
         .map((query) => query.queryKey),
-    ).toEqual(queryKeys.requests);
+    ).toEqual([[...queryKeys.requests[0], "account-a", expect.any(String)]]);
   });
 
   it("preserves standalone balances chrome, numeric display and its three read vectors", async () => {
@@ -638,7 +664,7 @@ describe("HR hub pending and inactive states", () => {
         ? queryKeys.balances[1]
         : kind === "certificates"
           ? queryKeys.certificates[1]
-          : queryKeys.requests[0];
+          : requestKey(view.client);
     await waitFor(() => expect(view.client.getQueryState(key)?.fetchStatus).toBe("fetching"));
     expect(view.client.getQueryState(key)?.status).toBe("pending");
     if (kind === "requests") {
