@@ -14,6 +14,14 @@ any acceptance criterion or silently remove scope.
 
 **A11 public comparison is locally integrated/tested; original acceptance remains open.**
 
+Implementation `e69e7e5b58bd45e264db25dfe165945c921b3b88` (parent
+`a839b800b07e4fcabfc494bfa0178150ad48bd43`, tree
+`1c3e0d62ea963da52644ec03b56ff53d4286464b`) is COMMITTED clean, NOT PUBLISHED:
+18 files,2927 insertions/1 deletion, same branch/draftPR68. Exact postcommit
+HEAD/parent/tree/branch/18 files/clean verified `4b348f`. This documentation-only
+receipt follows; application/test source remains exactly that implementation.
+It is not new application or inherited full-head CI/native/release acceptance.
+
 Actual ListingCard can pin up to4 public IDs and opens actual /compare; public
 specs/three separate PHP price bases/opt-in straight-line distance and filtered
 median/range/count/read-time/sample limits now work in synthetic local coverage.
