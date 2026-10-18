@@ -109,6 +109,7 @@ function FeaturesPage() {
   }, [filtered]);
 
   const roadmap = filtered.filter((f) => f.status === "roadmap");
+  const roadmapCapabilityCount = getFeatureCatalogueSummary(roadmap).capabilityCount;
   const hasResults = filtered.length > 0;
 
   const toggleModule = (id: FeatureModule) => {
@@ -190,8 +191,9 @@ function FeaturesPage() {
             </span>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Counts use unique catalogue IDs and their stated labels, not verified release
-            availability. Beta and New are separate from Live.
+            Counts use declared capability IDs within each stated label. Multiple articles can share
+            one count; labels are not verified release availability. Beta and New are separate from
+            Live.
           </p>
 
           {/* Hero CTAs */}
@@ -365,7 +367,8 @@ function FeaturesPage() {
                   Upcoming features
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {roadmap.length} in flight — sign up to be the first to try each release.
+                  {roadmapCapabilityCount}{" "}
+                  {roadmapCapabilityCount === 1 ? "capability" : "capabilities"} on the roadmap.
                 </p>
               </div>
             </div>

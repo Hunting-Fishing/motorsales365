@@ -2,7 +2,84 @@
 
 ## Current delivery authority (18 October 2026)
 
-**A15 stated-label counts and CRM claims are a LOCAL PARTIAL correction, not published.**
+**A15 explicit capability identities are LOCAL, not published.**
+Recorded18 October2026; parented58fd88756d9eeb01cca0fd2b225b3f38ed13b9,
+subject `Count declared capabilities without dropping catalogue articles`, same
+completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
+Fresh initial clean Git/canonical remote/artifacts retain remote577c/main70ab892a,
+same attached PR68/no attached worktrees. Recorded non-main base is unreconciled;
+no fresh PR-base/CI-log acceptance. No push/cancel/deploy/stopped diagnostic.
+[Exact evidence](evidence/FEATURE_CAPABILITY_IDENTITY.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+Four explicit metadata pairs share count identities: slug-redirects→slug-history,
+network-inquiries→inquiry-lifecycle, rm-live-auctions→rm-auctions and
+rm-vehicle-history→rm-vhistory. Actual source supports the first two workflow
+pairs; coexisting planned definitions support the latter two complementary
+descriptions, not implemented auctions or listing-history badges. All raw121
+entries/120 distinct-ID articles, original IDs/order/routes/copy/statuses remain.
+No title heuristic, rename, deletion, invented destination or disabled feature.
+Stated-label totals now91Live/9Beta/4New/12Roadmap;116 declared identities, not
+verified unique workflows or release availability. Module/roadmap headings count
+declared identities while retaining all106 active rows and14 roadmap cards.
+Separate status sets retain conflicting labels for DISTINCT article IDs in both
+buckets; unchanged first-exact-ID retention still discards later repeated-ID copy.
+Metadata is literal, not a recursive alias resolver or status reconciliation policy.
+
+FIRST combined new15+changed old15 runtime28/30: two NEW module tests wrongly
+assumed the intentionally route-less canonical slug article was routable.
+ONE diagnosis against actual FeatureRow and independently reviewed TEST-ONLY
+canonical-specific absence branch retained all real routable href/screenshot
+assertions, alias literal / and Copy link. Alternative CONSUMED. FINAL changed
+suite30/30 in2files7.20s/tests4.44s, actual0/zero fail-skip-cancel;30 distinct cases,
+not58 or60. No clipboard activation/real router/loader/provider/Auth/browser/device.
+FIRST selected parsed-YAML1/1 actual0 in101.0135ms/sub5.3554 BEFORE runtime,
+separate not combined31. Mandatory unconditional2min/maxWorkers1 follows status
+counts; CI/guard outside4/46 lines equal parent, six jobs/budgets/quarantine/native/
+manual/realOCR/noDocker retained. FIRST same-rule seven-file changed-line lint
+actual0:5/18/3/6/372/11/46 lines,0 changed errors/warnings/fatal,180errors+4warnings
+OUTSIDE remain, not whole-file lint clean or parent attribution.
+FIRST normal full TypeScript actual0/no diagnostics; original process fully awaited.
+No executable source/test behavior edit after FINAL30; heavy validations serialized
+through actual exits. New source/assertion/CI reviews clear within their scope,
+not whole-candidate acceptance or closure of any stopped proof.
+
+Author's mixed PowerShell formatted-metadata/matcher reader recurred and remains
+STOPPED; earlier alternative already consumed, no retry/new budget. Complete
+changed-file reads are independent, not resumption of that matcher. A14 source
+preparation had one metadata command typo (ConvertTo-Json-Compress); ONE observed
+spacing correction completed/CONSUMED. No application/test deadline changes.
+Recurrences stop affected actions. No new owner help/schedule impact from these
+bounded preparations. All historical stops and consumed alternatives persist.
+
+New record nonrow comparison initially FALSE only at table-header padding.
+ONE bounded first-difference diagnosis and ONE header/separator-only comparison
+normalization succeeded/CONSUMED; no prose/data-cell edit or older compiled/history
+stop closure. Initial FALSE is not accepted parity.
+
+**Fully closed0/16.** Known A15 count/status/declared-identity source portions are
+locally implemented/tested/reviewed, not published/integrated or independently
+browser/device/owner/release/live accepted. Full shared CRM remains broader project
+work, not a new blanket A15 requirement; existing narrower sharing stays unchanged.
+Next independent A14: root inspect actual SiteLayout marketing banner/hotspot
+block before a bounded operational-layout change; retain public presentation,
+compact header and private lifetimes. Source preparation is not device proof.
+Other15 rows/16 original requirements/fix order and broader18+N1–N3 retained;
+broader work only concrete16 dependencies.22Oct21:00Manila target remains at risk.
+
+Old bulk/audit/aggregate/ledger-tail/whole-candidate PARTIAL reviews remain unclosed;
+audit untouched/not content-read/reassigned, metadata identity only. Prior whole
+compiled-output comparison STOP and its failed alternative remain OPEN; this
+different metadata source/runtime evidence is not compiled/markup equivalence.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed inference/
+unchanged CodeReview/status/log/CLI/dashboard/connector fallback. MyRequests
+FIRST71/72 plus failed isolated alternative and ALL older stops persist; no
+unchanged asks/notices. Unknown money/stock/Storage outcomes require DURABLE
+reconciliation. No Auth/server/role/permission/writer/SQL/schema/grant/migration/
+generated/dependency/Storage/hosted/Buddy/366 or real private/customer/notification/
+money/stock mutation. Same chat/cadence/automation; disable only genuine16/16.
+
+**Prior A15 stated-label counts and CRM claims, LOCAL and not published.**
 Recorded18 October2026; parentdeb1c219264ec5e0c3294f8918e181cb5638d797,
 subject `Correct catalogue counts and planned CRM claims`, same branch
 completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
