@@ -12,7 +12,97 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
-**Parts network selector labels are a LOCAL UI candidate, not published.**
+**Used/salvage Parts hub reads are a LOCAL A10 candidate, not published.**
+Recorded 18 October 2026; parent 2503abb746fbc3b71515306befa486fe87cda025,
+containing subject `Distinguish used Parts browse failures from empty results`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+fresh clean-head/branch/remote/artifact checks retain remote577c/main70ab892a/
+non-main base and zero attached worktrees. No stopped diagnostic call, push,
+cancellation or deployment.
+[Exact trials, custody and limitations](evidence/PARTS_HUB_USED_READ_STATES.md).
+
+Only PartsHub client read states change. A per-page useId/query key, enabled
+only while the used section is open, replaces the catch-to-empty local effect.
+The exact browse({data:{limit:30}}) call remains. The query validates only
+the returned listings array container and retains its original array/cast.
+Generic error takes priority over cached rows/counts/map/grid/empty copy;
+the toolbar is withheld on error. Retry used parts is read-only, guarded/
+disabled unless fetchStatus is idle, using cancelRefetch:false. Pending uses
+the actual loading toolbar and density-aware skeletons. Genuine successful
+empty copy, positive cards/map, compact identity and toolbar callbacks remain.
+
+Infinity freshness retains a successful same-mount snapshot on collapse/
+reopen; per-instance keys isolate simultaneous/remounted readers. This is NOT
+authoritative/live availability or global cache erasure. retry:false and
+focus/reconnect refetch:false are explicit configuration, not proof of every
+online policy; an already paused read may resume. No AbortSignal consumption,
+provider cancellation, private-lifetime or durable recovery claim is added.
+Backend browseUsedParts STILL throws raw provider errors and maps nullish
+listings to[]: a valid client[] does NOT establish backend healthy-empty.
+
+Two independent production reviews clear. Whole-route AST outside the
+intentional state/effect/query and used-content replacement is unchanged;
+exact browse DTO is AST-equal. Retained meta/countries/fitment/analytics/
+partner query/footer/SecondarySection, card/map/skeleton and non-read toolbar
+props/callbacks are preserved. Four effects become three only by removing
+the old browse effect. Countries/analytics error gaps remain out of scope.
+Server modules, actual toolbar, prior network source/tests, stopped
+My Requests source/test and Auth middleware remain whole-file LF-identical.
+
+FIRST actual focused27/27 in one file3.42s/tests1.26s, exit0, zero fail/skip/
+cancel. Actual route/React/QueryClient/MarketplaceToolbar; other effects,
+listing/map/skeleton/density boundaries are synthetic, analytics zero each
+case. Pending/empty/error/raw-error masking, read-only deferred recovery,
+cached-error priority/disabled duplicate clicks, paused read, successful
+same-mount reopen, new/concurrent reader isolation and10 malformed containers
+are covered. NOT real network/offline/map/browser/device/Auth/native/row-schema/
+durable acceptance. FIRST new parsed-YAML1/1 in97.5364ms/subtest4.8066ms,
+exit0, is separate, NOT combined28 runtime acceptance.
+FIRST normal three-file ESLint exit0/zero errors/three route any warnings
+(test/guard zero), NOT warning-free. FIRST normal full TypeScript exit0/
+no diagnostics. Heavy checks serialized through ACTUAL exit; no executable
+source/test behavior changed after passing27. New unconditional2min/
+maxWorkers1 hub CI follows selector labels; sixjobs/25min unit+native/15min
+OCR/quarantine/native/manual/realOCR/noDocker retained. No own-head Linux/
+full-head runtime headroom/build/API/device/owner/live inference.
+
+ONE NEW comparison-only alternative CONSUMED: initial map AST serializer
+emitted a two-field synthetic Identifier instead of the actual three-field
+shape, reporting false. ONE diagnosed tuple-shape-only correction returned
+true for ONLY browseRows→usedParts.data. Initial false is diagnostic, NOT
+accepted parity. No application/test change, no runtime/type/lint/SQL
+alternative consumed; recurrence stops that affected comparison.
+All prior stops/alternatives persist. Changed authority prefixes were read
+SEPARATELY using strict unique ordered markers/full metadata; OLD aggregate
+ledger-tail/audit/bulk/padded-reader PARTIAL stops remain unresumed/unclosed.
+Audit file untouched, NOT read/appended/reassigned/reaccepted.
+All16 audit IDs/fix order and all18+N1–N3 remain in scope; A10 is PARTIAL.
+
+NEXT bounded independent server READ lane: actual browseUsedParts in
+src/lib/parts-search.functions.ts, preserving POST/validator/admin-client/
+projection/status-category/order/limit/map contracts and permission boundary.
+Guard raw errors/nullish or nonarray source containers without inventing Auth,
+membership, per-row schema or database adoption. Source finding only, NOT
+implemented/accepted here. Other exports/writers/helpers remain out of scope.
+
+Do NOT rerun unchanged27/newCI1/selector18/Shop48/requester38/public73/
+networkUI25/MyRequests72/isolated1/historical cohorts. My Requests UI STOP
+remains first71/72+failed isolated alternative; nothing here reopens it.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time
+inference/unchanged CodeReview/status/log/CLI/dashboard/connector fallback.
+Older CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/A12policy/
+bulk/auditDIFF/twoA07reader/oldledger/wildcard/Markdown stops and consumed
+alternatives persist, no unchanged asks. A02 durable/no-loss/backlog/
+selected-tow/mark-ACK and A07 live Notes privacy remain OPEN.
+No Auth/role/RLS/permission/server/writer/schema/migration/grant/generated/
+dependency/Storage/hosted/Buddy/366 mutation or real customer/notification/
+financial/stock action. Unknown financial/stock/Storage outcomes require
+durable reconciliation. All18+N1–N3/47/12/5/2 and missed Day2 native authority/
+whole recovery/compatible atomic commerce-stock/hosting/device/owner/main/live
+gates remain.22Oct21:00Manila at risk, no supported full-scope forecast or
+silent smaller MVP.
+
+**Prior Parts network selector labels, LOCAL and not published.**
 Recorded 18 October 2026; parent 2fa4450b85160115e495078dcb6ad2da7841b904,
 containing subject `Associate Parts network selector labels with controls`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useId, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Search,
@@ -69,9 +70,9 @@ export const Route = createFileRoute("/parts/")({
 });
 
 function PartsHub() {
+  const usedPartsReaderId = useId();
   const browse = useServerFn(browseUsedParts);
   const fetchCountries = useServerFn(listPartsCountries);
-  const [browseRows, setBrowseRows] = useState<ListingCardData[] | null>(null);
   const [density, setDensity] = useGridDensity(3);
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [countries, setCountries] = useState<
@@ -85,6 +86,22 @@ function PartsHub() {
   const [showWizard, setShowWizard] = useState(false);
   const [showUsed, setShowUsed] = useState(false);
   const [showOem, setShowOem] = useState(false);
+
+  const usedParts = useQuery({
+    queryKey: ["parts-hub-used", usedPartsReaderId],
+    queryFn: async () => {
+      const result = await browse({ data: { limit: 30 } });
+      if (!Array.isArray(result?.listings)) {
+        throw new Error("Used parts could not be loaded.");
+      }
+      return result.listings as ListingCardData[];
+    },
+    enabled: showUsed,
+    staleTime: Infinity,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
 
   const partnerQuery =
     [vehicleCtx.make, vehicleCtx.model, "parts"].filter(Boolean).join(" ").trim() || "auto parts";
@@ -127,13 +144,6 @@ function PartsHub() {
     }, 800);
     return () => clearTimeout(t);
   }, [vehicleCtx.make, vehicleCtx.model, vehicleCtx.year, logFilter]);
-
-  useEffect(() => {
-    if (!showUsed || browseRows !== null) return;
-    browse({ data: { limit: 30 } })
-      .then((r) => setBrowseRows(r.listings as ListingCardData[]))
-      .catch(() => setBrowseRows([]));
-  }, [showUsed, browseRows, browse]);
 
   const gridClass = densityGridClass(density);
 
@@ -186,34 +196,55 @@ function PartsHub() {
             subtitle="Engines, transmissions, panels and interior parts from salvage yards and parters-out."
           >
             <div className="space-y-2">
-              <MarketplaceToolbar
-                resultCount={browseRows?.length ?? 0}
-                loading={browseRows === null}
-                view={viewMode}
-                onViewChange={setViewMode}
-                density={density}
-                onDensityChange={setDensity}
-              />
-              {browseRows === null ? (
-                <div className={gridClass}>
-                  <ListingCardSkeletonGrid count={density === 4 ? 8 : 6} />
+              {usedParts.isError ? (
+                <div role="alert" className="rounded-lg border border-destructive/30 p-4">
+                  <p className="text-sm">Used parts could not be loaded.</p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="mt-2"
+                    disabled={usedParts.fetchStatus !== "idle"}
+                    onClick={() => {
+                      if (usedParts.fetchStatus !== "idle") return;
+                      void usedParts.refetch({ cancelRefetch: false });
+                    }}
+                  >
+                    Retry used parts
+                  </Button>
                 </div>
-              ) : browseRows.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-border bg-card p-8 text-center">
-                  <Wrench className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
-                  <p className="text-sm font-medium">No used parts listed yet.</p>
-                  <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
-                    Be the first — list parts you have, or post a wanted ad to attract sellers.
-                  </p>
-                </div>
-              ) : viewMode === "map" ? (
-                <ListingsMapView listings={browseRows} />
               ) : (
-                <div className={gridClass}>
-                  {browseRows.map((l) => (
-                    <ListingCard key={l.id} listing={l} compact />
-                  ))}
-                </div>
+                <>
+                  <MarketplaceToolbar
+                    resultCount={usedParts.data?.length ?? 0}
+                    loading={usedParts.isPending}
+                    view={viewMode}
+                    onViewChange={setViewMode}
+                    density={density}
+                    onDensityChange={setDensity}
+                  />
+                  {usedParts.isPending ? (
+                    <div className={gridClass}>
+                      <ListingCardSkeletonGrid count={density === 4 ? 8 : 6} />
+                    </div>
+                  ) : usedParts.data.length === 0 ? (
+                    <div className="rounded-lg border border-dashed border-border bg-card p-8 text-center">
+                      <Wrench className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
+                      <p className="text-sm font-medium">No used parts listed yet.</p>
+                      <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
+                        Be the first — list parts you have, or post a wanted ad to attract sellers.
+                      </p>
+                    </div>
+                  ) : viewMode === "map" ? (
+                    <ListingsMapView listings={usedParts.data} />
+                  ) : (
+                    <div className={gridClass}>
+                      {usedParts.data.map((l) => (
+                        <ListingCard key={l.id} listing={l} compact />
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </SecondarySection>

@@ -341,6 +341,10 @@ jobs:
         timeout-minutes: 2
         run: npx vitest run src/routes/parts.network.selector-labels.test.tsx --maxWorkers=1
 
+      - name: Used parts hub read states (synthetic UI, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/routes/parts.index.used-read-states.test.tsx --maxWorkers=1
+
       - name: Retail lead assignment caller and private lifetimes (never quarantined)
         run: npx vitest run src/lib/leads.functions.test.ts 'src/routes/dashboard.team.leads_.$id.test.tsx' --maxWorkers=1
 
