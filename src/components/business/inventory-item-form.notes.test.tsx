@@ -39,6 +39,8 @@ vi.mock("@/components/ui/dialog", async () => {
     ),
     DialogContent: ({ children }: React.PropsWithChildren) =>
       R.useContext(Open) ? <section role="dialog">{children}</section> : null,
+    DialogTitle: ({ children }: React.PropsWithChildren) => <h2>{children}</h2>,
+    DialogDescription: ({ children }: React.PropsWithChildren) => <p>{children}</p>,
   };
 });
 vi.mock("@/components/ui/select", async () => {

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -30,7 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { upsertBusinessInventoryItem } from "@/lib/business-inventory.functions";
 import { isInventoryCostRestricted } from "@/lib/security/restricted-columns";
 import {
@@ -200,6 +200,7 @@ function PrivateInventoryItemFormDialog({
   onSaved,
   accountId,
 }: InventoryItemFormDialogProps & { accountId: string }) {
+  const formId = useId();
   const [section, setSection] = useState<SectionKey>("basic");
   // Cost, supplier and markup are limited to owners/managers. When the list
   // returned the row without them, lock the fields and never send them back.
@@ -372,12 +373,12 @@ function PrivateInventoryItemFormDialog({
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-5 flex items-start justify-between gap-6">
           <div>
-            <h2 className="text-2xl font-bold">
+            <DialogTitle className="text-2xl font-bold">
               {editing ? "Edit Inventory Item" : "Add New Inventory Item"}
-            </h2>
-            <p className="text-blue-100 text-sm mt-1">
+            </DialogTitle>
+            <DialogDescription className="text-blue-100 text-sm mt-1">
               Complete all sections for comprehensive inventory management
-            </p>
+            </DialogDescription>
           </div>
           <div className="flex items-center gap-3">
             <div className="text-right">
@@ -436,35 +437,40 @@ function PrivateInventoryItemFormDialog({
           {section === "basic" && (
             <Section title="Basic Information">
               <Grid2>
-                <Field label="Item Name" required>
+                <Field htmlFor={`${formId}-field-1`} label="Item Name" required>
                   <Input
+                    id={`${formId}-field-1`}
                     value={form.name}
                     onChange={(e) => set("name", e.target.value)}
                     placeholder="Enter item name"
                   />
                 </Field>
-                <Field label="SKU / Part Number">
+                <Field htmlFor={`${formId}-field-2`} label="SKU / Part Number">
                   <Input
+                    id={`${formId}-field-2`}
                     value={form.sku}
                     onChange={(e) => set("sku", e.target.value)}
                     placeholder="Enter SKU or part number"
                   />
                 </Field>
-                <Field label="Barcode">
+                <Field htmlFor={`${formId}-field-3`} label="Barcode">
                   <Input
+                    id={`${formId}-field-3`}
                     value={form.barcode}
                     onChange={(e) => set("barcode", e.target.value)}
                     placeholder="Enter barcode"
                   />
                 </Field>
-                <Field label="Manufacturer Part Number">
+                <Field htmlFor={`${formId}-field-4`} label="Manufacturer Part Number">
                   <Input
+                    id={`${formId}-field-4`}
                     value={form.manufacturer_part_number}
                     onChange={(e) => set("manufacturer_part_number", e.target.value)}
                     placeholder="Enter manufacturer part number"
                   />
                 </Field>
                 <Field
+                  htmlFor={`${formId}-field-5`}
                   label="Canonical catalogue match"
                   hint="Links this stock row to verified numbers and vehicle fitment without replacing your SKU"
                 >
@@ -487,7 +493,7 @@ function PrivateInventoryItemFormDialog({
                       set("catalog_part_id", value === NO_NETWORK_LOCATION ? "" : value);
                     }}
                   >
-                    <SelectTrigger aria-label="Canonical catalogue match">
+                    <SelectTrigger id={`${formId}-field-5`} aria-label="Canonical catalogue match">
                       <SelectValue placeholder="No canonical link" />
                     </SelectTrigger>
                     <SelectContent>
@@ -551,6 +557,7 @@ function PrivateInventoryItemFormDialog({
                   )}
                 </Field>
                 <Field
+                  htmlFor={`${formId}-field-6`}
                   label="Main Category"
                   required
                   hint={
@@ -568,7 +575,7 @@ function PrivateInventoryItemFormDialog({
                       if (!subs.includes(form.category)) set("category", "");
                     }}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={`${formId}-field-6`}>
                       <SelectValue placeholder="Select main category" />
                     </SelectTrigger>
                     <SelectContent>
@@ -580,9 +587,9 @@ function PrivateInventoryItemFormDialog({
                     </SelectContent>
                   </Select>
                 </Field>
-                <Field label="Status">
+                <Field htmlFor={`${formId}-field-7`} label="Status">
                   <Select value={form.status} onValueChange={(v) => set("status", v)}>
-                    <SelectTrigger>
+                    <SelectTrigger id={`${formId}-field-7`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -592,29 +599,33 @@ function PrivateInventoryItemFormDialog({
                     </SelectContent>
                   </Select>
                 </Field>
-                <Field label="Manufacturer">
+                <Field htmlFor={`${formId}-field-8`} label="Manufacturer">
                   <Input
+                    id={`${formId}-field-8`}
                     value={form.manufacturer}
                     onChange={(e) => set("manufacturer", e.target.value)}
                     placeholder="Enter manufacturer name"
                   />
                 </Field>
-                <Field label="Supplier">
+                <Field htmlFor={`${formId}-field-9`} label="Supplier">
                   <Input
+                    id={`${formId}-field-9`}
                     value={form.supplier}
                     onChange={(e) => set("supplier", e.target.value)}
                     placeholder={costRestricted ? RESTRICTED_PLACEHOLDER : "Enter supplier name"}
                     disabled={costRestricted}
                   />
                 </Field>
-                <Field label="Brand">
+                <Field htmlFor={`${formId}-field-10`} label="Brand">
                   <Input
+                    id={`${formId}-field-10`}
                     value={form.brand}
                     onChange={(e) => set("brand", e.target.value)}
                     placeholder="Bosch / Denso / OEM"
                   />
                 </Field>
                 <Field
+                  htmlFor={`${formId}-field-11`}
                   label="Sub-category"
                   hint={
                     form.main_category
@@ -630,7 +641,7 @@ function PrivateInventoryItemFormDialog({
                       onValueChange={(v) => set("category", v)}
                       disabled={!form.main_category}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`${formId}-field-11`}>
                         <SelectValue
                           placeholder={
                             form.main_category ? "Select subcategory" : "Select main category first"
@@ -647,6 +658,7 @@ function PrivateInventoryItemFormDialog({
                     </Select>
                   ) : (
                     <Input
+                      id={`${formId}-field-11`}
                       value={form.category}
                       onChange={(e) => set("category", e.target.value)}
                       placeholder="e.g. strap / dolly / fuel"
@@ -655,8 +667,9 @@ function PrivateInventoryItemFormDialog({
                   )}
                 </Field>
               </Grid2>
-              <Field label="Description">
+              <Field htmlFor={`${formId}-field-12`} label="Description">
                 <Textarea
+                  id={`${formId}-field-12`}
                   rows={3}
                   value={form.description}
                   onChange={(e) => set("description", e.target.value)}
@@ -674,10 +687,12 @@ function PrivateInventoryItemFormDialog({
             >
               <Grid2>
                 <Field
+                  htmlFor={`${formId}-field-13`}
                   label="Total Cost (All Units)"
                   hint="Total cost for all units in this inventory lot"
                 >
                   <Input
+                    id={`${formId}-field-13`}
                     type="number"
                     step="0.01"
                     value={form.cost}
@@ -686,8 +701,13 @@ function PrivateInventoryItemFormDialog({
                     disabled={costRestricted}
                   />
                 </Field>
-                <Field label="Sell Price Per Unit" hint="Price per unit (e.g., per lb, per piece)">
+                <Field
+                  htmlFor={`${formId}-field-14`}
+                  label="Sell Price Per Unit"
+                  hint="Price per unit (e.g., per lb, per piece)"
+                >
                   <Input
+                    id={`${formId}-field-14`}
                     type="number"
                     step="0.01"
                     value={form.price}
@@ -697,8 +717,13 @@ function PrivateInventoryItemFormDialog({
                 </Field>
               </Grid2>
               <Grid3>
-                <Field label="Markup Percentage" hint="Markup percentage over cost">
+                <Field
+                  htmlFor={`${formId}-field-15`}
+                  label="Markup Percentage"
+                  hint="Markup percentage over cost"
+                >
                   <Input
+                    id={`${formId}-field-15`}
                     type="number"
                     step="0.1"
                     value={form.markup_percentage}
@@ -707,15 +732,25 @@ function PrivateInventoryItemFormDialog({
                     disabled={costRestricted}
                   />
                 </Field>
-                <Field label="Cost Per Unit" hint="Calculated: Total Cost ÷ Quantity">
+                <Field
+                  htmlFor={`${formId}-field-16`}
+                  label="Cost Per Unit"
+                  hint="Calculated: Total Cost ÷ Quantity"
+                >
                   <Input
+                    id={`${formId}-field-16`}
                     readOnly
                     value={costPerUnit ? costPerUnit.toFixed(2) : "0.00"}
                     className="bg-muted"
                   />
                 </Field>
-                <Field label="Total Inventory Value" hint="Total value of this inventory lot">
+                <Field
+                  htmlFor={`${formId}-field-17`}
+                  label="Total Inventory Value"
+                  hint="Total value of this inventory lot"
+                >
                   <Input
+                    id={`${formId}-field-17`}
                     readOnly
                     value={totalInvValue ? totalInvValue.toFixed(2) : "0.00"}
                     className="bg-muted"
@@ -723,15 +758,17 @@ function PrivateInventoryItemFormDialog({
                 </Field>
               </Grid3>
               <Grid2>
-                <Field label="Date Purchased">
+                <Field htmlFor={`${formId}-field-18`} label="Date Purchased">
                   <Input
+                    id={`${formId}-field-18`}
                     type="date"
                     value={form.date_purchased}
                     onChange={(e) => set("date_purchased", e.target.value)}
                   />
                 </Field>
-                <Field label="Last Price Update">
+                <Field htmlFor={`${formId}-field-19`} label="Last Price Update">
                   <Input
+                    id={`${formId}-field-19`}
                     type="date"
                     value={form.last_price_update}
                     onChange={(e) => set("last_price_update", e.target.value)}
@@ -744,24 +781,30 @@ function PrivateInventoryItemFormDialog({
           {section === "inventory" && (
             <Section title="Inventory Management">
               <Grid3>
-                <Field label="Current Quantity">
+                <Field htmlFor={`${formId}-field-20`} label="Current Quantity">
                   <Input
+                    id={`${formId}-field-20`}
                     type="number"
                     value={form.qty_on_hand}
                     onChange={(e) => set("qty_on_hand", e.target.value)}
                   />
                 </Field>
-                <Field label="Reorder Point" hint="Minimum quantity before reordering">
+                <Field
+                  htmlFor={`${formId}-field-21`}
+                  label="Reorder Point"
+                  hint="Minimum quantity before reordering"
+                >
                   <Input
+                    id={`${formId}-field-21`}
                     type="number"
                     value={form.reorder_at}
                     onChange={(e) => set("reorder_at", e.target.value)}
                     placeholder="0"
                   />
                 </Field>
-                <Field label="Measurement Unit">
+                <Field htmlFor={`${formId}-field-22`} label="Measurement Unit">
                   <Select value={form.unit} onValueChange={(v) => set("unit", v)}>
-                    <SelectTrigger>
+                    <SelectTrigger id={`${formId}-field-22`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -776,6 +819,7 @@ function PrivateInventoryItemFormDialog({
               </Grid3>
               <Grid3>
                 <Field
+                  htmlFor={`${formId}-field-23`}
                   label="Network location"
                   hint="Store or warehouse used for nearby search and transfers"
                 >
@@ -799,7 +843,7 @@ function PrivateInventoryItemFormDialog({
                       set("location_id", value === NO_NETWORK_LOCATION ? "" : value);
                     }}
                   >
-                    <SelectTrigger aria-label="Network location">
+                    <SelectTrigger id={`${formId}-field-23`} aria-label="Network location">
                       <SelectValue placeholder="Business main location" />
                     </SelectTrigger>
                     <SelectContent>
@@ -833,22 +877,33 @@ function PrivateInventoryItemFormDialog({
                     </div>
                   )}
                 </Field>
-                <Field label="Shelf / bin">
+                <Field htmlFor={`${formId}-field-24`} label="Shelf / bin">
                   <Input
+                    id={`${formId}-field-24`}
                     value={form.location}
                     onChange={(e) => set("location", e.target.value)}
                     placeholder="Shelf A1, Bin 5"
                   />
                 </Field>
-                <Field label="On Hold" hint="Quantity reserved/on hold">
+                <Field
+                  htmlFor={`${formId}-field-25`}
+                  label="On Hold"
+                  hint="Quantity reserved/on hold"
+                >
                   <Input
+                    id={`${formId}-field-25`}
                     type="number"
                     value={form.qty_on_hold}
                     onChange={(e) => set("qty_on_hold", e.target.value)}
                   />
                 </Field>
-                <Field label="On Order" hint="Quantity currently on order">
+                <Field
+                  htmlFor={`${formId}-field-26`}
+                  label="On Order"
+                  hint="Quantity currently on order"
+                >
                   <Input
+                    id={`${formId}-field-26`}
                     type="number"
                     value={form.qty_on_order}
                     onChange={(e) => set("qty_on_order", e.target.value)}
@@ -856,16 +911,18 @@ function PrivateInventoryItemFormDialog({
                 </Field>
               </Grid3>
               <Grid2>
-                <Field label="Minimum Stock Level">
+                <Field htmlFor={`${formId}-field-27`} label="Minimum Stock Level">
                   <Input
+                    id={`${formId}-field-27`}
                     type="number"
                     value={form.min_stock_level}
                     onChange={(e) => set("min_stock_level", e.target.value)}
                     placeholder="0"
                   />
                 </Field>
-                <Field label="Maximum Stock Level">
+                <Field htmlFor={`${formId}-field-28`} label="Maximum Stock Level">
                   <Input
+                    id={`${formId}-field-28`}
                     type="number"
                     value={form.max_stock_level}
                     onChange={(e) => set("max_stock_level", e.target.value)}
@@ -875,12 +932,15 @@ function PrivateInventoryItemFormDialog({
               </Grid2>
               <div className="flex items-center justify-between rounded-md border p-3">
                 <div>
-                  <p className="text-sm font-medium">Show in network stock feed</p>
+                  <Label htmlFor={`${formId}-network-visible`} className="text-sm font-medium">
+                    Show in network stock feed
+                  </Label>
                   <p className="text-xs text-muted-foreground">
                     Off = keep this item private to your shop.
                   </p>
                 </div>
                 <Switch
+                  id={`${formId}-network-visible`}
                   checked={form.network_visible}
                   onCheckedChange={(v) => set("network_visible", v)}
                 />
@@ -891,8 +951,13 @@ function PrivateInventoryItemFormDialog({
           {section === "details" && (
             <Section title="Product Details">
               <Grid3>
-                <Field label="Weight (lbs)" hint="Product weight in pounds">
+                <Field
+                  htmlFor={`${formId}-field-29`}
+                  label="Weight (lbs)"
+                  hint="Product weight in pounds"
+                >
                   <Input
+                    id={`${formId}-field-29`}
                     type="number"
                     step="0.1"
                     value={form.weight_lbs}
@@ -900,15 +965,21 @@ function PrivateInventoryItemFormDialog({
                     placeholder="30.0"
                   />
                 </Field>
-                <Field label="Dimensions" hint="Length x Width x Height">
+                <Field
+                  htmlFor={`${formId}-field-30`}
+                  label="Dimensions"
+                  hint="Length x Width x Height"
+                >
                   <Input
+                    id={`${formId}-field-30`}
                     value={form.dimensions}
                     onChange={(e) => set("dimensions", e.target.value)}
                     placeholder="12x8x6 inches"
                   />
                 </Field>
-                <Field label="Color" hint="Product color">
+                <Field htmlFor={`${formId}-field-31`} label="Color" hint="Product color">
                   <Input
+                    id={`${formId}-field-31`}
                     value={form.color}
                     onChange={(e) => set("color", e.target.value)}
                     placeholder="Black"
@@ -916,23 +987,34 @@ function PrivateInventoryItemFormDialog({
                 </Field>
               </Grid3>
               <Grid3>
-                <Field label="Material" hint="Primary material">
+                <Field htmlFor={`${formId}-field-32`} label="Material" hint="Primary material">
                   <Input
+                    id={`${formId}-field-32`}
                     value={form.material}
                     onChange={(e) => set("material", e.target.value)}
                     placeholder="Steel, Aluminum, etc."
                   />
                 </Field>
-                <Field label="Model Year" hint="Applicable model year">
+                <Field
+                  htmlFor={`${formId}-field-33`}
+                  label="Model Year"
+                  hint="Applicable model year"
+                >
                   <Input
+                    id={`${formId}-field-33`}
                     type="number"
                     value={form.model_year}
                     onChange={(e) => set("model_year", e.target.value)}
                     placeholder="2023"
                   />
                 </Field>
-                <Field label="OEM Part Number" hint="Original equipment manufacturer part number">
+                <Field
+                  htmlFor={`${formId}-field-34`}
+                  label="OEM Part Number"
+                  hint="Original equipment manufacturer part number"
+                >
                   <Input
+                    id={`${formId}-field-34`}
                     value={form.oem_part_number}
                     onChange={(e) => set("oem_part_number", e.target.value)}
                     placeholder="OEM-12345"
@@ -940,8 +1022,13 @@ function PrivateInventoryItemFormDialog({
                 </Field>
               </Grid3>
               <Grid2>
-                <Field label="Warranty Period" hint="Warranty coverage period">
+                <Field
+                  htmlFor={`${formId}-field-35`}
+                  label="Warranty Period"
+                  hint="Warranty coverage period"
+                >
                   <Input
+                    id={`${formId}-field-35`}
                     value={form.warranty_period}
                     onChange={(e) => set("warranty_period", e.target.value)}
                     placeholder="12 months"
@@ -951,9 +1038,9 @@ function PrivateInventoryItemFormDialog({
                   <Switch
                     checked={form.universal_part}
                     onCheckedChange={(v) => set("universal_part", v)}
-                    id="universal"
+                    id={`${formId}-universal`}
                   />
-                  <Label htmlFor="universal" className="cursor-pointer">
+                  <Label htmlFor={`${formId}-universal`} className="cursor-pointer">
                     Universal Part (fits multiple vehicles)
                   </Label>
                 </div>
@@ -964,8 +1051,13 @@ function PrivateInventoryItemFormDialog({
           {section === "tax" && (
             <Section title="Tax & Fees">
               <Grid3>
-                <Field label="Tax Rate (%)" hint="Sales tax rate percentage">
+                <Field
+                  htmlFor={`${formId}-field-36`}
+                  label="Tax Rate (%)"
+                  hint="Sales tax rate percentage"
+                >
                   <Input
+                    id={`${formId}-field-36`}
                     type="number"
                     step="0.1"
                     value={form.tax_rate}
@@ -973,8 +1065,13 @@ function PrivateInventoryItemFormDialog({
                     placeholder="12"
                   />
                 </Field>
-                <Field label="Environmental Fee" hint="Environmental disposal fee">
+                <Field
+                  htmlFor={`${formId}-field-37`}
+                  label="Environmental Fee"
+                  hint="Environmental disposal fee"
+                >
                   <Input
+                    id={`${formId}-field-37`}
                     type="number"
                     step="0.01"
                     value={form.environmental_fee}
@@ -982,8 +1079,13 @@ function PrivateInventoryItemFormDialog({
                     placeholder="5.00"
                   />
                 </Field>
-                <Field label="Core Charge" hint="Refundable core charge">
+                <Field
+                  htmlFor={`${formId}-field-38`}
+                  label="Core Charge"
+                  hint="Refundable core charge"
+                >
                   <Input
+                    id={`${formId}-field-38`}
                     type="number"
                     step="0.01"
                     value={form.core_charge}
@@ -993,8 +1095,13 @@ function PrivateInventoryItemFormDialog({
                 </Field>
               </Grid3>
               <Grid2>
-                <Field label="Hazmat Fee" hint="Hazardous materials handling fee">
+                <Field
+                  htmlFor={`${formId}-field-39`}
+                  label="Hazmat Fee"
+                  hint="Hazardous materials handling fee"
+                >
                   <Input
+                    id={`${formId}-field-39`}
                     type="number"
                     step="0.01"
                     value={form.hazmat_fee}
@@ -1006,9 +1113,9 @@ function PrivateInventoryItemFormDialog({
                   <Switch
                     checked={form.tax_exempt}
                     onCheckedChange={(v) => set("tax_exempt", v)}
-                    id="taxexempt"
+                    id={`${formId}-taxexempt`}
                   />
-                  <Label htmlFor="taxexempt" className="cursor-pointer">
+                  <Label htmlFor={`${formId}-taxexempt`} className="cursor-pointer">
                     Tax Exempt Item
                   </Label>
                 </div>
@@ -1019,23 +1126,30 @@ function PrivateInventoryItemFormDialog({
           {section === "additional" && (
             <Section title="Additional Information">
               <Grid2>
-                <Field label="Date Last Ordered">
+                <Field htmlFor={`${formId}-field-40`} label="Date Last Ordered">
                   <Input
+                    id={`${formId}-field-40`}
                     type="date"
                     value={form.date_last_ordered}
                     onChange={(e) => set("date_last_ordered", e.target.value)}
                   />
                 </Field>
-                <Field label="Date Last Used">
+                <Field htmlFor={`${formId}-field-41`} label="Date Last Used">
                   <Input
+                    id={`${formId}-field-41`}
                     type="date"
                     value={form.date_last_used}
                     onChange={(e) => set("date_last_used", e.target.value)}
                   />
                 </Field>
               </Grid2>
-              <Field label="Notes" hint="Internal notes about this inventory item">
+              <Field
+                htmlFor={`${formId}-field-42`}
+                label="Notes"
+                hint="Internal notes about this inventory item"
+              >
                 <Textarea
+                  id={`${formId}-field-42`}
                   rows={4}
                   value={form.notes}
                   onChange={(e) => set("notes", e.target.value)}
@@ -1064,7 +1178,7 @@ function PrivateInventoryItemFormDialog({
                         set("web_links", arr);
                       }}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label={`Web link ${i + 1} type`}>
                         <SelectValue placeholder="Type" />
                       </SelectTrigger>
                       <SelectContent>
@@ -1076,6 +1190,7 @@ function PrivateInventoryItemFormDialog({
                       </SelectContent>
                     </Select>
                     <Input
+                      aria-label={`Web link ${i + 1} label`}
                       placeholder="Label"
                       value={l.label}
                       onChange={(e) => {
@@ -1085,6 +1200,7 @@ function PrivateInventoryItemFormDialog({
                       }}
                     />
                     <Input
+                      aria-label={`Web link ${i + 1} URL`}
                       placeholder="https://example.com"
                       value={l.url}
                       onChange={(e) => {
@@ -1094,6 +1210,7 @@ function PrivateInventoryItemFormDialog({
                       }}
                     />
                     <Button
+                      aria-label={`Remove web link ${i + 1}`}
                       variant="ghost"
                       size="icon"
                       onClick={() => {
@@ -1236,11 +1353,13 @@ function Grid3({ children }: { children: React.ReactNode }) {
   return <div className="grid grid-cols-1 md:grid-cols-3 gap-4">{children}</div>;
 }
 function Field({
+  htmlFor,
   label,
   required,
   hint,
   children,
 }: {
+  htmlFor: string;
   label: string;
   required?: boolean;
   hint?: string;
@@ -1248,7 +1367,7 @@ function Field({
 }) {
   return (
     <div className="space-y-1">
-      <Label className="text-sm">
+      <Label htmlFor={htmlFor} className="text-sm">
         {label} {required && <span className="text-destructive">*</span>}
       </Label>
       {children}

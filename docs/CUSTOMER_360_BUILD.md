@@ -2,7 +2,91 @@
 
 ## Current delivery authority (18 October 2026)
 
-**A16 Parts mode names are a LOCAL partial implementation, not published.**
+**A16 inventory title and labels are a LOCAL implementation, not published.**
+Recorded 18 October 2026; parent b939810314f9f89a8680d2e5be875f6402a9937c,
+containing subject `Connect inventory dialog title and field labels`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
+branch completion/365-seven-day-integration. Initial clean Git/branch/canonical
+remote/artifact checks retain remote577c/main70ab892a/non-main base/no worktrees.
+No push/cancel/deploy/stopped external diagnostic.
+[Inventory accessibility evidence](evidence/INVENTORY_FORM_ACCESSIBLE_NAMES.md)
+and [original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+InventoryItemFormDialog uses actual DialogTitle/Description with existing copy
+and explicit classes. One unconditional useId base connects42 Field labels to43
+syntactic Input/Textarea/SelectTrigger sites; Sub-category's two exclusive branches
+share their field ID. All3 switches use instance-safe label/ID pairs; repeated web
+type/label/URL/remove controls have one-based names. No cloning/context/module/
+permission policy. Whole retained AST matches parent after ONLY enumerated
+accessibility changes and JSX formatting normalization. Auth wrapper/save/
+goPrev/goNext/rowToForm are LF-identical; queries/DTOs/Notes/redaction/private
+lifetimes unchanged. New Radix wrappers are not a whole-DOM/computed-style claim.
+
+FIRST focused20/20 in one file7.63s/tests2.68s, actual exit0, zero fail/skip/cancel.
+20=5plain+2title+6section+4two-modal+3switch vectors. Actual React/QueryClient/
+private/security/taxonomy and installed Dialog/Label/Select/Switch/Input/Textarea/
+Button execute; Auth/server/useServerFn/toast/plan boundaries synthetic. All42
+label/control associations, Add/Edit name+description, conditional category,
+disabled redaction,45 stable IDs, disjoint modal IDs, label-triggered switches
+and indexed web rows covered. Save assertion covers SELECTED fields/Notes, not
+the full DTO. Lower hidden dialog has native associations tested, NOT an exposed
+name claim. Synthetic key events/inert restored size/scroll shims are NOT real
+keyboard/focus/AT/browser/device/native/server-persistence/full-A16 acceptance.
+
+FIRST parsed-YAML1/1 in129.0131ms/subtest2.9013ms, actual exit0 BEFORE20; separate
+NOT combined21 runtime. New mandatory unconditional2min/maxWorkers1 inventory
+a11y step follows mode-name step. Whole workflow/guard outside4/47new lines exact
+parent LF;6jobs/25unit+native/15OCR/quarantine/native/manual/realOCR/noDocker retained.
+Both old Notes/private test mocks add ONLY DialogTitle→h2/Description→p exports;
+whole outside2lines each exact parent. Old assertions/fixtures unchanged, cohorts
+NOT rerun/inherited as current-head passes. FIRST normal5file ESLint actual0:
+0errors/7source any warnings, other4files0; NOT warning-free/preexisting-only.
+FIRST normal full TypeScript actual0/no diagnostics; original process fully
+awaited. Heavy runtime/lint/type checks serialized through ACTUAL exits; no
+source/test behavior change after20, no runtime/lint/type/SQL alternative used.
+
+NEW preparation custody: initial V8 command-string SyntaxError occurred BEFORE
+nested execution/file changes; ONE same-builder function-toString representation
+succeeded, alternative CONSUMED. Author postpatch pattern reader clipped6787>
+2800 tokens; ONE bounded same-source known-range alternative actual0/1438tokens
+succeeded, CONSUMED. Recurrence stops each affected action, no new retry budget.
+Separate unnecessary test-edit STOP: nested JSON escapes were misread; patch
+refused atomically before any change. ONE syntax-tree diagnosis proves regex has
+one backslash and Notes two decoded newlines, so no defect/correction needed.
+Proposed edit RETIRED, no second patch/alternative; owner notified once, no needed
+help or schedule impact. This is not a repaired test or resumed old stopped edit.
+
+Board FIRST/current prefixes+preambles read SEPARATELY under strict unique ordered
+markers/full actual metadata. New source/test/CI/docs/record review and whole-LF
+custody do NOT close old aggregate/ledger-tail/bulk/audit/padded-reader/whole-
+candidate PARTIAL acceptance. Audit untouched/not content-read/reassigned.
+All older stops/consumed alternatives remain; no unchanged requests/notices.
+Supabase skill kept existing access/data boundaries; no new SDK feature, hosted
+query or stopped changelog route. OpenAI Docs search+actual fetch preceded initial
+existing-automation snapshot. No SQL/schema/migration/grant/generated/dependency/
+Storage/hosted/Buddy/366 or real private/customer/notification/money/stock mutation.
+
+Known A16 mobile-mode and inventory title/label source portions are now local
+candidates; original coverage and keyboard/real-browser/AT/device/owner/release/
+live acceptance remain unaccepted. **Fully closed0/16**; all16 original meanings/
+requirements/fix order retained. A11/A13/A14/A15 primary fixes, A08/A09 verification,
+A12 approved policy, A02 durable/selected-tow/mark-ACK and A07 live Notes privacy
+remain open. Broader18+N1–N3 only concrete16 dependencies; no all365 claim.
+22Oct2026 21:00Manila target at risk, not a supported forecast.
+NEXT independent original A11 lane: inspect actual feature-card route targets and
+route sources before repair, not guesses or repeated completed label checks.
+
+Do NOT rerun unchanged20/newCI1/old9/42/50/95/112/Notes18/private21/historical cohorts.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time
+inference/unchanged CodeReview/status/log/CLI/dashboard/connector fallback.
+My Requests FIRST71/72+failed isolated alternative remains STOPPED, no third trial/
+instrumentation/reassignment/deadline weakening. CodeReview/Auth-source/manual-
+label/final-pin/hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/oldledger/
+wildcard/Markdown stops persist. Unknown money/stock/Storage outcomes require
+DURABLE reconciliation before retry. Shared security/recovery/publication gates
+and same automation/chat/cadence remain; disable ONLY genuine16/16 closure.
+
+**Prior A16 Parts mode names, LOCAL and not published.**
 Recorded 18 October 2026; parent ddfae26900942cf29298555cefda4450221f5c7f,
 containing subject `Name Parts modes when responsive text is hidden`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
