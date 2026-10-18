@@ -460,7 +460,7 @@ export const FEATURES: Feature[] = [
     vsCompetition: [
       "Comparable to Shopmonkey's Marketing Suite — included, not add-on",
     ],
-    route: "/workspace/automations",
+    route: "/workspace/automation",
     status: "live",
   },
   {
@@ -1287,7 +1287,7 @@ export const FEATURES: Feature[] = [
     vsCompetition: [
       "Carousell has no saved-search alerts for vehicles",
     ],
-    route: "/dashboard/saved",
+    route: "/dashboard/searches",
     status: "live",
   },
   {
@@ -1971,7 +1971,7 @@ export const FEATURES: Feature[] = [
     vsCompetition: [
       "Purchase orders are a paid add-on in most shop tools",
     ],
-    route: "/workspace/purchasing",
+    route: "/workspace/purchase-orders",
     status: "new",
   },
   {
@@ -2133,7 +2133,7 @@ export const FEATURES: Feature[] = [
     vsCompetition: [
       "MLM apps track shallow — ours goes to real conversions",
     ],
-    route: "/promoter",
+    route: "/dashboard/referral",
     status: "live",
   },
   {
@@ -2187,7 +2187,7 @@ export const FEATURES: Feature[] = [
     vsCompetition: [
       "Motor Age courses cost hundreds; ours is free to start",
     ],
-    route: "/flashcards",
+    route: "/learn/flashcards",
     status: "live",
   },
   {
@@ -2205,7 +2205,7 @@ export const FEATURES: Feature[] = [
     vsCompetition: [
       "LinkedIn learning isn't automotive-focused",
     ],
-    route: "/flashcards",
+    route: "/learn/flashcards",
     status: "roadmap",
   },
   {

@@ -10,7 +10,76 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
-**A16 inventory title and labels are a LOCAL implementation, not published.**
+**A11 six feature destinations are a LOCAL partial implementation, not published.**
+Recorded 18 October 2026; parent d5d48b46e36d98acbb1353d1a7ba4b5224a07fae,
+containing subject `Repair six feature catalogue destinations`, same branch
+completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
+Fresh clean Git/canonical remote/artifacts retain remote577c/main70ab892a/non-main
+base/no attached worktrees. No push/cancel/deploy/stopped external diagnostic.
+[Exact evidence](evidence/FEATURE_CATALOGUE_ROUTE_TARGETS.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+ONLY six catalogue route literals change: automation, saved searches, purchase
+orders, personal referral QR, and both learning cards now target five existing
+pages. Whole LF source equals parent after reversing ONLY those six literals;
+121 objects/108 targets/13 route-less entries, IDs/order/copy/status/other exports
+remain. Certification stays roadmap; existing Flashcards publish/staff and personal
+QR eligibility/no-code gates remain, NOT accepted functionality/provisioning.
+Nine unmatched feature vectors remain unresolved; no generic landing, new alias,
+disabled feature or smaller substitute is counted as completing A11.
+
+FIRST focused9/9 in one file2.56s/tests235ms, actual exit0, zero fail/skip/cancel.
+Actual React/catalogue/FeatureRow/Accordion/Button/StatusBadge; only router Link
+and entire screenshot boundary mocked. Six Open/New-tab/screenshot vectors,
+route-less roadmap and screenshot-pointer identity covered. NOT destination
+execution/Auth/role/tenant/clipboard/provider/browser/device/live proof.
+FIRST new parsed-YAML1/1 actual0 in101.4049ms/sub5.2361ms BEFORE9; separate, not
+combined10 runtime. Mandatory unconditional2min/maxWorkers1 step follows inventory
+names; whole CI/guard outside4/47lines exact parent. Existing six jobs/budgets/
+quarantine/native/manual/realOCR/noDocker retained. FIRST installed three-file
+fatal-or-changed-line lint actual0:6 source/177 new-test/47 guard lines included,
+zero changed errors/warnings/fatal;167 source errors OUTSIDE changed lines remain.
+NOT whole-catalogue lint/format clean or parent-lint attribution. FIRST normal
+full TypeScript actual0/no diagnostics. Heavy validation fully awaited/serialized;
+no source/test behavior changed after9, no runtime/lint/type/SQL alternative used.
+
+Preparation: broad route-keyword reader clipped36942>1500tokens (hr matched throw);
+ONE bounded declared-path inventory succeeded, alternative CONSUMED. Raw22 exact
+path mismatches included index trailing slashes; normalized declared-source audit
+found15 absent vectors, now9 after six fixes, NOT live404 proof. Independent ID-map
+comparison false was diagnosed as existing duplicate rm-loans at positions42/120;
+ONE duplicate-safe positional comparison succeeded, CONSUMED:115 retained whole
+objects identical. Old false comparison not accepted; A15 duplicate left untouched.
+Pretrial unused-import removal and CRLF-only normalization preserved tested LF
+semantics. Each consumed preparation alternative stops on unchanged recurrence.
+
+Board FIRST and current authority prefixes/preambles read separately under strict
+unique ordered markers/full metadata. New bounded reviews/custody do NOT close old
+bulk/audit/aggregate/ledger-tail/whole-candidate PARTIAL acceptance. Audit untouched,
+metadata identity only. Supabase skill preserved access/data boundaries; no new
+SDK feature/hosted query/stopped changelog retry. OpenAI Docs search+fetch preceded
+initial existing-automation snapshot. No Auth/server/role/permission/writer/SQL/
+schema/grant/migration/generated/dependency/Storage/hosted/Buddy/366 changes or real
+private/customer/notification/money/stock action.
+
+**Fully closed0/16.** A11 now partially source-repaired/tested, NOT fully closed;
+nine original target gaps plus applicable actual navigation/access/owner/release/
+live acceptance remain. Other15 row requirements/statuses retained. All16 meanings/
+fix order and broader18+N1–N3 scope retained; broader work only concrete16 dependencies.
+22Oct2026 21:00Manila target remains at risk, not a supported forecast.
+Next independent original A13 lane: inspect actual expiry calculations/classification
+before repair; do not infer negative-day policy or repeat completed target tests.
+
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/
+unchanged CodeReview/status/log/CLI/dashboard/connector fallback. MyRequests FIRST71/72
+plus failed isolated alternative remains STOPPED. All older CodeReview/Auth-source/
+manual-label/final-pin/hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/oldledger/
+wildcard/Markdown stops and consumed alternatives persist; no unchanged asks/notices.
+Unknown money/stock/Storage outcomes require DURABLE reconciliation before retry.
+Do not rerun unchanged9/newCI1/old cohorts. Same chat/cadence/automation; disable
+only genuine16/16 closure with per-item evidence, not all365 completion.
+
+**Prior A16 inventory title and labels, LOCAL and not published.**
 Recorded 18 October 2026; parent b939810314f9f89a8680d2e5be875f6402a9937c,
 containing subject `Connect inventory dialog title and field labels`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68),
