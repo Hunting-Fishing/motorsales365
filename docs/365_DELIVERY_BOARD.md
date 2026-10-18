@@ -14,6 +14,20 @@ any acceptance criterion or silently remove scope.
 
 **A11 category-specific comparison is locally tested; original acceptance remains open.**
 
+Implementation `5e479992d8454c47034f39ebd48c96cf258a5763` (parent
+`9c41800e6e03b8bcf4f4bebeb27b4aefdaba5aed`, tree
+`715ced89cec7357e0e38d03973df94962ff19633`) is COMMITTED clean, NOT PUBLISHED:
+12 files,1254 insertions/3 deletions, same branch/draft PR68. Exact postcommit
+HEAD/parent/tree/branch/12 files/clean verified `5edb05`. This documentation-only
+receipt follows; application/test source stays that implementation. It is not
+independent17-pin verification, new application work or inherited full-head CI.
+
+Next safe independent A11 dependency: existing
+`src/routes/_authenticated/workspace.appointments.tsx` account/fresh-read/draft/
+callback isolation, preserving its three SELECTs and current create DTO. This is
+not technician/bay calendar completion; allocation/conflict/reschedule/work-order
+sync contracts remain open. No invented tables/policy or stopped-reader retry.
+
 The existing /compare candidate now adds25 seller-supplied technical fields across
 car3/motorcycle3/equipment7/boat6/airplane6, with fixed public JSON aliases,
 own-field validation, category redaction, meaningful labels/units and
@@ -31,13 +45,12 @@ NEW17-table independent hash verification STOPPED before nested command: known
 V8 builder failure/alternative exhausted. Table content read, validation PARTIAL;
 root17 metadata remains separate, not takeover. Owner notified once; no retry.
 Resume only approved changed reader configuration; independent custody stays open.
-Equipment hours storage is labeled Vehicle capacity rating by existing editor and
-filter. Unit/meaning unverified; ONE new owner question sent, pending/not approval,
-do not repeat. Values preserved/as-listed note visible, no invented conversion.
-Owner replied requesting on-screen context before deciding. Existing live
-/browse/equipment is now visible with Equipment details expanded and the actual
-capacity field above Operating weight (tons); user-requested clarification
-reprompt sent ONCE. This is not new comparison-candidate browser acceptance.
+Owner confirmed LOAD/LIFTING CAPACITY, not hours of use, after requested visual
+context. The unit is still unspecified; ONE focused unit follow-up sent, pending.
+Do not reask the meaning or guess/convert existing values/rename stored hours.
+Existing live /browse/equipment is visible with Equipment details expanded and
+the capacity field above Operating weight (tons). This is not new comparison-
+candidate browser acceptance or new migration/publication authority.
 Detail entry, full category/semantic coverage, seller trust-tier, six other actual
 destinations and item-appropriate shared native/privacy/browser-device/owner/
 release/live acceptance remain; fully closed0/16, local candidate NOT PUBLISHED.

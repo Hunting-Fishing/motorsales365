@@ -61,13 +61,12 @@ NEW17-table independent hash verification STOPPED before nested command: known
 V8 builder failure/alternative exhausted. Table content read, validation PARTIAL;
 root17 metadata remains separate, not takeover. Owner notified once; no retry.
 Resume only approved changed reader configuration; independent custody stays open.
-Equipment hours storage is labeled Vehicle capacity rating by existing editor and
-filter. Unit/meaning unverified; ONE new owner question sent, pending/not approval,
-do not repeat. Values preserved/as-listed note visible, no invented conversion.
-Owner replied requesting on-screen context before deciding. Existing live
-/browse/equipment is now visible with Equipment details expanded and the actual
-capacity field above Operating weight (tons); user-requested clarification
-reprompt sent ONCE. This is not new comparison-candidate browser acceptance.
+Owner confirmed LOAD/LIFTING CAPACITY, not hours of use, after requested visual
+context. The unit is still unspecified; ONE focused unit follow-up sent, pending.
+Do not reask the meaning or guess/convert existing values/rename stored hours.
+Existing live /browse/equipment is visible with Equipment details expanded and
+the capacity field above Operating weight (tons). This is not new comparison-
+candidate browser acceptance or new migration/publication authority.
 Detail entry, full category/semantic coverage, seller trust-tier, six other actual
 destinations and item-appropriate shared native/privacy/browser-device/owner/
 release/live acceptance remain; fully closed0/16, local candidate NOT PUBLISHED.

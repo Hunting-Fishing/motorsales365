@@ -5,6 +5,38 @@ not published, independently native-verified, owner accepted, release accepted o
 verified. Same checkout, branch and draft PR68; the recorded non-main base is unreconciled. The 22
 October 2026, 21:00 Manila target remains at risk, not a forecast.
 
+## Implementation custody receipt
+
+Implementation `5e479992d8454c47034f39ebd48c96cf258a5763` (parent
+`9c41800e6e03b8bcf4f4bebeb27b4aefdaba5aed`, tree `715ced89cec7357e0e38d03973df94962ff19633`) is
+COMMITTED clean, NOT PUBLISHED: 12 files,1254 insertions/3 deletions, same branch/draft PR68. Exact
+postcommit HEAD/parent/tree/branch/12 files/clean verified `5edb05`. This documentation-only receipt
+follows; application/test source stays that implementation. It is not independent17-pin
+verification, new application work or inherited full-head CI.
+
+Next safe independent A11 dependency: existing
+`src/routes/_authenticated/workspace.appointments.tsx` account/fresh-read/draft/ callback isolation,
+preserving its three SELECTs and current create DTO. This is not technician/bay calendar completion;
+allocation/conflict/reschedule/work-order sync contracts remain open. No invented tables/policy or
+stopped-reader retry.
+
+New12-only delta custody `a83d1c` verified five addition-only current prefixes, only the selected
+A11 row replacement, its exact original requirement and six new evidence links. This is not old
+history/16-cell/pin/owned/audit/compiled acceptance. Six whole code/test/new-evidence files passed
+formatting (`fc0f2d`) and the staged diff check passed (`59a649`); central histories and the record
+were not whole-file formatted. Source/test reviews are clear and no executable behavior changed
+after the separate47/52 passes. The independent17-table verification STOP remains open; these new
+receipts and the local commit do not resume, replace or close it.
+
+## Owner decision after implementation
+
+After the visual-context handoff, the owner selected **load/lifting capacity**, not hours of use.
+This meaning is RECEIVED; do not ask it again or treat it as an unanswered question. No unit was
+supplied. One focused follow-up asks tonnes, kilograms or a seller-selected unit; the unit decision
+remains pending. Preserve existing values and the legacy hours storage key; no numeric conversion,
+rename, backfill/migration or new publication authority follows from this reply. The committed
+application/test source remains unchanged.
+
 ## Original requirement and bounded change
 
 A11 remains “Feature Open links include absent route targets.” The original comparison definition
@@ -30,12 +62,13 @@ These are seller-supplied listing descriptions, not verified condition, airworth
 contents or dealer authority. Equipment `hours` is actually labeled “VEHICLE CAPACITY RATING” in
 both the existing editor and filter. Comparison preserves that label as “Vehicle capacity rating (as
 listed)” and explicitly says its unit is unverified; it does not convert it into hours or certify a
-capacity. That source-semantic discrepancy remains open.
+capacity. The storage-name mismatch, unit and legacy-data correspondence remain open; intended
+meaning is now owner-confirmed above.
 
-One new owner question was sent: should the stored `hours` field mean operating hours or a capacity
-rating, and if capacity, which unit? The question is pending, not approval; preserve values and do
-not repeat the unchanged request. It blocks accurate unit/meaning acceptance, not the independent
-technical-field work.
+One new owner question initially asked whether stored `hours` meant operating hours or a capacity
+rating and which unit applied. After the visual handoff, the owner explicitly selected load/lifting
+capacity. Only the unit remains pending under one focused follow-up; do not repeat the resolved
+meaning question. Preserve existing values and do not infer a conversion or legacy-data unit.
 
 ## Public-read and display boundaries
 
@@ -162,13 +195,13 @@ check.
 
 ### Owner-requested visual clarification
 
-The owner replied to the new equipment question by requesting a link, on-screen context and a
+The owner first replied to the new equipment question by requesting a link, on-screen context and a
 clearer reprompt, not by choosing a meaning or unit. The existing live tab was shown at
 [Heavy Equipment filters](https://www.365motorsales.com/browse/equipment), with Equipment details
 expanded: “VEHICLE CAPACITY RATING” appears directly above “Operating weight (tons).” A
 user-requested reprompt was sent once, explaining 1,200 hours of use versus a capacity such as five
-tonnes. No meaning/unit approval has been inferred. Keep that clarification pending without another
-unchanged ask.
+tonnes. The owner then explicitly selected load/lifting capacity; the unit is still pending after
+one focused follow-up. This is not migration, permission or publication approval.
 
 Computer-use guidance was read fully for the read-only navigation; the existing in-app browser was
 made visible at the owner's explicit request. The first tab-ID binding timed out and reset the
