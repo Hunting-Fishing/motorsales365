@@ -14,6 +14,15 @@ any acceptance criterion or silently remove scope.
 
 **A11 LTO server read now rejects failures; original acceptance remains open.**
 
+Delivery custody addendum: implementation `23990623c56d3417d21c2ee67b1064d4faabd4ae`
+is committed clean, not published. First postcommit metadata wrapper failed before
+preserving its result; original command exit/session is not established or accepted.
+ONE completion-aware read-only alternative `a846b1` verified exact HEAD/parent/tree,
+11 files and clean branch. Alternative consumed; recurrence STOPS that capture,
+no new budget or inferred original success. No commit retry/amend/push. This
+documentation-only addendum follows; no source/test behavior change, owner help or
+material forecast improvement. All earlier stops remain.
+
 Existing LTO getListingVerification now rejects either provider error or malformed
 verification/documents containers with one fresh generic error, not false empty.
 GET/Auth/UUID/8 query vectors/parallel reads/success DTOs and all writers retained.

@@ -158,6 +158,23 @@ not establish native/release or old whole-candidate acceptance.
 | unchanged `src/integrations/supabase/auth-middleware.ts` |     2356 | `3c16c38eda5e4213aaac23a16194722ca413ec454aa8006f4b48a7e586f51868` |
 | unchanged `src/data/features-catalog.ts`                 |    88051 | `af2da3cd77c57ffd2b695053cd4acc3af757582f509a91dc589d518696d247be` |
 
+## Postcommit delivery custody addendum
+
+Implementation `23990623c56d3417d21c2ee67b1064d4faabd4ae` committed successfully
+(`d544a0`), parent474afebc/tree`b9677c00506da7d1e490a07e7fc4d4a1953286c0`.
+The first metadata wrapper failed at its exit guard before preserving/printing its
+result. Original command exit/session is not established; no initial metadata
+acceptance or definite pending-process cause is claimed. The guard can reject a
+still-running result, but that is not retrospective proof of this lost result.
+ONE safe completion-aware read-only alternative retained its own result and checked
+actual completion before accepting exit; actual0 `a846b1` independently
+verified exact HEAD/parent/tree/branch/11 files/clean. Alternative consumed;
+recurrence stops that capture, no new budget. No commit retry/amend/cancel/push or
+process intervention. The following documentation-only custody commit changes no
+application/test source and does not rerun or inherit old gates. No owner help or
+material schedule impact from this resolved metadata preparation; forecast remains
+at risk. This addendum does not accept the lost initial output or any older stop.
+
 Target22October2026 21:00Manila remains AT RISK/not forecast. Original16 IDs/fix
 order preserved; broader18+N1–N3 only concrete dependencies. Same chat/checkout/PR68/
 follow-up/cadence, disable only genuinely closed16/16 with per-item evidence and
