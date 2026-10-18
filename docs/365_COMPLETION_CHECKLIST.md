@@ -42,6 +42,27 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
+**A11 LTO server read now rejects failures; original acceptance remains open.**
+
+Existing LTO getListingVerification now rejects either provider error or malformed
+verification/documents containers with one fresh generic error, not false empty.
+GET/Auth/UUID/8 query vectors/parallel reads/success DTOs and all writers retained.
+FIRST new58/58 synthetic server tests; separate newCI1/1 before runtime. Whole3-file
+lint FAILED19 outside errors; ONE reviewed SAME-first-report existing-policy filter
+passed0changederrors/warnings/fatal (38source/445ALLtest/46guard), consumed, not
+wholefile clean. First fullTSC1 sole test mock type; ONE reviewed TYPE-only generic
+correction consumed; final fullTSC0/no diagnostics and changed-test lint0/0.
+Erasing only that type restores exact tested source; no58/old35/28/HR rerun.
+A11 dependency applies A10 error pattern, not an original item-ID remap or closure.
+Owner comparison reply requests simple robust information/workable filters; next
+implementation uses explicit public asking-price filters/median/range/count with
+sample limits, not an appraisal or new provider. This is a design interpretation,
+not approval for hosted/policy/access changes; no unchanged question re-ask.
+Seven destinations/full AI/native/privacy/durable Storage/device/owner/release/live
+remain open; 0/16 fully closed. All older stops/alternatives persist, no push/cancel/
+diagnostic fallback while published577c unit117292126712 terminal is UNKNOWN.
+[Exact new read, tests, alternatives and remaining gates](evidence/LTO_DOCUMENT_SERVER_READ_CONTRACT.md).
+
 **A11 standalone LTO route is locally integrated/tested; original items remain open.**
 
 New actual `/lto-check` source route uses existing authenticated parent, current

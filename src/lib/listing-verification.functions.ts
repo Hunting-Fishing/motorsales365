@@ -301,30 +301,44 @@ export const getListingVerification = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => inputSchema.parse(input))
   .handler(async ({ data, context }) => {
-    const { supabase } = context;
-    const [{ data: v }, { data: d }] = await Promise.all([
-      supabase
-        .from("listing_verifications")
-        .select("status,mismatches_json,extracted_json,checked_at")
-        .eq("listing_id", data.listingId)
-        .maybeSingle(),
-      supabase
-        .from("listing_documents")
-        .select("id,doc_type,storage_path,mime_type,file_size,uploaded_at")
-        .eq("listing_id", data.listingId)
-        .order("uploaded_at", { ascending: false }),
-    ]);
-    return {
-      verification: v ?? null,
-      documents: (d ?? []) as Array<{
-        id: string;
-        doc_type: "cr" | "or";
-        storage_path: string;
-        mime_type: string;
-        file_size: number;
-        uploaded_at: string;
-      }>,
-    };
+    try {
+      const { supabase } = context;
+      const [verificationResult, documentsResult] = await Promise.all([
+        supabase
+          .from("listing_verifications")
+          .select("status,mismatches_json,extracted_json,checked_at")
+          .eq("listing_id", data.listingId)
+          .maybeSingle(),
+        supabase
+          .from("listing_documents")
+          .select("id,doc_type,storage_path,mime_type,file_size,uploaded_at")
+          .eq("listing_id", data.listingId)
+          .order("uploaded_at", { ascending: false }),
+      ]);
+      const { data: v, error: verificationError } = verificationResult;
+      const { data: d, error: documentsError } = documentsResult;
+      if (
+        verificationError ||
+        documentsError ||
+        (v !== null && (typeof v !== "object" || Array.isArray(v))) ||
+        !Array.isArray(d)
+      ) {
+        throw new Error("Invalid LTO document read.");
+      }
+      return {
+        verification: v,
+        documents: d as Array<{
+          id: string;
+          doc_type: "cr" | "or";
+          storage_path: string;
+          mime_type: string;
+          file_size: number;
+          uploaded_at: string;
+        }>,
+      };
+    } catch {
+      throw new Error("LTO documents could not be loaded.");
+    }
   });
 
 export const deleteListingDocument = createServerFn({ method: "POST" })
