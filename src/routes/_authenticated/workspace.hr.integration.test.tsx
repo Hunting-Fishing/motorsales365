@@ -155,16 +155,8 @@ const labels: Record<Kind, string> = {
 };
 const queryKeys = {
   requests: [["shop-manager", "leave_requests"]],
-  balances: [
-    ["shop-manager", "leave_types"],
-    ["shop-manager", "employee_leave_balances"],
-    ["shop-manager", "technicians", "for-leave"],
-  ],
-  certificates: [
-    ["shop-manager", "staff_certificate_types"],
-    ["shop-manager", "staff_certificates"],
-    ["shop-manager", "technicians", "for-certs"],
-  ],
+  balances: [["shop-manager", "leave-balances-workspace"]],
+  certificates: [["shop-manager", "staff-certificates-workspace"]],
 } as const;
 const tables: Record<Kind, string[]> = {
   requests: ["leave_requests", "leave_types", "employee_leave_balances"],
@@ -301,9 +293,8 @@ function show(client = newClient(), Page = HrPage) {
 }
 async function ready(client: QueryClient, kind: Kind) {
   await waitFor(() => {
-    for (const key of kind === "requests" ? [requestKey(client)] : queryKeys[kind]) {
-      expect(client.getQueryState(key)?.status).toBe("success");
-    }
+    const key = kind === "requests" ? requestKey(client) : groupedKey(client, kind);
+    expect(client.getQueryState(key)?.status).toBe("success");
     expect(
       screen.getByText(
         kind === "requests"
@@ -319,6 +310,14 @@ function requestKey(client: QueryClient) {
   const active = client
     .getQueryCache()
     .findAll({ queryKey: queryKeys.requests[0] })
+    .filter((query) => query.getObserversCount() > 0 && query.queryKey[2] === state.account);
+  expect(active).toHaveLength(1);
+  return active[0].queryKey;
+}
+function groupedKey(client: QueryClient, kind: "balances" | "certificates") {
+  const active = client
+    .getQueryCache()
+    .findAll({ queryKey: queryKeys[kind][0] })
     .filter((query) => query.getObserversCount() > 0 && query.queryKey[2] === state.account);
   expect(active).toHaveLength(1);
   return active[0].queryKey;
@@ -408,8 +407,8 @@ afterEach(() => {
 // Actual hub, all three extracted workflow bodies, QueryClient and installed
 // Tabs/Dialog/Select/Button/Input components execute. Only transport/Auth,
 // realtime, toast and the outer layout/router boundaries are synthetic.
-// Existing unscoped query keys, error handling and writer lifetimes are NOT
-// changed or accepted as private-safe here. No mutation is activated, no real
+// Direct privacy cohorts cover the scoped read/write guards separately.
+// This cohort preserves composition and local drafts. No mutation is activated, no real
 // SDK/Auth/provider/notification/hosted request occurs, and no browser claim
 // follows from these composition and local-draft lifecycle assertions.
 describe("HR workspace composition and preserved read workflows", () => {
@@ -486,6 +485,11 @@ describe("HR workspace composition and preserved read workflows", () => {
   it("preserves standalone balances chrome, numeric display and its three read vectors", async () => {
     const { client } = show(newClient(), BalancesRoute.options.component as React.ComponentType);
     await ready(client, "balances");
+    expect(groupedKey(client, "balances")).toEqual([
+      ...queryKeys.balances[0],
+      "account-a",
+      expect.any(String),
+    ]);
     expect(screen.getByRole("heading", { name: "Leave Balances" })).toBeInTheDocument();
     expect(screen.getByText("Synthetic Technician")).toBeInTheDocument();
     for (const value of ["72.0h", "8.0h", "16.0h", "Year 2026"])
@@ -528,6 +532,11 @@ describe("HR workspace composition and preserved read workflows", () => {
       CertificatesRoute.options.component as React.ComponentType,
     );
     await ready(client, "certificates");
+    expect(groupedKey(client, "certificates")).toEqual([
+      ...queryKeys.certificates[0],
+      "account-a",
+      expect.any(String),
+    ]);
     expect(screen.getByRole("heading", { name: "Staff Certificates" })).toBeInTheDocument();
     for (const text of ["Synthetic Safety", "Synthetic Technician", "#SAFE-001"])
       expect(screen.getByText(text)).toBeInTheDocument();
@@ -659,19 +668,16 @@ describe("HR hub pending and inactive states", () => {
       state.responses[tableName] = held.promise;
       activate(tab(kind));
     }
-    const key =
-      kind === "balances"
-        ? queryKeys.balances[1]
-        : kind === "certificates"
-          ? queryKeys.certificates[1]
-          : requestKey(view.client);
+    const key = kind === "requests" ? requestKey(view.client) : groupedKey(view.client, kind);
     await waitFor(() => expect(view.client.getQueryState(key)?.fetchStatus).toBe("fetching"));
     expect(view.client.getQueryState(key)?.status).toBe("pending");
     if (kind === "requests") {
       expect(screen.queryByRole("tab", { name: "Pending (1)" })).not.toBeInTheDocument();
       expect(screen.queryByText("No pending requests.")).not.toBeInTheDocument();
     } else {
-      expect(screen.getByText("Loading…")).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent(
+        kind === "balances" ? "Loading leave balances…" : "Loading certificates…",
+      );
       expect(
         screen.queryByText(kind === "balances" ? "No balances yet." : "No certificates yet."),
       ).not.toBeInTheDocument();

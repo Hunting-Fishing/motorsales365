@@ -42,6 +42,75 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
+**A11 HR balances/certificates client privacy is locally implemented; release remains open.**
+
+18 October 2026 checkpoint, parent `a7710744f677150d7f91fbf2c5bc77df7ffae861`,
+existing `completion/365-seven-day-integration`, same draft PR68. New shared
+account/resource/reader envelope, consumed read signals, fresh exact QueryState/
+data/idle/noninvalidated witnesses and read-epoch forms now isolate actual leave
+balances and certificates in the hub and standalone pages. Captured form/dialog/
+select/writer callbacks, synchronous per-form busy/uncertainty refs, no automatic
+mutation retries and post-confirm deletion rechecks preserve current intent.
+Original read/writer DTOs, defaults, Number conversions and certificate expiry
+math are retained. Parallel reads are not a transaction snapshot; client scope
+is not fresh native Auth/role/tenant authority. Latches are form-local and can be
+discarded by refresh/remount, not durable/global reconciliation or retry permission.
+
+FIRST balance49 + CHANGED HR24 passed **73/73 in two files**, actual0/zero failed-
+pending, JSON start-to-last27.556990967s/tests22.424558s. FIRST separate certificate
+**43/43 in one file**, actual0/zero failed-pending,23.357919434s/tests7.042919434s.
+NOT combined116. New parsed-YAML CI1/1 before runtime92.3844ms/sub4.1405ms.
+FIRST full7-file lint0errors/47source-anywarnings (balance22/certificates25,
+other5zero), not warning-free or parent attribution. FIRST normal fullTSC actual0/
+no diagnostics, original86176 fully awaited. Heavy checks serialized through
+actual exits. No tested production/balance-HR behavior changed after73; the new
+certificate test was completed separately, then no behavior change after43.
+No unchanged leave-request52/CI1/historical cohort reruns.
+
+ONE reviewed pretrial certificate source correction/CONSUMED: explicit retryfalse
+all3 and current staff/type selector+submit checks, optional blank staff stillnull.
+ONE pretrial TEST-only installed-type correction/CONSUMED: remove five unsupported
+role exact options, same string names/all assertions; supported text exact stays.
+One accurate title-only change removes an uninvoked stale-Select coverage claim.
+New resolved prep alternatives CONSUMED: absent shorthand agent target→parent-
+forward; guessed padded record header→one metadata diagnosis/bounded1–50+A11row;
+ambiguous a771→observed commit; reviewer old line guard→declared final formatted
+metadata/bounded read. One new doc wording correction scopes the after73 no-change
+claim. Recurrence STOP each affected action; no runtime/lint/TSC/SQL correction,
+new owner help or schedule impact from resolved preparations.
+
+**Fully closed0/16; A11 remains PARTIAL.** Six earlier literal repairs, actual
+three-workflow HR hub and all3 HR client privacy boundaries are locally implemented/
+tested/reviewed, NOT published/integrated/native-privacy/browser-device/owner/
+release/live accepted. Eight actual destinations remain absent. Existing approval
+request UPDATE then separate balance SELECT/UPDATE is not atomic/exactly-once;
+balance absolute updates and Use8h semantics are unchanged, no affected-row or
+durable-unknown-outcome proof. Certificate counters/badges are not expiry delivery.
+Approved native tenant/privacy/policy, actual remaining workflows, browser and
+representative-device and appropriate owner/release/live acceptance remain open.
+All16 IDs/requirements/meanings/fixorder retained; broader18+N1–N3 only concrete16
+dependencies.22Oct2026 21:00Manila target AT RISK, not a supported forecast.
+
+NEW source/assertion/CI/content review is not whole-candidate acceptance. Prior
+documentation-history compound STOP+failed sole alternative remains OPEN:
+no third comparison/diagnosis/reassignment/fallback/original-cell/pin/owned or
+compiled takeover. Pending owner question/preselection is not approval; no repeat
+ask. Audit untouched/not content-read/reassigned/reaccepted. All old stops and
+consumed alternatives persist. Published577c unit117292126712 terminal UNKNOWN:
+NO PUSH/cancel/elapsed inference/unchanged diagnostic/status/log/CLI/dashboard/
+connector fallback. MyRequests71/72+failed isolated alternative remains stopped.
+No hosted/Auth/role/RLS/policy/writer SQL/schema/grant/migration/generatedDBtypes/
+dependency/Storage/Buddy/366 or real private customer/notification/money/stock
+action; unknown money/stock/Storage DURABLY reconcile before retry. Same chat/
+cadence/automation, disable only genuine16/16, no replacement/archive/all365 claim.
+
+[New A11 balances/certificates evidence](evidence/HR_BALANCES_CERTIFICATES_PRIVATE_LIFETIMES.md).
+NEXT safe independent A11 lane: reconcile/implement remaining actual destinations
+from their real workflow sources, preserving original scope; no generic landing,
+alias-only substitute or disabled feature. Do not repeat completed privacy work.
+
+Prior leave-request privacy checkpoint follows.
+
 **A11 leave-request client privacy is locally implemented; release remains open.**
 18 October2026; parent `c12e0dbc5710d262eab4a0ab43aa38b1b8298fc5`, same
 completion/365-seven-day-integration and draft PR68. No push, cancellation or
