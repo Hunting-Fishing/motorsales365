@@ -247,70 +247,76 @@ export const suggestCatalogParts = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let q = supabaseAdmin
-      .from("parts_catalog")
-      .select(
-        "id,slug,title,description,category,base_price_php,photo_url,compatible_makes,compatible_models,year_min,year_max",
-      )
-      .eq("active", true)
-      .order("sort_order", { ascending: true })
-      .limit(60);
-    if (data.systems.length > 0) q = q.in("category", data.systems);
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      let q = supabaseAdmin
+        .from("parts_catalog")
+        .select(
+          "id,slug,title,description,category,base_price_php,photo_url,compatible_makes,compatible_models,year_min,year_max",
+        )
+        .eq("active", true)
+        .order("sort_order", { ascending: true })
+        .limit(60);
+      if (data.systems.length > 0) q = q.in("category", data.systems);
 
-    const { data: rows, error } = await q;
-    if (error) throw error;
+      const { data: rows, error } = await q;
+      if (error || !Array.isArray(rows)) {
+        throw new Error("Catalog suggestions could not be loaded.");
+      }
 
-    const labelTokens = data.partLabels
-      .concat(data.partKeys.map((k) => k.replace(/_/g, " ")))
-      .map((s) => s.toLowerCase())
-      .filter(Boolean);
+      const labelTokens = data.partLabels
+        .concat(data.partKeys.map((k) => k.replace(/_/g, " ")))
+        .map((s) => s.toLowerCase())
+        .filter(Boolean);
 
-    const makeLc = data.make?.toLowerCase() ?? null;
-    const modelLc = data.model?.toLowerCase() ?? null;
+      const makeLc = data.make?.toLowerCase() ?? null;
+      const modelLc = data.model?.toLowerCase() ?? null;
 
-    const scored = (rows ?? [])
-      .map((r: any) => {
-        const hay = `${r.title} ${r.slug} ${r.description ?? ""}`.toLowerCase();
-        let score = 0;
-        for (const t of labelTokens) {
-          if (!t) continue;
-          if (hay.includes(t)) score += 3;
-          else {
-            // partial word hit
-            const words = t.split(/\s+/).filter(Boolean);
-            for (const w of words) if (w.length > 3 && hay.includes(w)) score += 1;
+      const scored = rows
+        .map((r: any) => {
+          const hay = `${r.title} ${r.slug} ${r.description ?? ""}`.toLowerCase();
+          let score = 0;
+          for (const t of labelTokens) {
+            if (!t) continue;
+            if (hay.includes(t)) score += 3;
+            else {
+              // partial word hit
+              const words = t.split(/\s+/).filter(Boolean);
+              for (const w of words) if (w.length > 3 && hay.includes(w)) score += 1;
+            }
           }
-        }
-        if (makeLc && Array.isArray(r.compatible_makes)) {
-          const m = (r.compatible_makes as string[]).map((s) => s.toLowerCase());
-          if (m.length === 0 || m.includes(makeLc)) score += 1;
-          else score -= 2;
-        }
-        if (modelLc && Array.isArray(r.compatible_models)) {
-          const m = (r.compatible_models as string[]).map((s) => s.toLowerCase());
-          if (m.length === 0 || m.includes(modelLc)) score += 1;
-          else score -= 1;
-        }
-        if (data.year != null) {
-          const yMin = r.year_min ?? -Infinity;
-          const yMax = r.year_max ?? Infinity;
-          if (data.year < yMin || data.year > yMax) score -= 1;
-        }
-        return { r, score };
-      })
-      .filter(({ score }) => score > 0 || labelTokens.length === 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, data.limit)
-      .map(({ r }) => ({
-        id: r.id,
-        slug: r.slug,
-        title: r.title,
-        description: r.description,
-        category: r.category,
-        base_price_php: r.base_price_php != null ? Number(r.base_price_php) : null,
-        photo_url: r.photo_url,
-      }));
+          if (makeLc && Array.isArray(r.compatible_makes)) {
+            const m = (r.compatible_makes as string[]).map((s) => s.toLowerCase());
+            if (m.length === 0 || m.includes(makeLc)) score += 1;
+            else score -= 2;
+          }
+          if (modelLc && Array.isArray(r.compatible_models)) {
+            const m = (r.compatible_models as string[]).map((s) => s.toLowerCase());
+            if (m.length === 0 || m.includes(modelLc)) score += 1;
+            else score -= 1;
+          }
+          if (data.year != null) {
+            const yMin = r.year_min ?? -Infinity;
+            const yMax = r.year_max ?? Infinity;
+            if (data.year < yMin || data.year > yMax) score -= 1;
+          }
+          return { r, score };
+        })
+        .filter(({ score }) => score > 0 || labelTokens.length === 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, data.limit)
+        .map(({ r }) => ({
+          id: r.id,
+          slug: r.slug,
+          title: r.title,
+          description: r.description,
+          category: r.category,
+          base_price_php: r.base_price_php != null ? Number(r.base_price_php) : null,
+          photo_url: r.photo_url,
+        }));
 
-    return { suggestions: scored };
+      return { suggestions: scored };
+    } catch {
+      throw new Error("Catalog suggestions could not be loaded.");
+    }
   });

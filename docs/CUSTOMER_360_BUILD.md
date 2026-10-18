@@ -2,7 +2,96 @@
 
 ## Current delivery authority (18 October 2026)
 
-**Used-parts search server READ is a LOCAL A10 candidate, not published.**
+**Catalog suggestions server READ is a LOCAL A10 candidate, not published.**
+Recorded 18 October 2026; parent 27c888393799924466173136d1ec2ca7b6c6ac24,
+containing subject `Reject malformed catalog suggestion read responses`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+fresh clean-head/branch/canonical remote/artifact checks retain remote577c/
+main70ab892a/non-main base and zero attached worktrees. No stopped diagnostic
+call, push, cancellation or deployment.
+[Exact trials, custody and limitations](evidence/CATALOG_SUGGESTIONS_SERVER_READ_CONTRACT.md).
+
+Only suggestCatalogParts in parts-search.functions.ts changes. Handler-body
+catch emits a fresh fixed 'Catalog suggestions could not be loaded.' for
+import/export access/query build/await/provider/result extraction/token/
+scoring/filter/rank/DTO/conversion throws. Top rows must be an array;
+nullish/nonarrays no longer become healthy-empty suggestions. Genuine[]
+remains valid. This is NOT a complete per-row/input/compatibility/price
+schema: nonthrowing missing fields, NaN and legacy coercions remain.
+Validator and async parameter-binding failures BEFORE the body catch remain
+unchanged/raw. Export-getter rejection is tested, not an actual module-loader
+rejection. The original privileged public admin-reader boundary is retained,
+NOT newly granted/endorsed or real Auth/RLS/native-authority proof.
+
+POST/plain validator/defaults, Math.min(default6,12), constant provider
+limit60 and conditional category IN remain. Six SDK query-call AST vectors
+and the retained whole handler-body AST match parent after ONLY intentional
+guard/nullish-wrapper/try changes. Label/key token weights, make/model/year
+penalties, score filter, stable descending ranking, native slice and exact
+seven-field DTO/Number-or-null mapping remain. COMPLETE outside-export
+prefix8943 LF bytes and final newline match parent, including mapListing,
+searchUsedParts and browseUsedParts. No Auth/role/RLS/permission/financial-
+stock writer change; this selected SERVER READ contract intentionally changes.
+
+FIRST actual focused95/95 in one file3.42s/tests227ms, actual exit0,
+zero failures/skips/cancellations. Independently counted11 plain+84
+parameterized. Actual validator/handler/scoring/DTO run against synthetic
+framework/dynamic export/fluent transport; SDK construction throws if called
+and is asserted zero after every case. No env/key/real client.server/provider/
+other-export/writer I/O. Queries are RECORDED, not executed as SQL/RLS.
+Not real framework serialization/Auth/JWT/session/API/native authority/
+row schema/live availability/durable recovery/browser/device/owner/live proof.
+
+FIRST new parsed-YAML1/1 in796.7801ms/subtest52.5598ms, actual exit0,
+ran BEFORE95 and is separate, NOT combined96 runtime acceptance. FIRST
+normal three-file CLI ESLint actual exit0/zero errors/six source
+no-explicit-any warnings (test/guard zero), NOT warning-free. FIRST normal
+full TypeScript actual exit0/no diagnostics; the original process was fully
+awaited without rerun/cancellation. Subsequent runtime/lint/TSC checks were
+serialized through ACTUAL exit. Earlier selected-source metadata reading
+and CI formatting briefly overlapped; both actual exits0 were later observed.
+This is a recorded sequencing deviation, NOT full-pipeline serialization or
+headroom proof. No process observation was started and no cause inferred.
+No executable source/test behavior changed after95. No NEW failed runtime/
+test/type/lint/SQL action or alternative. ONE reviewed NEW documentation
+wording correction changes 'returns' to 'throws'; documentation correction
+consumed, no source/test change or rerun. All historical alternatives remain.
+
+New mandatory unconditional2min/maxWorkers1 catalogue-suggestions CI follows
+used-search READ; six jobs/25min unit+native/15min OCR/quarantine/native/
+manual/realOCR/noDocker retained. No own-head Linux/full-head runtime
+headroom/build/API/native/device/owner/live inference. Current changed
+authority prefixes/preambles were read SEPARATELY with strict markers and
+complete metadata. OLD aggregate-authority ledger-tail STOP/PARTIAL and
+older bulk/audit/padded-reader stops are NOT resumed/closed/reassigned.
+Audit file untouched, NOT read/appended/reaccepted this heartbeat.
+All16 IDs/fix order and all18+N1–N3 retained; A10 stays PARTIAL.
+
+NEXT bounded independent A09 lane: actual CAR_MAKES has two Wuling entries
+with10/14 models and18 exact unique models. First-match consumers hide the
+second-only eight and raw make options can duplicate. Source-only finding,
+NOT implemented/runtime/browser/API accepted here. Consolidate later to one
+unchanged Wuling label with a stable18-model union, preserving all exact
+saved string values, non-Wuling order, existing model-year/2002 brand rules,
+engines/aliases/resolver/scoring. No invented IDs/model-year data or deletion
+of either entry's unique models.
+
+Do NOT rerun unchanged95/newCI1 or historical cohorts. My Requests UI STOP
+remains first71/72+failed isolated alternative; nothing here reopens it.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time
+inference/unchanged CodeReview/status/log/CLI/dashboard/connector fallback.
+All older CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/
+A12policy/bulk/auditDIFF/twoA07reader/oldledger/wildcard/Markdown stops and
+consumed alternatives persist, no unchanged asks/notices. A02 durable/no-loss/
+offline/backlog/selected-tow/mark-ACK proof and A07 live Notes privacy OPEN.
+No SQL/schema/migration/grant/generated/dependency/Storage/hosted/Buddy/366
+mutation or real private/customer/notification/financial/stock action.
+Unknown financial/stock/Storage outcomes require DURABLE reconciliation.
+Native authority/whole recovery/compatible atomic commerce-stock/hosting/
+QA-device/owner/main/live gates and47/12/5/2 remain OPEN.22Oct21:00Manila
+at risk, no supported full-scope forecast or silent smaller MVP.
+
+**Prior used-parts search server READ, LOCAL and not published.**
 Recorded 18 October 2026; parent 64deacbd040dab19a2e789b696a6f0af84b677f2,
 containing subject `Reject malformed used-parts search read responses`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
