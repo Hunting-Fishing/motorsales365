@@ -12,6 +12,19 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
+**Equipment candidate custody: implementation committed; lint/review stops remain open.**
+
+Implementation4f5617c523bbedc00471f28dbee7f0d9eb539d26 is COMMITTED clean, LOCAL WIP,
+not published;25files2655insertions/42deletions. Exact HEAD/parent/tree/branch/files/
+clean read-back e51a6b/7eb1f5/78d66c/f790ca actual0. Final evidence and five-prefix
+TSC receipts independently clear. New reviewer receipt marker mismatch600ceb used
+ONE scalar diagnosis5fb328 / actual-marker alternative571647 successfully, CONSUMED.
+Then selected latest A11-row TSC wording lookupebe8aa refused before content at a
+guessed case-sensitive marker; recurrence STOP/no diagnosis/retry/reassignment or
+new budget. Earlier row review is not latest-row receipt acceptance; whole latest
+seven-doc receipt review remains PARTIAL. No application/test/CI change or rerun.
+Existing once-asked formatting/UI-review owner question is still pending, not approval.
+
 **A11 equipment refinement implements the received tonnes/catalogue direction locally; release remains open.**
 
 Owner direction RECEIVED: load/lifting capacity in tonnes with Max only, separate
