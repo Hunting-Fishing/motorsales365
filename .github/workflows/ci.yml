@@ -337,6 +337,10 @@ jobs:
         timeout-minutes: 2
         run: npx vitest run src/lib/network-inquiry-shop-read.test.ts --maxWorkers=1
 
+      - name: Parts network selector labels (synthetic UI, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/routes/parts.network.selector-labels.test.tsx --maxWorkers=1
+
       - name: Retail lead assignment caller and private lifetimes (never quarantined)
         run: npx vitest run src/lib/leads.functions.test.ts 'src/routes/dashboard.team.leads_.$id.test.tsx' --maxWorkers=1
 

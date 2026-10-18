@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
   Search,
@@ -81,6 +81,7 @@ export const Route = createFileRoute("/parts/network")({
 });
 
 function NetworkStockPage() {
+  const radiusSelectId = useId();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/parts/network" });
   const searchFn = useServerFn(searchNetworkStock);
@@ -449,12 +450,14 @@ function NetworkStockPage() {
               </Button>
               {nearby ? (
                 <div>
-                  <Label className="text-xs">Within</Label>
+                  <Label className="text-xs" htmlFor={radiusSelectId}>
+                    Within
+                  </Label>
                   <Select
                     value={String(radiusKm)}
                     onValueChange={(value) => setRadiusKm(Number(value))}
                   >
-                    <SelectTrigger className="h-8">
+                    <SelectTrigger className="h-8" id={radiusSelectId}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -669,9 +672,12 @@ function FilterSelect({
   disabled?: boolean;
   onChange: (v: string) => void;
 }) {
+  const selectId = useId();
   return (
     <div>
-      <Label className="text-xs">{label}</Label>
+      <Label className="text-xs" htmlFor={selectId}>
+        {label}
+      </Label>
       <Select
         value={value || ALL}
         onValueChange={(v) => {
@@ -679,7 +685,7 @@ function FilterSelect({
         }}
         disabled={disabled}
       >
-        <SelectTrigger className="h-8">
+        <SelectTrigger className="h-8" id={selectId}>
           <SelectValue placeholder={`All ${label.toLowerCase()}`} />
         </SelectTrigger>
         <SelectContent>

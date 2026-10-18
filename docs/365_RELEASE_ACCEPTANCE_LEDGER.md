@@ -10,7 +10,83 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
-**Shop inquiry server READ contract is a LOCAL A10 candidate, not published.**
+**Parts network selector labels are a LOCAL UI candidate, not published.**
+Recorded 18 October 2026; parent 2fa4450b85160115e495078dcb6ad2da7841b904,
+containing subject `Associate Parts network selector labels with controls`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+fresh clean-head/remote/artifact checks retain remote577c/main70ab892a/
+non-main base. No stopped diagnostic call, push, cancellation or deployment.
+[Exact trials, source custody and limitations](evidence/PARTS_NETWORK_SELECTOR_LABELS.md).
+
+Four Parts network facet selectors (Category/Brand/Province/Make) now pair
+their visible Label htmlFor with a per-instance useId Trigger id. The
+conditional Within-radius control uses a separate unconditional page useId.
+At most five selectors are present per page. No accessible-name override,
+label-derived ID, new visible copy or shared wrapper change. This repairs
+explicit source associations; it does not prove the earlier controls were
+unnamed in a real browser or assistive technology. Full accessibility remains
+OPEN; no audit ID is remapped or declared complete.
+
+Independent whole-route AST parity excludes ONLY the new React import,
+two unconditional ID declarations, four htmlFor/id attributes and formatting
+whitespace. All one infinite-query/two query/three effect call trees remain.
+Values/options/query DTOs/filters/pagination, Make-clears-Model, disabled
+callback/ALL/mapped-item fences, radius String/Number mapping and its
+10/25/50/100/250/500 options, error states and dialogs are preserved.
+Both server modules, old public read-state test, stopped My Requests source/
+test, Auth middleware and actual Label/Select wrappers remain whole-file
+LF-identical to parent. No Auth/permission/role/RLS/writer behavior change.
+
+FIRST actual focused 18/18 in one file 6.25s/tests2.37s, actual exit0,
+zero failures/skips/cancellations. Actual route/React/QueryClient and installed
+unmocked Radix Label/Select execute in a synthetic DOM. Native for/id/control/
+labels relationships and accessible names, selected values, instance uniqueness,
+rerender/error/retry stability, conditional radius cycles and selected
+keyboard/ALL/disabled callbacks are covered. Routing/data/Auth/Geo/layout/
+dialog/toast boundaries are synthetic; restored inert DOM shims are fixture
+support, NOT browser/AT/geometry/SSR-hydration/native/API/device acceptance.
+No real geolocation prompt, private/customer/notification/financial/stock action.
+
+FIRST new parsed-YAML group 1/1 in97.1333ms/subtest4.1937ms, actual exit0,
+is separate, NOT combined19 runtime acceptance. FIRST three-file ESLint
+exit0/zero errors/two route no-explicit-any warnings (test/guard zero), NOT
+warning-free. FIRST normal full TypeScript exit0/no diagnostics. Root
+validation serialized through ACTUAL exit; no executable source/test behavior
+change after passing18. No NEW failure or alternative consumed. New mandatory
+unconditional2min/maxWorkers1 selector-label CI follows Shop server read;
+sixjobs/25min unit+native/15min OCR/quarantine/native/manual/realOCR/noDocker
+retained. No own-head Linux/full-head headroom/build/device/owner/live inference.
+
+Only changed current prefixes/preambles were read separately with strict
+markers and complete metadata. OLD aggregate-authority ledger-tail STOP/
+PARTIAL and every older bulk/audit/padded-reader stop remain unresumed;
+alternatives consumed, owner already notified, no repeated ask/closure.
+Audit file untouched, NOT read/appended/reassigned/reaccepted.
+All16 audit IDs/fix order and all18+N1–N3 remain in scope; A10 stays PARTIAL.
+
+NEXT bounded independent source lane: actual src/routes/parts.index.tsx
+used/salvage browse catches failure into[]; toolbar then shows0 and
+'No used parts listed yet.', while browseRows!==null prevents same-mount
+retry. Source-only finding, NOT implemented/reproduced/API-exploited here.
+Distinguish failure/loading/genuine-empty with read-only recovery while
+preserving browse({data:{limit:30}}), listings/map/toolbar/filters and writers.
+
+Do NOT rerun unchanged18/newCI1/Shop48/requester38/public73/networkUI25/
+MyRequests72/isolated1/historical cohorts. My Requests UI STOP remains
+first71/72+failed isolated alternative; nothing here reopens it.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time
+inference/unchanged CodeReview/status/log/CLI/dashboard/connector fallback.
+Prior CodeReview/Auth-source/manual-label/final-pin/hosting/recovery/A12policy/
+bulk/auditDIFF/twoA07reader/oldledger/wildcard/Markdown stops and consumed
+alternatives persist, no unchanged asks. A02 durable/no-loss/backlog/
+selected-tow/mark-ACK proof and A07 live Notes privacy remain OPEN.
+No schema/migration/grant/generated/dependency/Storage/hosted/Buddy/366 mutation.
+Unknown financial/stock/Storage outcomes require durable reconciliation.
+Native authority/whole recovery/compatible atomic stock/hosting/device/owner/
+main/live gates remain OPEN.22Oct21:00Manila at risk, no supported full-scope
+forecast or silent smaller MVP.
+
+**Prior Shop inquiry server READ contract, LOCAL and not published.**
 Recorded18October2026; parenta09934cd0bba2c636726c734402da05bb2b3f396,
 containing subject `Reject malformed shop inquiry read responses`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
