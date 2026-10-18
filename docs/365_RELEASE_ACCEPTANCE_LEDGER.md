@@ -10,6 +10,41 @@ closure without counting B2B inventory or Buddy source as live integration.
 
 ## Candidate and status rules
 
+**A11 LTO document client isolation is locally tested; /lto-check remains absent.**
+
+18 October2026: bounded implementation on parent
+`f64e682d626c5bfc7f57d08cb13a71bab1fb1300`, same integration branch/draft PR68.
+The existing listing-editor LTO component now separates account/listing/reader/
+read-epoch lifetimes, masks nonfresh data and retires captured document actions.
+Original read/verify/delete DTOs and upload/replacement bindings remain; previously
+ignored replacement-removal errors now stop later phases and latch uncertainty.
+This is a concrete dependency, NOT a new /lto-check route or full AI workflow.
+
+FIRST new synthetic runtime35/35 passed; separate new parsed-YAML1/1 before
+runtime. FIRST whole3-file lint failed1 retained sanitizer escape; ONE reviewed
+existing-policy alternative passed0 changed errors/warnings with exact297/593/49
+source/new-test/guard lines covered. Whole-file lint is NOT clean; alternative
+CONSUMED. FIRST normal fullTSC actual0/no diagnostics, original85880 fully awaited.
+No source/test behavior changed after35; no historical cohort was repeated.
+
+[Exact new evidence, source gaps and limits](evidence/LTO_DOCUMENT_CLIENT_PRIVATE_LIFETIMES.md).
+**Fully closed0/16; A11 PARTIAL.** Eight destinations remain absent. Client latches
+are form-local, not durable/global idempotency; already-dispatched Storage/DB/AI
+actions cannot be cancelled or retried without durable reconciliation. Native
+privacy/owner authority/provider, exact-candidate browser/device and appropriate
+owner/release/live acceptance remain open. No actual document/provider/Storage call.
+
+New safe-meet source evidence requires approved independently verified locations
+and a maintenance authority; requested once. No generic business-map substitution,
+guessed role matrix, feature disabling or smaller scope accepted. New source-reader
+stops/consumed alternatives are retained in the evidence. Older stops, including
+the PARTIAL compound, remain; the completed15-history review was not repeated.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/unchanged diagnostic
+or route fallback. Same chat/PR/follow-up/cadence;22Oct2026 21:00Manila AT RISK.
+Disable only genuine16/16, not this local dependency or all365 completion.
+
+Prior owner-authorized central-history checkpoint follows.
+
 **Owner-authorized central-history review: 15/15 passed; no item or release closure.**
 
 18 October2026: direct human reply **“Authorize bounded history-check review”**

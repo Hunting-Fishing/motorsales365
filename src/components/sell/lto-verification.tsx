@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { hashKey, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ShieldCheck,
   Upload,
@@ -16,6 +16,11 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import {
+  hasCurrentPrivateRead,
+  privateReadOptions,
+  usePrivateScopeAlive,
+} from "@/hooks/use-private-read";
+import {
   verifyListingDocuments,
   getListingVerification,
   deleteListingDocument,
@@ -24,30 +29,18 @@ import {
 
 const MAX_SIZE = 10 * 1024 * 1024;
 
-const STATUS_LABEL: Record<string, { label: string; className: string; icon: typeof ShieldCheck }> = {
-  unverified: { label: "Not verified", className: "text-muted-foreground", icon: ShieldCheck },
-  pending: { label: "Pending", className: "text-amber-600", icon: Loader2 },
-  lto_verified: { label: "LTO Verified", className: "text-emerald-600", icon: CheckCircle2 },
-  mismatch: { label: "Mismatch found", className: "text-amber-600", icon: AlertTriangle },
-  expired: { label: "Registration expired", className: "text-destructive", icon: XCircle },
-};
+const STATUS_LABEL: Record<string, { label: string; className: string; icon: typeof ShieldCheck }> =
+  {
+    unverified: { label: "Not verified", className: "text-muted-foreground", icon: ShieldCheck },
+    pending: { label: "Pending", className: "text-amber-600", icon: Loader2 },
+    lto_verified: { label: "LTO Verified", className: "text-emerald-600", icon: CheckCircle2 },
+    mismatch: { label: "Mismatch found", className: "text-amber-600", icon: AlertTriangle },
+    expired: { label: "Registration expired", className: "text-destructive", icon: XCircle },
+  };
 
 export function LtoVerificationSection({ listingId }: { listingId: string | null }) {
-  const { user } = useAuth();
-  const qc = useQueryClient();
-  const verify = useServerFn(verifyListingDocuments);
-  const remove = useServerFn(deleteListingDocument);
-  const [uploadingType, setUploadingType] = useState<"cr" | "or" | null>(null);
-  const [verifying, setVerifying] = useState(false);
-  const crRef = useRef<HTMLInputElement>(null);
-  const orRef = useRef<HTMLInputElement>(null);
-
-  const { data } = useQuery({
-    queryKey: ["listing-verification", listingId],
-    queryFn: () => getListingVerification({ data: { listingId: listingId! } }),
-    enabled: !!listingId && !!user,
-  });
-
+  const { user, loading } = useAuth();
+  const accountId = typeof user?.id === "string" ? user.id : "";
   if (!listingId) {
     return (
       <section className="rounded-lg border border-dashed border-border bg-muted/30 p-4">
@@ -57,14 +50,214 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
         </div>
         <p className="mt-1 text-xs text-muted-foreground">
           Save your listing first, then come back here to upload your LTO Certificate of
-          Registration (CR) and Official Receipt (OR). Our AI cross-checks the documents against your
-          listing to earn an <span className="font-medium text-emerald-600">LTO Verified</span> badge.
+          Registration (CR) and Official Receipt (OR). Our AI cross-checks the documents against
+          your listing to earn an <span className="font-medium text-emerald-600">LTO Verified</span>{" "}
+          badge.
         </p>
       </section>
     );
   }
 
-  const docs = data?.documents ?? [];
+  if (loading) return <p role="status">Loading document verification…</p>;
+  if (!accountId.trim()) return <p role="status">Sign in to manage listing documents.</p>;
+  return (
+    <VerificationReader
+      key={hashKey([accountId, listingId])}
+      accountId={accountId}
+      listingId={listingId}
+    />
+  );
+}
+
+type VerificationData = Awaited<ReturnType<typeof getListingVerification>>;
+
+function isVerificationData(value: unknown): value is VerificationData {
+  try {
+    return validateVerificationData(value);
+  } catch {
+    return false;
+  }
+}
+
+function validateVerificationData(value: unknown): value is VerificationData {
+  if (!value || typeof value !== "object") return false;
+  const row = value as Record<string, unknown>;
+  if (!Object.hasOwn(row, "documents") || !Object.hasOwn(row, "verification")) return false;
+  if (!Array.isArray(row.documents)) return false;
+  if (
+    !Array.from(row.documents).every(
+      (doc) =>
+        doc &&
+        typeof doc === "object" &&
+        typeof doc.id === "string" &&
+        doc.id.trim() &&
+        (doc.doc_type === "cr" || doc.doc_type === "or") &&
+        typeof doc.storage_path === "string" &&
+        doc.storage_path.trim() &&
+        typeof doc.mime_type === "string" &&
+        typeof doc.file_size === "number" &&
+        typeof doc.uploaded_at === "string",
+    )
+  )
+    return false;
+  const verification = row.verification;
+  if (verification === null) return true;
+  if (!verification || typeof verification !== "object") return false;
+  const v = verification as Record<string, unknown>;
+  if (typeof v.status !== "string" || !Object.hasOwn(STATUS_LABEL, v.status)) return false;
+  if (v.checked_at !== null && typeof v.checked_at !== "string") return false;
+  if (v.mismatches_json === null) return true;
+  return (
+    Array.isArray(v.mismatches_json) &&
+    Array.from(v.mismatches_json).every(
+      (check) =>
+        check &&
+        typeof check === "object" &&
+        typeof check.field === "string" &&
+        typeof check.label === "string" &&
+        (check.listingValue === null || typeof check.listingValue === "string") &&
+        (check.documentValue === null || typeof check.documentValue === "string") &&
+        ["match", "mismatch", "missing"].includes(check.match),
+    )
+  );
+}
+
+function VerificationReader({ accountId, listingId }: { accountId: string; listingId: string }) {
+  const qc = useQueryClient();
+  const readerId = useId();
+  const alive = usePrivateScopeAlive();
+  const key = useMemo(
+    () => ["listing-verification", listingId, accountId, readerId],
+    [listingId, accountId, readerId],
+  );
+  const query = useQuery({
+    ...privateReadOptions,
+    queryKey: key,
+    queryFn: async ({ signal }) => {
+      const value = await getListingVerification({ data: { listingId }, signal });
+      if (signal.aborted || !isVerificationData(value)) {
+        throw new Error("Document verification could not be loaded.");
+      }
+      return { accountId, listingId, value };
+    },
+  });
+  const queryHash = hashKey(key);
+  const snapshot = useSyncExternalStore(
+    (notify) =>
+      qc.getQueryCache().subscribe((event) => {
+        if (event.query.queryHash === queryHash) notify();
+      }),
+    () => qc.getQueryState(key),
+    () => undefined,
+  );
+  const counter = useRef(0);
+  const epoch = useMemo(() => (snapshot ? ++counter.current : 0), [snapshot]);
+  const envelope = query.data;
+  const valid =
+    envelope &&
+    Object.hasOwn(envelope, "accountId") &&
+    Object.hasOwn(envelope, "listingId") &&
+    Object.hasOwn(envelope, "value") &&
+    envelope.accountId === accountId &&
+    envelope.listingId === listingId &&
+    isVerificationData(envelope.value);
+  const isCurrent = () =>
+    alive.current &&
+    query.isFetchedAfterMount &&
+    !!valid &&
+    qc.getQueryState(key) === snapshot &&
+    hasCurrentPrivateRead(qc, key, envelope);
+  if (!isCurrent()) {
+    const failed = query.isError || (query.isSuccess && !valid);
+    return (
+      <section className="rounded-lg border border-border p-4">
+        <p role={failed ? "alert" : "status"}>
+          {failed ? "Document verification could not be loaded." : "Loading document verification…"}
+        </p>
+        {snapshot?.fetchStatus === "idle" && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              if (
+                alive.current &&
+                qc.getQueryState(key) === snapshot &&
+                snapshot.fetchStatus === "idle"
+              )
+                void query.refetch({ cancelRefetch: false });
+            }}
+          >
+            Refresh verification
+          </Button>
+        )}
+      </section>
+    );
+  }
+  return (
+    <VerificationForm
+      key={epoch}
+      accountId={accountId}
+      listingId={listingId}
+      data={envelope!.value}
+      isReadCurrent={isCurrent}
+    />
+  );
+}
+
+function VerificationForm({
+  accountId,
+  listingId,
+  data,
+  isReadCurrent,
+}: {
+  accountId: string;
+  listingId: string;
+  data: VerificationData;
+  isReadCurrent: () => boolean;
+}) {
+  const qc = useQueryClient();
+  const alive = usePrivateScopeAlive();
+  const verify = useServerFn(verifyListingDocuments);
+  const remove = useServerFn(deleteListingDocument);
+  const busyRef = useRef(false);
+  const uncertainRef = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [uncertain, setUncertain] = useState(false);
+  const [uploadingType, setUploadingType] = useState<"cr" | "or" | null>(null);
+  const [verifying, setVerifying] = useState(false);
+  const crRef = useRef<HTMLInputElement>(null);
+  const orRef = useRef<HTMLInputElement>(null);
+  const isCurrent = () => alive.current && isReadCurrent();
+  const canStart = () => isCurrent() && !busyRef.current && !uncertainRef.current;
+  const begin = () => {
+    if (!canStart()) return false;
+    busyRef.current = true;
+    uncertainRef.current = true;
+    setBusy(true);
+    return true;
+  };
+  const finish = () => {
+    busyRef.current = false;
+    if (isCurrent()) {
+      setBusy(false);
+      setUploadingType(null);
+      setVerifying(false);
+      if (crRef.current) crRef.current.value = "";
+      if (orRef.current) orRef.current.value = "";
+    }
+  };
+  const unknownOutcome = () => {
+    uncertainRef.current = true;
+    if (!isCurrent()) return;
+    setUncertain(true);
+    toast.error(
+      "Document action outcome is unknown. Reconcile document history and Storage records before trying again.",
+    );
+  };
+  const invalidate = () => {
+    if (isCurrent()) void qc.invalidateQueries({ queryKey: ["listing-verification", listingId] });
+  };
+  const docs = data.documents;
   const cr = docs.find((d) => d.doc_type === "cr");
   const or = docs.find((d) => d.doc_type === "or");
   const verification = data?.verification;
@@ -73,70 +266,98 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
   const mismatches = (verification?.mismatches_json ?? []) as FieldCheck[];
 
   const handleUpload = async (file: File, docType: "cr" | "or") => {
-    if (!user) return;
+    if (!canStart()) return;
     if (file.size > MAX_SIZE) {
       toast.error("File too large (max 10 MB)");
       return;
     }
+    if (!begin()) return;
     setUploadingType(docType);
     try {
       const safeName = file.name.replace(/[^\w.\-]+/g, "_").slice(-100);
-      const path = `${user.id}/${listingId}/${docType}_${Date.now()}_${safeName}`;
+      const path = `${accountId}/${listingId}/${docType}_${Date.now()}_${safeName}`;
+      const options = { contentType: file.type, upsert: true };
+      if (!isCurrent()) return;
       const { error: upErr } = await supabase.storage
         .from("listing-documents")
-        .upload(path, file, { contentType: file.type, upsert: true });
+        .upload(path, file, options);
+      if (!isCurrent()) return;
       if (upErr) throw new Error(upErr.message);
 
       // If an existing doc of this type exists, remove it (and its storage file).
       const existing = docs.find((d) => d.doc_type === docType);
+      if (!isCurrent()) return;
       if (existing) {
-        await supabase.storage.from("listing-documents").remove([existing.storage_path]);
-        await supabase.from("listing_documents").delete().eq("id", existing.id);
+        const storageResult = await supabase.storage
+          .from("listing-documents")
+          .remove([existing.storage_path]);
+        if (!isCurrent()) return;
+        if (storageResult.error) throw new Error("Document replacement could not be confirmed.");
+        if (!isCurrent()) return;
+        const deleteResult = await supabase
+          .from("listing_documents")
+          .delete()
+          .eq("id", existing.id);
+        if (!isCurrent()) return;
+        if (deleteResult.error) throw new Error("Document replacement could not be confirmed.");
+        if (!isCurrent()) return;
       }
 
-      const { error: insErr } = await supabase.from("listing_documents").insert({
+      const payload = {
         listing_id: listingId,
-        user_id: user.id,
+        user_id: accountId,
         doc_type: docType,
         storage_path: path,
         mime_type: file.type || "application/octet-stream",
         file_size: file.size,
-      });
+      };
+      if (!isCurrent()) return;
+      const { error: insErr } = await supabase.from("listing_documents").insert(payload);
+      if (!isCurrent()) return;
       if (insErr) throw new Error(insErr.message);
 
+      uncertainRef.current = false;
       toast.success(`${docType.toUpperCase()} uploaded`);
-      qc.invalidateQueries({ queryKey: ["listing-verification", listingId] });
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Upload failed");
+      invalidate();
+    } catch {
+      unknownOutcome();
     } finally {
-      setUploadingType(null);
-      if (crRef.current) crRef.current.value = "";
-      if (orRef.current) orRef.current.value = "";
+      finish();
     }
   };
 
   const handleDelete = async (id: string) => {
+    if (!docs.some((doc) => doc.id === id) || !begin()) return;
     try {
       await remove({ data: { documentId: id } });
-      qc.invalidateQueries({ queryKey: ["listing-verification", listingId] });
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Delete failed");
+      if (!isCurrent()) return;
+      uncertainRef.current = false;
+      invalidate();
+    } catch {
+      unknownOutcome();
+    } finally {
+      finish();
     }
   };
 
   const runVerify = async () => {
+    if (docs.length === 0 || !begin()) return;
     setVerifying(true);
     try {
       const res = await verify({ data: { listingId } });
-      qc.invalidateQueries({ queryKey: ["listing-verification", listingId] });
-      if (res.status === "lto_verified") toast.success("LTO Verified ✓ Badge earned.");
-      else if (res.status === "expired") toast.error("Registration is expired.");
-      else if (res.status === "mismatch") toast.warning("Mismatches found — review below.");
+      if (!isCurrent()) return;
+      const resultStatus = res.status;
+      if (!isCurrent()) return;
+      uncertainRef.current = false;
+      if (resultStatus === "lto_verified") toast.success("LTO Verified ✓ Badge earned.");
+      else if (resultStatus === "expired") toast.error("Registration is expired.");
+      else if (resultStatus === "mismatch") toast.warning("Mismatches found — review below.");
       else toast.info("Verification complete.");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Verification failed");
+      invalidate();
+    } catch {
+      unknownOutcome();
     } finally {
-      setVerifying(false);
+      finish();
     }
   };
 
@@ -160,6 +381,7 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
             onClick={() => handleDelete(file.id)}
             className="text-muted-foreground hover:text-destructive"
             aria-label="Remove"
+            disabled={busy || uncertain}
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -169,6 +391,10 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
         ref={inputRef}
         type="file"
         accept="image/*"
+        aria-label={
+          docType === "cr" ? "Certificate of Registration (CR) file" : "Official Receipt (OR) file"
+        }
+        disabled={busy || uncertain}
         hidden
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -192,8 +418,10 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
         size="sm"
         variant="outline"
         className="mt-2 w-full"
-        disabled={uploadingType === docType}
-        onClick={() => inputRef.current?.click()}
+        disabled={busy || uncertain}
+        onClick={() => {
+          if (canStart()) inputRef.current?.click();
+        }}
       >
         {uploadingType === docType ? (
           <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
@@ -212,8 +440,12 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
           <ShieldCheck className="h-4 w-4 text-primary" />
           <h3 className="text-sm font-semibold">Anti-Scam Verification (LTO documents)</h3>
         </div>
-        <div className={`flex items-center gap-1 text-xs font-medium ${STATUS_LABEL[status].className}`}>
-          <StatusIcon className={`h-3.5 w-3.5 ${status === "pending" && verifying ? "animate-spin" : ""}`} />
+        <div
+          className={`flex items-center gap-1 text-xs font-medium ${STATUS_LABEL[status].className}`}
+        >
+          <StatusIcon
+            className={`h-3.5 w-3.5 ${status === "pending" && verifying ? "animate-spin" : ""}`}
+          />
           {STATUS_LABEL[status].label}
         </div>
       </div>
@@ -229,6 +461,13 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
         <DocSlot docType="or" file={or} inputRef={orRef} />
       </div>
 
+      {uncertain && (
+        <p role="alert" className="mt-3 text-sm text-destructive">
+          Document action outcome is unknown. Reconcile document history and Storage records before
+          trying again, including after refresh or sign-in.
+        </p>
+      )}
+
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[11px] text-muted-foreground">
           {docs.length === 0
@@ -239,7 +478,7 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
           type="button"
           size="sm"
           onClick={runVerify}
-          disabled={verifying || docs.length === 0}
+          disabled={busy || uncertain || docs.length === 0}
         >
           {verifying ? (
             <>
@@ -265,8 +504,8 @@ export function LtoVerificationSection({ listingId }: { listingId: string | null
                 (c.match === "match"
                   ? "border-emerald-400/50 bg-emerald-50/60 dark:bg-emerald-950/20"
                   : c.match === "mismatch"
-                  ? "border-amber-400/60 bg-amber-50 dark:bg-amber-950/20"
-                  : "border-border bg-muted/30")
+                    ? "border-amber-400/60 bg-amber-50 dark:bg-amber-950/20"
+                    : "border-border bg-muted/30")
               }
             >
               {c.match === "match" ? (
