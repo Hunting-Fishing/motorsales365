@@ -42,6 +42,27 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
+**A11 standalone LTO route is locally integrated/tested; original items remain open.**
+
+New actual `/lto-check` source route uses existing authenticated parent, current
+owner-listing selection and actual unchanged LTO workflow. Four selected fields,
+50-row paging, account/page/reader/read-epoch isolation; not native/RLS authority.
+Exact `/lto-check` or trailing slash omits the whole marketing masthead while
+retaining shared chrome. Generator21 additions/0 deletions, Start footer retained.
+FIRST new28/28 synthetic UI; separate newCI1/1 before runtime; normal scoped4-file
+lint0errors/0warnings and first normal fullTSC0/no diagnostics. No executable
+behavior changed after28; no old35/39/HR/historical reruns or old proof takeover.
+Seven other destinations remain absent; full AI accuracy, native/privacy, durable
+Storage outcomes, browser/device and owner/release/live acceptance remain open.
+New metadata helper-path failure used ONE actual-import path correction, consumed;
+recurrence stops that action. All older stops/alternatives persist, including
+published577c unit117292126712 terminal-UNKNOWN/no push/cancel/diagnostic fallback.
+No real provider/Storage/private API/notification/money/stock or backend mutation.
+Fully closed **0/16**; target22Oct2026 21:00Manila remains AT RISK, not a forecast.
+Next independent A11 lane: actual comparison contracts, not repeated finished tests
+or a smaller substitute. Same chat/PR68/follow-up/cadence; disable only genuine16/16.
+[New route, tests, exact limits and custody](evidence/LTO_STANDALONE_WORKFLOW_INTEGRATION.md).
+
 **A11 LTO document client isolation is locally tested; /lto-check remains absent.**
 
 18 October2026: bounded implementation on parent
