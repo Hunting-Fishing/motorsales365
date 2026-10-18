@@ -14,7 +14,7 @@ import { Handshake, ShieldCheck, TrendingUp } from "lucide-react";
 
 const TITLE = "365 Franchise & Partner Program — Grow your shop with the 365 network";
 const DESCRIPTION =
-  "Join the 365 network as a Partner or Franchise. Get parts discounts, shared customer CRM, network stock visibility, marketing boost, and bundled Shop Manager tools.";
+  "Join the 365 network as a Partner or Franchise. Explore parts discounts, network stock visibility, marketing, Shop Manager tools, and planned shared customer CRM.";
 const URL = "https://www.365motorsales.com/franchise";
 
 export const Route = createFileRoute("/franchise/")({
@@ -54,8 +54,9 @@ function FranchisePage() {
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
               Two ways to join. Keep your brand as a <strong>365 Partner</strong>, or operate under
               the 365 banner as a full <strong>365 Franchise</strong>. Either way, you get parts
-              discounts, marketing lift, shared customer CRM, and our Shop Manager suite — the same
-              playbook NAPA uses with its independent AutoCare shops, built for the Philippines.
+              discounts, marketing lift, and our Shop Manager suite, with shared customer CRM
+              planned — the same playbook NAPA uses with its independent AutoCare shops, built for
+              the Philippines.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -103,6 +104,10 @@ function FranchisePage() {
             </p>
           </div>
           <TierCompareTable tiers={tiers} />
+          <p className="mt-3 text-sm text-muted-foreground">
+            Cross-shop customer CRM is planned and not yet available. Tier package descriptions do
+            not grant access to another shop's customer records.
+          </p>
           {tiers.length ? (
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {tiers.map((t) => (

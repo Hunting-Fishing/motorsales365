@@ -12,7 +12,87 @@ any acceptance criterion or silently remove scope.
 
 ## Current verified position and feasibility
 
-**A13 listing expiry presentation is a LOCAL implementation, not published.**
+**A15 stated-label counts and CRM claims are a LOCAL PARTIAL correction, not published.**
+Recorded18 October2026; parentdeb1c219264ec5e0c3294f8918e181cb5638d797,
+subject `Correct catalogue counts and planned CRM claims`, same branch
+completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
+Fresh clean Git/canonical remote/artifacts verify remote577c/main70ab892a and
+same attached PR68/no attached worktrees. Recorded non-main base is unreconciled;
+no fresh PR-base/CI-log acceptance. No push/cancel/deploy/stopped diagnostic.
+[Exact evidence](evidence/FEATURE_CATALOGUE_STATUS_CLAIMS.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+Counts now separate stated labels:93Live/9Beta/4New/14Roadmap across120 exact IDs.
+Stable first-ID dedup removes the repeated rm-loans card/count, preserving raw121
+records, every unique ID/order/route and first object identity. This is NOT proven
+unique-capability counting: distinct-ID semantic duplicates remain to reconcile.
+Page filters/module/roadmap rendering use that same unique-ID array; count pills
+explicitly say labelled, not verified release availability. Beta/New are not Live.
+
+The owner replied to the CRM evidence question: inspect further and adjust toward
+production. Source review found shop-scoped native Customer360, owner/public
+vehicle summaries and narrowly owner-approved linked-shop receipt sharing, not
+the full any-partner profile/history/quotes/notes workflow advertised as Live.
+Consent SQL primitives exist; exact production-src search found no consent API
+caller outside the security table inventory. A tier includes_shared_crm flag is
+package metadata, not delivery proof. Shared-crm alone changes Live→Roadmap,
+with planned catalogue/franchise benefit/FAQ/tier-cell/page copy. No existing
+sharing feature was disabled; full shared CRM stays project scope and uncompleted.
+All121 IDs/order/routes, other120 statuses and other119 whole feature objects
+remain exact; other catalogue content outside selected spans remains parent LF.
+
+FIRST15/15 local synthetic cases6.28s/tests3.50s; after formatting changes FINAL
+changed-source15/15 in5.36s/tests3.29s, actual0/zero fail-skip-cancel. These are15
+distinct cases, not30. Actual helper/catalogue/page/module/row/UI plus three
+franchise pieces; router/comparison/screenshot-server+component boundaries mocked.
+No loader/provider/Auth/consent-sharing/full franchise-page/browser/device proof.
+FIRST selected parsed-YAML1/1 actual0 in165.6401ms/sub2.4377 BEFORE runtime, separate
+not combined16. Mandatory unconditional2min/maxWorkers1 follows Listing expiry;
+whole CI/guard outside4/46 lines equal parent;6jobs/budgets/quarantine/native/manual/
+realOCR/noDocker retained. FIRST normal full TypeScript actual0/no diagnostics.
+
+Lint FIRST6 changed Prettier errors; ONE observed repo-printWidth100 formatting
+correction, SAME nine-file fatal-or-changed-line rules/config then actual0:
+16/20/11/8/2/2/2/450/46 changed lines included, zero changed errors/warnings/fatal;
+181 errors+4 warnings OUTSIDE remain, not whole-file lint clean or parent attribution.
+Formatting alternative CONSUMED. Separate whole-compiled-output comparison failed,
+then ONE alternative failed before markup proof: affected comparison STOPPED,
+owner notified once, no third comparison/reassignment or equivalence accepted.
+Final changed-source runtime is independent, not closure of that stopped proof.
+No source/test behavior edit after FINAL15; heavy checks serialized through actual exits.
+
+A15 evidence reader alternative CONSUMED: declared intro edit changed198→201 lines;
+guard refused before content; ONE observed201-line alternative completed.
+Recurrence STOP; no older reader or compiled-output proof is closed.
+
+New preparation reporting-name alternative and catalogue property-format comparison
+alternative succeeded/CONSUMED; author mixed-display reader used ONE successful
+explicit-string alternative. Optional guessed features.test.tsx read returned no
+content/exit1 and was retired with no retry/help/schedule impact. Recurrences stop
+affected actions; no new budget. Board FIRST/current4 prefixes+preambles read
+separately/full actual metadata. OpenAI Docs fetch preceded automation snapshot;
+Supabase skill guided source privacy review, no hosted query/stopped changelog retry.
+
+**Fully closed0/16.** A15 remains PARTIAL for semantic capability identity and
+relevant exact-candidate/browser/device/owner/release/live acceptance. Full CRM
+delivery remains separate project work, not a new blanket A15 requirement. A
+narrower status label does not complete that underlying workflow.
+Next: inspect declared duplicate capability pairs and canonical identity/provenance
+before any alias/count change; continue independent A14 if that reconciliation blocks.
+Other15 rows/16 original requirements/fix order and broader18+N1–N3 retained;
+broader work only concrete16 dependencies.22Oct21:00Manila remains at risk.
+
+Old bulk/audit/aggregate/ledger-tail/whole-candidate PARTIAL reviews remain unclosed;
+audit untouched/not content-read/reassigned, metadata identity only. Published577c
+unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/unchanged
+CodeReview/status/log/CLI/dashboard/connector fallback. MyRequests FIRST71/72 plus
+failed isolated alternative and ALL older recorded stops/consumed alternatives
+persist; no unchanged asks/notices. Unknown money/stock/Storage outcomes require
+DURABLE reconciliation. No Auth/server/role/permission/writer/SQL/schema/grant/
+migration/generated/dependency/Storage/hosted/Buddy/366 or real private/customer/
+notification/money/stock mutation. Same chat/cadence/automation; disable only genuine16/16.
+
+**Prior A13 listing expiry presentation, LOCAL and not published.**
 Recorded18 October2026; parent02e2de37929ff76f4fb94ade90cb3c116781dbea,
 containing subject `Separate expired listings from expiring soon`, same branch
 completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
