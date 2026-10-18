@@ -2,6 +2,50 @@
 
 ## Current delivery authority (18 October 2026)
 
+**Owner-authorized central-history review: 15/15 passed; no item or release closure.**
+
+18 October2026: direct human reply **“Authorize bounded history-check review”**
+resumes ONLY the named Markdown-normalized source-only history review. The prior
+“pending question/preselection is not approval” entries below are historical;
+this actual reply is the new direction. All other stopped actions remain stopped.
+
+FIRST actual source run passed15/15, actual0/2ceef6+2f9601, on fixed candidate
+`b9af4542e58b98da4a7b4f0034afa405a3fde117`: five central histories across
+e9d796bb→c12e0dbc→a7710744→b9af4542. Unique ordered whole-line markers, exact LF
+preambles, one documented c12 A14 heading reversal, canonical Markdown/clean AST/
+raw digit streams all pass. Extracted suffix LF hashes also match after that
+heading reversal. Not a claim of literal whole-file or general render semantics.
+
+FIRST synthetic preflight failed on literal-glob AST segmentation; ONE diagnosis
+showed adjacent plain text nodes. ONE reviewed representation-only coalescer
+alternative passed all17 unchanged fixtures, including a numbered-list collision
+that formatter equality alone misses. Alternative CONSUMED; no third unchanged
+configuration trial. New evidence-fragment capture parsed a still-running empty
+response before a patch; ONE diagnosed completion-aware continuation awaited the
+original78961 to actual0/06c512, no formatter rerun, alternative CONSUMED.
+Recurrence stops affected actions; old failures/consumed alternatives are retained.
+One hash-wording patch refused a wrapped substring anchor; one diagnosed observed
+whole-line correction succeeded/CONSUMED. No checker/configuration or older pin
+phase changed; exact evidence records the serialization clarification.
+
+Only the **central-history phase** is now accepted for these fixed commits.
+The original compound remains PARTIAL: completion-record history/original cells,
+pins/retained files/ownership/CI/link phases, audit/compiled/whole-candidate/native/
+release acceptance were NOT executed or accepted. No unrelated stop was reopened.
+No application or test file changed; no prior runtime/lint/TSC/CI cohort rerun.
+This is a documentation-only review, not a new app implementation or publication.
+
+[Exact reviewed configuration, manifest, witnesses and limits](evidence/HR_WORKFLOW_INTEGRATION.md).
+**Fully closed0/16; A11 PARTIAL.** Eight destinations plus native/privacy/policy,
+atomic approval/balance/durable outcomes, expiry delivery and appropriate
+browser/device/owner/release/live gates remain. Published577c unit117292126712
+terminal UNKNOWN: NO PUSH/cancel/unchanged diagnostics or route fallback.
+Same PR68/chat/follow-up/cadence; disable only genuine16/16, no all365 claim.
+22Oct2026 21:00Manila target remains AT RISK. Continue safe independent A11 work,
+not unchanged history/application reruns.
+
+Prior balances/certificates implementation checkpoint follows.
+
 **A11 HR balances/certificates client privacy is locally implemented; release remains open.**
 
 18 October 2026 checkpoint, parent `a7710744f677150d7f91fbf2c5bc77df7ffae861`,

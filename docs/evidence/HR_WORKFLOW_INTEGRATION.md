@@ -1,5 +1,203 @@
 # A11 actual HR workflow integration
 
+## Owner-authorized bounded central-history review — 18 October 2026
+
+The human answered **“Authorize bounded history-check review”** to the exact pending
+Markdown-normalized source-only HR history question. This is new direction for that named check
+only, not blanket resumption of other stopped actions.
+
+**FIRST actual run: 15/15 comparisons passed, actual exit 0** (chunks2ceef6/2f9601). Frozen checked
+application candidate: `b9af4542e58b98da4a7b4f0034afa405a3fde117`. Five central Markdown histories,
+three immutable transitions: e9d796bb→c12e0dbc→a7710744→b9af4542. Exact parent chain, unique
+whole-line ordered markers and LF-exact unchanged preambles were enforced. Only the documented c12
+first-heading relabel was reversed, once per history. No stored expected NEW-prefix text was used;
+new checkpoint prose was excluded, not silently accepted as historical material. The full retained
+suffixes passed formatter, cleaned Markdown AST and exact raw digit-stream equality. Their LF source
+hashes also match after that one documented heading reversal. This does not retrospectively
+establish the second cause of the original failed attempt.
+
+This clears **only the five-central-history phase** for these fixed commits. Completion-record
+history/original cells, application pins, retained files, ownership/CI/link phases, audit, compiled
+output, whole-candidate/native/release acceptance were **not executed or accepted**. The old
+compound remains PARTIAL. Historical failures and consumed alternatives stay recorded; this result
+does not close old bulk/audit/ledger/compiled or other unrelated stops.
+
+### Reviewed configuration and evidence
+
+Installed Prettier3.8.2 is pinned, no configuration discovery or file formatter writes. Options:
+markdown parser, printWidth100, proseWrap always, embedded language formatting off, LF,
+requirePragma/insertPragma false. The AST cleaner removes only positions, folds ordinary text
+whitespace without trimming, and joins only adjacent same-parent plain text nodes with exactly
+type/value keys. It never crosses emphasis/link/code/HTML/break boundaries or drops attributes. Raw
+ASCII digit streams independently prevent numbered-list normalization from erasing a source-number
+change. Code/URLs/qualifiers/hard breaks/table cells are retained through the AST and formatter
+checks. This is bounded Markdown-source retention evidence, not a general
+semantic/render/literal-whole-file proof.
+
+FIRST synthetic preflight **FAILED** f22203 on the literal-glob case before any actual historical
+read. ONE diagnosis ae9355 showed that an escaped literal asterisk becomes three adjacent text
+nodes, while unescaped text is one node; formatted output and numbers already matched. ONE
+independently reviewed representation-only adjacent-plain-text alternative passed **all17 original
+expectations**, actual0/5674dc. That alternative is **CONSUMED**; no third unchanged configuration
+repair/trial. All negative fixtures remain: changed number, URL, “not” qualifier, deleted paragraph,
+code character, hard break, table cell, ordered-list collision and emphasis;
+duplicate/missing/out-of-order markers are refused. Positives cover wraps, padding, literal glob,
+blank lines and the single permitted heading reversal/new-prefix exclusion.
+
+Two literal/escaping representation details were corrected before execution: the synthetic child
+marker's intended newline escape, and copying the original ordinary-whitespace regex source exactly
+into the new text-coalescer. Neither was another runtime trial or assertion change. No
+application/test file changed and no prior application/runtime/CI cohort was rerun. No
+package/configuration change.
+
+Factory SHA256: `017279361566dc7957e3ef36536f35e90dd4d2e2b719ec630f5ef038b5347ac5`. Manifest SHA256:
+`4ff687355990505e4dd23d46f7352f80ed1693a4ae5a8dd5a7d2f5092988e2c9`.
+Those digests identify the actual in-memory factorySource string and compact
+JSON.stringify(manifest) used by the runner. The following pretty-printed manifest
+and readable factory describe the reviewed configuration; code-fence whitespace
+and displayed form are not the byte serialization used for those digests.
+They are not permission to rerun unchanged checks. This reviewed documentation-only
+clarification leaves checker/configuration/results and assertions unchanged.
+
+The first clarification patch refused before changes at a substring-only wrapped
+anchor. ONE diagnosis9b6c14 observed the actual two whole lines; ONE whole-line
+correction succeeded/CONSUMED. Recurrence stops that edit; no older final-pin or
+anchor action is reopened, no checker/runtime rerun or new owner help.
+
+```json
+{
+  "docs": [
+    "docs/365_DELIVERY_BOARD.md",
+    "docs/365_COMPLETION_CHECKLIST.md",
+    "docs/CUSTOMER_360_BUILD.md",
+    "docs/365_SEVEN_DAY_COMPLETION_PLAN.md",
+    "docs/365_RELEASE_ACCEPTANCE_LEDGER.md"
+  ],
+  "pairs": [
+    {
+      "id": "HR composition",
+      "parent": "e9d796bb5ecaf90a2ff31ff1ccefe874fd13072a",
+      "child": "c12e0dbc5710d262eab4a0ab43aa38b1b8298fc5",
+      "parentCurrent": "**A14 operational masthead is a LOCAL implementation, not published.**",
+      "childCurrent": "**A11 HR workflows are locally connected, not published or fully accepted.**",
+      "childHistory": "**Prior A14 operational masthead, LOCAL and not published.**"
+    },
+    {
+      "id": "Leave requests",
+      "parent": "c12e0dbc5710d262eab4a0ab43aa38b1b8298fc5",
+      "child": "a7710744f677150d7f91fbf2c5bc77df7ffae861",
+      "parentCurrent": "**A11 HR workflows are locally connected, not published or fully accepted.**",
+      "childCurrent": "**A11 leave-request client privacy is locally implemented; release remains open.**",
+      "childHistory": "**A11 HR workflows are locally connected, not published or fully accepted.**"
+    },
+    {
+      "id": "Balances/certificates",
+      "parent": "a7710744f677150d7f91fbf2c5bc77df7ffae861",
+      "child": "b9af4542e58b98da4a7b4f0034afa405a3fde117",
+      "parentCurrent": "**A11 leave-request client privacy is locally implemented; release remains open.**",
+      "childCurrent": "**A11 HR balances/certificates client privacy is locally implemented; release remains open.**",
+      "childHistory": "**A11 leave-request client privacy is locally implemented; release remains open.**"
+    }
+  ]
+}
+```
+
+```js
+async function(){
+ const prettier=require("prettier"),markdown=require("prettier/plugins/markdown"),crypto=require("crypto");
+ if(prettier.version!=="3.8.2")throw Error("Unreviewed formatter version");
+ const options={parser:"markdown",printWidth:100,proseWrap:"always",embeddedLanguageFormatting:"off",endOfLine:"lf",requirePragma:false,insertPragma:false};
+ const lf=s=>s.replace(/\r\n/g,"\n");
+ const hash=s=>crypto.createHash("sha256").update(s).digest("hex");
+ const clean=node=>{
+  if(Array.isArray(node)){
+   const out=[],isPlainText=value=>value!==null&&typeof value==="object"&&!Array.isArray(value)&&value.type==="text"&&typeof value.value==="string"&&JSON.stringify(Object.keys(value).sort())===JSON.stringify(["type","value"]);
+   for(const value of node.map(clean)){
+    const previous=out.at(-1);
+    if(isPlainText(previous)&&isPlainText(value))previous.value=(previous.value+value.value).replace(/[ \t\r\n]+/g," ");
+    else out.push(value);
+   }return out;
+  }
+  if(node&&typeof node==="object"){
+   const out={};for(const key of Object.keys(node).sort()){
+    if(key==="position")continue;
+    out[key]=node.type==="text"&&key==="value"?node[key].replace(/[ \t\r\n]+/g," "):clean(node[key]);
+   }return out;
+  }return node;
+ };
+ const signature=async text=>{
+  text=lf(text);
+  if(Buffer.byteLength(text)>16*1024*1024)throw Error("Source exceeds retained 16MiB bound");
+  const formatted=await prettier.format(text,options);
+  const tree=JSON.stringify(clean(await markdown.parsers.markdown.parse(text,options)));
+  const numbers=JSON.stringify(text.match(/[0-9]+/g)||[]);
+  return {formatted,tree,numbers,sourceHash:hash(text),sourceBytes:Buffer.byteLength(text)};
+ };
+ const compare=async(a,b)=>{
+  const x=await signature(a),y=await signature(b);
+  return {equal:x.formatted===y.formatted&&x.tree===y.tree&&x.numbers===y.numbers,formatterEqual:x.formatted===y.formatted,treeEqual:x.tree===y.tree,numbersEqual:x.numbers===y.numbers,left:{sourceHash:x.sourceHash,sourceBytes:x.sourceBytes,normalizedHash:hash(x.formatted),treeHash:hash(x.tree),numbersHash:hash(x.numbers)},right:{sourceHash:y.sourceHash,sourceBytes:y.sourceBytes,normalizedHash:hash(y.formatted),treeHash:hash(y.tree),numbersHash:hash(y.numbers)}};
+ };
+ const at=(text,marker)=>{
+  const index=text.indexOf(marker);
+  if(index<0||text.indexOf(marker,index+marker.length)>=0||(index>0&&text[index-1]!=="\n")||(index+marker.length<text.length&&text[index+marker.length]!=="\n"))throw Error("Missing, duplicate or non-line marker");
+  return index;
+ };
+ const extract=(parent,child,spec)=>{
+  parent=lf(parent);child=lf(child);
+  const p=at(parent,spec.parentCurrent),n=at(child,spec.childCurrent),h=at(child,spec.childHistory);
+  if(h<=n)throw Error("Historical marker is not after new checkpoint");
+  if(parent.slice(0,p)!==child.slice(0,n))throw Error("Preamble changed");
+  const left=parent.slice(p),rawRight=child.slice(h);
+  const right=spec.childHistory===spec.parentCurrent?rawRight:spec.parentCurrent+rawRight.slice(spec.childHistory.length);
+  return {left,right,parentOffset:p,childNewOffset:n,childHistoryOffset:h,headingReversal:spec.childHistory!==spec.parentCurrent};
+ };
+ return {options,hash,compare,extract};
+}
+```
+
+### Fifteen retained suffix witnesses
+
+The hash below is equal on both extracted LF suffixes after the permitted first heading reversal;
+all three independent comparisons also passed.
+
+| Transition            | Document                              | LF suffix bytes | Equal suffix SHA256                                                |
+| --------------------- | ------------------------------------- | --------------: | ------------------------------------------------------------------ |
+| HR composition        | docs/365_DELIVERY_BOARD.md            |          254095 | `97968d54a81a931a8c67feda64a0c665e5dfcc526f742e39da738587777742ee` |
+| HR composition        | docs/365_COMPLETION_CHECKLIST.md      |          469625 | `be9e9aebf5e5ec1dc7e1729dfde5fff7dd0b314103e0b27f68e418a2ce8ef153` |
+| HR composition        | docs/CUSTOMER_360_BUILD.md            |          299438 | `abe3558e3d055b3f7b14cbadeac2a999dd04526afa79ed9351a37d66828c2630` |
+| HR composition        | docs/365_SEVEN_DAY_COMPLETION_PLAN.md |          216559 | `9710b3f3a8bc8dfe7742016a639f311d391da2272d84929f25e55e78f108f913` |
+| HR composition        | docs/365_RELEASE_ACCEPTANCE_LEDGER.md |          306185 | `1ac4fafe4965ab70ea519ae10630b7273d63e170fcf60ad0ba6b9f8dcac6ee74` |
+| Leave requests        | docs/365_DELIVERY_BOARD.md            |          261699 | `7151e73fa1b42e3b43bae504ea2088bd4b20be891ec72b7987bfdcc7ddb9c822` |
+| Leave requests        | docs/365_COMPLETION_CHECKLIST.md      |          477229 | `12ab102270d7faf06627f297f81cf362a6d1b448cc6ab0714fc11c335ce7975b` |
+| Leave requests        | docs/CUSTOMER_360_BUILD.md            |          307042 | `64465d4a5b163c4e0a52b25e3a3cdea544644c64754b9d18e7ad3c84a7569c6a` |
+| Leave requests        | docs/365_SEVEN_DAY_COMPLETION_PLAN.md |          224163 | `9845ac82c7bc8a4f6cef4145423c9b7b39e609c03cccb4436f55252404664e32` |
+| Leave requests        | docs/365_RELEASE_ACCEPTANCE_LEDGER.md |          313789 | `b644ed0be105244246312d4af3aafba0715a97b9da7cc38936a57fbf7349c43b` |
+| Balances/certificates | docs/365_DELIVERY_BOARD.md            |          265472 | `468faf986481b5f1779ac557b823b91b2cad9180d43381ae0755732d00f4d4e2` |
+| Balances/certificates | docs/365_COMPLETION_CHECKLIST.md      |          481002 | `e1e8239dbb8460a0ca45433d0ebb6c696cd143688237d56402ebf1fbfc06b6eb` |
+| Balances/certificates | docs/CUSTOMER_360_BUILD.md            |          310815 | `383f502972e9644a9ed3a24847b260a74278d27c46e4b351d91fdcd975fac324` |
+| Balances/certificates | docs/365_SEVEN_DAY_COMPLETION_PLAN.md |          227936 | `c323c1999684bb9b9f64a4653c331c57db60c34c376b660fd1b63d236db39119` |
+| Balances/certificates | docs/365_RELEASE_ACCEPTANCE_LEDGER.md |          317562 | `605d759b94949e326f7c5d5f053344796aa5832b32f2b9861e88a84818ece691` |
+
+**Fully closed remains0/16; A11 PARTIAL.** No push/cancellation/deployment or restored CodeReview
+access. Published577c unit117292126712 terminal UNKNOWN and all
+publication/native/privacy/browser/device/owner gates remain. The existing follow-up retains its
+cadence and A01–A16 focus.22Oct2026 21:00Manila remains at risk, not a supported forecast. Continue
+safe independent A11 work; do not repeat completed application privacy cohorts or unchanged history
+checks.
+
+Preparation order: board read first; OpenAI Docs skill/local metadata inspection preceded official
+search, so no full docs-first claim. Actual official OpenAI fetch succeeded before the automation
+snapshot. Relevant memory lookup had only unrelated Unity hits; AGENTS inventory had no hits.
+
+A new evidence-fragment capture parsed an empty still-running formatter response
+before exit and failed before any patch. One metadata diagnosis identified original
+session78961; ONE completion-aware continuation fully awaited that same process,
+actual0/06c512, then parsed the complete result. No formatter rerun or file change
+preceded completion. This new capture alternative is CONSUMED; recurrence stops
+that affected action, not a new budget for older stopped readers.
+
+The prior HR implementation evidence below is retained as historical evidence.
+
 Recorded18 October2026, Asia/Manila. LOCAL candidate on
 `completion/365-seven-day-integration`, parent
 `e9d796bb5ecaf90a2ff31ff1ccefe874fd13072a`.

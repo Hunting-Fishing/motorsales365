@@ -2,6 +2,14 @@
 
 Updated 18 October 2026, Asia/Manila. **Fully closed: 0/16.**
 
+Owner-authorized bounded central-history review passed15/15 on fixed b9af4542,
+five histories/three HR transitions; only that phase is accepted. Whole compound
+remains PARTIAL; this completion record's history/cells/pins/ownership and all
+native/privacy/browser/device/release gates were not checked or accepted.
+No application/test changes or item closures. The pending-question entries below
+are historical; the human explicitly authorized this narrow review.
+[Reviewed configuration and evidence](evidence/HR_WORKFLOW_INTEGRATION.md).
+
 Current focused A11 balances/certificates checkpoint: parent
 `a7710744f677150d7f91fbf2c5bc77df7ffae861`, same branch/draft PR68. Both existing
 workflow contents now use account/reader/read-epoch private forms and captured
