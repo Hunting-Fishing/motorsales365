@@ -75,6 +75,14 @@ function statusBadge(s: string) {
 }
 
 function LeaveRequestsPage() {
+  return (
+    <SiteLayout>
+      <LeaveRequestsContent />
+    </SiteLayout>
+  );
+}
+
+export function LeaveRequestsContent() {
   useShopRealtime(["leave_requests", "leave_types", "employee_leave_balances"]);
   const qc = useQueryClient();
   const { data, isLoading } = useQuery({ queryKey: ["shop-manager", "leave_requests"], queryFn: fetchAll });
@@ -142,7 +150,6 @@ function LeaveRequestsPage() {
   const decided = reqs.filter(r => r.status !== "pending");
 
   return (
-    <SiteLayout>
       <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="mb-6 flex items-center justify-between">
           <div>
@@ -196,7 +203,6 @@ function LeaveRequestsPage() {
           </Tabs>
         )}
       </div>
-    </SiteLayout>
   );
 }
 

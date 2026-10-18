@@ -2,7 +2,110 @@
 
 ## Consolidated execution baseline (17 October 2026)
 
-**A14 operational masthead is a LOCAL implementation, not published.**
+**A11 HR workflows are locally connected, not published or fully accepted.**
+Recorded18 October2026; parent e9d796bb5ecaf90a2ff31ff1ccefe874fd13072a,
+subject `Connect the existing HR workflows at their catalogue destination`,
+same completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).
+Fresh initial clean Git/canonical remote/artifacts retain remote577c/main70ab892a,
+same attached PR68/no attached worktrees. Recorded non-main base is unreconciled;
+no fresh PR-base/CI-log acceptance. No push/cancel/deploy/stopped diagnostic.
+[Exact evidence](evidence/HR_WORKFLOW_INTEGRATION.md) and
+[original sixteen-item record](365_A01_A16_COMPLETION_RECORD.md).
+
+The unchanged hr-leave catalogue target /workspace/hr now has an actual route under
+the existing authenticated Workspace parent. Installed Tabs mount the actual leave
+requests/approval/history, balance/type management and certificate/type/expiry
+screens in one SiteLayout, not aliases, a generic landing page or links to one
+partial leaf. Only the selected workflow mounts. Standalone routes retain their
+same content through wrappers; entire three files reconstruct to parent LF after
+ONLY the component extraction/wrappers. Original queries/keys/DTOs/writers/client
+role calculations remain, not newly accepted. The new context guard unmounts
+during loading/sign-out/blank account and keys the tab workspace by account;
+this resets observed drafts, NOT private cache/mutation safety or native authority.
+Generator registers the route;22 HR additions plus4 footer blank lines only.
+Original Start footer tokens retained. No catalogue count/status/target changes.
+
+FIRST focused24/24 onefile17.11s/tests11.47s, actual0/zero fail-skip-cancel.
+24=9plain+15parameterized:8 core (including3 standalone/read-vector cases),
+4 inactive,3 pending-to-ready,3 tab drafts,3 observed account A-B-A,2 loading/
+sign-out drafts and1 remount. Actual hub/all3 contents/standalone wrappers and
+installed Tabs/Dialog/Select/QueryClient; Auth/router/layout/DB/realtime/toast
+are synthetic. Exact read vectors/keys, active-only workflow, panels/history/
+approver affordances, one chrome and observed local draft resets covered.
+Every case enforces zero insert/update/delete/toast. No writer activated.
+Fixture stale/gcInfinity deliberately retains caches, NOT private-read acceptance;
+mock realtime cleanup is not actual channel/transport proof. Synthetic Enter/
+captured tab behind modal is not keyboard/focus/AT/browser/device verification.
+FIRST separate parsed-YAML1/1 actual0 in141.0508ms/sub5.22 BEFORE runtime,
+not combined25. New unconditional2min/maxWorkers1 follows Operational masthead;
+CI/guard outside4/47 lines equal parent, all6jobs/budgets/quarantine/native/manual/
+realOCR/noDocker retained. FIRST same-rule six-file changed-line lint actual0:
+8/8/8/70/758/47 lines; ALL new route/test lines required/no zero fallback,
+0 changed errors/warnings/fatal.349 errors+52 warnings OUTSIDE remain,
+not whole-file lint/format clean or parent attribution. Generated route excluded
+by the existing lint policy, not a new ignore. FIRST normal full TypeScript actual0/
+no diagnostics; original83509 fully awaited. Heavy checks serialized through
+ACTUAL exits. No executable source/test behavior edits after24;
+no runtime/lint/type/SQL alternative consumed.
+
+**Fully closed0/16.** A11 remains PARTIAL: six earlier literal repairs, this actual
+HR destination locally connected/tested/reviewed, eight other source-absent vectors
+still need actual workflows/targets. HR approval updates request then balance
+separately and ignores the balance-update result; certificate expiry indicators
+are on-screen only, not durable notification delivery. Existing HR keys omit
+account, reads do not consume AbortSignal and late mutation callbacks are not
+lifetime-fenced. Retained HR SQL includes blanket authenticated policies; selected
+source is NOT current hosted/RLS/API/tenant acceptance. No policy/grant adoption.
+These inherited security/functional gaps block release and original appropriate
+acceptance; this integration alone is not full HR or full A11 completion.
+Next safe independent A11 work is account/read/callback isolation of these actual
+HR workflows, preserving writers and the stopped A12 policy decision; no repeated
+completed cohorts or invented role matrix. Original16 requirements/fix order and
+broader18+N1–N3 remain; broader work only concrete16 dependencies.
+22Oct21:00Manila target remains at risk, no supported full-scope forecast.
+
+Preparation custody: root selected-source cap refused leave14071>14000 before
+printing it; ONE diagnosed bounded four-chunk alternative completed/CONSUMED.
+Known raw Windows vite.config.\* lookup recurred and stays STOPPED; old alternative
+already consumed, no corrected lookup/new budget. Guessed Auth-file absence used
+ONE observed filename-inventory alternative to actual \_authenticated/route.tsx.
+Generator first omitted retained Start footer; ONE installed-source diagnosis and
+exact-parent-footer configuration alternative restored original footer tokens,
+with4 generated blank lines/CONSUMED; no third generator/formatter attempt.
+Root extraction comparison first removed the newly inserted wrapper closing;
+ONE diagnosed order-only comparison alternative passed/CONSUMED. Independent
+generated-source comparison first concatenated tuple counts into fragments;
+ONE named-object representation alternative passed/CONSUMED, no source change.
+Test-author aggregate reader clipped10468>10000 tokens; ONE separate remaining
+source read completed/CONSUMED. Mechanical221/239/216 CRLF-to-LF normalization
+preserved whole normalized sources before runtime. Recurrences stop affected
+actions; no older stop resumed or new owner help/material delay from preparations.
+New documentation custody first differed at the formatter-escaped literal glob;
+ONE comparison-only Markdown-escape normalization alternative/CONSUMED.
+Alternative also failed at the central-history guard (actual1); affected custody
+comparison STOPPED. No third comparison/reassignment/fallback/new budget.
+New whole-history/record/pin/owned-file compound acceptance is PARTIAL because
+the guard stopped before later checks; earlier independent source/CI/test reviews
+remain clear, not takeover/closure. Resume only a reviewed genuinely changed
+comparison configuration or explicit owner direction. Needed help: authorize that
+bounded configuration review; no source/test change requested. Schedule impact:
+new integrated history acceptance remains open; no publication/promotion.
+ONE reviewed documentation correction distinguishes that full leave-request read
+from the other four selected-span migration reviews; no source/test change.
+
+All older stops/consumed alternatives and old PARTIAL reviews remain unclosed.
+Audit untouched/not content-read/reassigned, metadata identity only; new selected
+source checks are NOT whole compiled/static markup, old bulk/audit/ledger proof.
+Published577c unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed inference/
+unchanged CodeReview/status/log/CLI/dashboard/connector fallback. MyRequests
+FIRST71/72 plus failed isolated alternative and all other stops remain.
+Unknown money/stock/Storage outcomes require DURABLE reconciliation. No hosted/
+Auth/role/permission/SQL/schema/grant/migration/dependency/Storage/Buddy/366 or real
+private/customer/notification/money/stock action. Local route registration/generated
+route tree and extraction are intentional; existing writer bodies remain unchanged.
+Same chat/cadence/automation; disable only genuine16/16.
+
+**Prior A14 operational masthead, LOCAL and not published.**
 Recorded18 October2026; parent26f6f52b3b6554cea6f4e98e476979fe2ac86f93,
 subject `Keep operational pages focused with compact masthead layout`, same
 completion/365-seven-day-integration and [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68).

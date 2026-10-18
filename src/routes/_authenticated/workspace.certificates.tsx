@@ -37,6 +37,14 @@ function daysUntil(d: string | null | undefined) {
 }
 
 function CertificatesPage() {
+  return (
+    <SiteLayout>
+      <CertificatesContent />
+    </SiteLayout>
+  );
+}
+
+export function CertificatesContent() {
   useShopRealtime(["staff_certificates", "staff_certificate_types"]);
   const qc = useQueryClient();
   const [openCert, setOpenCert] = useState(false);
@@ -101,7 +109,6 @@ function CertificatesPage() {
   });
 
   return (
-    <SiteLayout>
       <div className="mx-auto max-w-5xl px-4 py-10">
         <div className="mb-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -205,6 +212,5 @@ function CertificatesPage() {
           </div>
         )}
       </div>
-    </SiteLayout>
   );
 }

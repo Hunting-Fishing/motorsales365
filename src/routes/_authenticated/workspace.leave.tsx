@@ -32,6 +32,14 @@ export const Route = createFileRoute("/_authenticated/workspace/leave")({
 });
 
 function LeavePage() {
+  return (
+    <SiteLayout>
+      <LeaveBalancesContent />
+    </SiteLayout>
+  );
+}
+
+export function LeaveBalancesContent() {
   useShopRealtime(["employee_leave_balances", "leave_types"]);
   const qc = useQueryClient();
   const [openType, setOpenType] = useState(false);
@@ -83,7 +91,6 @@ function LeavePage() {
   });
 
   return (
-    <SiteLayout>
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="mb-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -210,6 +217,5 @@ function LeavePage() {
           </TabsContent>
         </Tabs>
       </div>
-    </SiteLayout>
   );
 }

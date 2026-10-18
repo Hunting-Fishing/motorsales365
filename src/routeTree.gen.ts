@@ -296,6 +296,7 @@ import { Route as AuthenticatedWorkspaceJournalRouteImport } from './routes/_aut
 import { Route as AuthenticatedWorkspaceInvoicesRouteImport } from './routes/_authenticated/workspace.invoices'
 import { Route as AuthenticatedWorkspaceInventoryRouteImport } from './routes/_authenticated/workspace.inventory'
 import { Route as AuthenticatedWorkspaceInspectionsRouteImport } from './routes/_authenticated/workspace.inspections'
+import { Route as AuthenticatedWorkspaceHrRouteImport } from './routes/_authenticated/workspace.hr'
 import { Route as AuthenticatedWorkspaceExpensesRouteImport } from './routes/_authenticated/workspace.expenses'
 import { Route as AuthenticatedWorkspaceDiscountsRouteImport } from './routes/_authenticated/workspace.discounts'
 import { Route as AuthenticatedWorkspaceCustomersRouteImport } from './routes/_authenticated/workspace.customers'
@@ -1886,6 +1887,12 @@ const AuthenticatedWorkspaceInspectionsRoute =
     path: '/inspections',
     getParentRoute: () => AuthenticatedWorkspaceRoute,
   } as any)
+const AuthenticatedWorkspaceHrRoute =
+  AuthenticatedWorkspaceHrRouteImport.update({
+    id: '/hr',
+    path: '/hr',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
 const AuthenticatedWorkspaceExpensesRoute =
   AuthenticatedWorkspaceExpensesRouteImport.update({
     id: '/expenses',
@@ -2695,6 +2702,7 @@ export interface FileRoutesByFullPath {
   '/workspace/customers': typeof AuthenticatedWorkspaceCustomersRouteWithChildren
   '/workspace/discounts': typeof AuthenticatedWorkspaceDiscountsRoute
   '/workspace/expenses': typeof AuthenticatedWorkspaceExpensesRoute
+  '/workspace/hr': typeof AuthenticatedWorkspaceHrRoute
   '/workspace/inspections': typeof AuthenticatedWorkspaceInspectionsRouteWithChildren
   '/workspace/inventory': typeof AuthenticatedWorkspaceInventoryRouteWithChildren
   '/workspace/invoices': typeof AuthenticatedWorkspaceInvoicesRouteWithChildren
@@ -3068,6 +3076,7 @@ export interface FileRoutesByTo {
   '/workspace/customers': typeof AuthenticatedWorkspaceCustomersRouteWithChildren
   '/workspace/discounts': typeof AuthenticatedWorkspaceDiscountsRoute
   '/workspace/expenses': typeof AuthenticatedWorkspaceExpensesRoute
+  '/workspace/hr': typeof AuthenticatedWorkspaceHrRoute
   '/workspace/inspections': typeof AuthenticatedWorkspaceInspectionsRouteWithChildren
   '/workspace/inventory': typeof AuthenticatedWorkspaceInventoryRouteWithChildren
   '/workspace/invoices': typeof AuthenticatedWorkspaceInvoicesRouteWithChildren
@@ -3457,6 +3466,7 @@ export interface FileRoutesById {
   '/_authenticated/workspace/customers': typeof AuthenticatedWorkspaceCustomersRouteWithChildren
   '/_authenticated/workspace/discounts': typeof AuthenticatedWorkspaceDiscountsRoute
   '/_authenticated/workspace/expenses': typeof AuthenticatedWorkspaceExpensesRoute
+  '/_authenticated/workspace/hr': typeof AuthenticatedWorkspaceHrRoute
   '/_authenticated/workspace/inspections': typeof AuthenticatedWorkspaceInspectionsRouteWithChildren
   '/_authenticated/workspace/inventory': typeof AuthenticatedWorkspaceInventoryRouteWithChildren
   '/_authenticated/workspace/invoices': typeof AuthenticatedWorkspaceInvoicesRouteWithChildren
@@ -3847,6 +3857,7 @@ export interface FileRouteTypes {
     | '/workspace/customers'
     | '/workspace/discounts'
     | '/workspace/expenses'
+    | '/workspace/hr'
     | '/workspace/inspections'
     | '/workspace/inventory'
     | '/workspace/invoices'
@@ -4220,6 +4231,7 @@ export interface FileRouteTypes {
     | '/workspace/customers'
     | '/workspace/discounts'
     | '/workspace/expenses'
+    | '/workspace/hr'
     | '/workspace/inspections'
     | '/workspace/inventory'
     | '/workspace/invoices'
@@ -4608,6 +4620,7 @@ export interface FileRouteTypes {
     | '/_authenticated/workspace/customers'
     | '/_authenticated/workspace/discounts'
     | '/_authenticated/workspace/expenses'
+    | '/_authenticated/workspace/hr'
     | '/_authenticated/workspace/inspections'
     | '/_authenticated/workspace/inventory'
     | '/_authenticated/workspace/invoices'
@@ -6926,6 +6939,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWorkspaceInspectionsRouteImport
       parentRoute: typeof AuthenticatedWorkspaceRoute
     }
+    '/_authenticated/workspace/hr': {
+      id: '/_authenticated/workspace/hr'
+      path: '/hr'
+      fullPath: '/workspace/hr'
+      preLoaderRoute: typeof AuthenticatedWorkspaceHrRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
     '/_authenticated/workspace/expenses': {
       id: '/_authenticated/workspace/expenses'
       path: '/expenses'
@@ -7861,6 +7881,7 @@ interface AuthenticatedWorkspaceRouteChildren {
   AuthenticatedWorkspaceCustomersRoute: typeof AuthenticatedWorkspaceCustomersRouteWithChildren
   AuthenticatedWorkspaceDiscountsRoute: typeof AuthenticatedWorkspaceDiscountsRoute
   AuthenticatedWorkspaceExpensesRoute: typeof AuthenticatedWorkspaceExpensesRoute
+  AuthenticatedWorkspaceHrRoute: typeof AuthenticatedWorkspaceHrRoute
   AuthenticatedWorkspaceInspectionsRoute: typeof AuthenticatedWorkspaceInspectionsRouteWithChildren
   AuthenticatedWorkspaceInventoryRoute: typeof AuthenticatedWorkspaceInventoryRouteWithChildren
   AuthenticatedWorkspaceInvoicesRoute: typeof AuthenticatedWorkspaceInvoicesRouteWithChildren
@@ -7901,6 +7922,7 @@ const AuthenticatedWorkspaceRouteChildren: AuthenticatedWorkspaceRouteChildren =
       AuthenticatedWorkspaceCustomersRouteWithChildren,
     AuthenticatedWorkspaceDiscountsRoute: AuthenticatedWorkspaceDiscountsRoute,
     AuthenticatedWorkspaceExpensesRoute: AuthenticatedWorkspaceExpensesRoute,
+    AuthenticatedWorkspaceHrRoute: AuthenticatedWorkspaceHrRoute,
     AuthenticatedWorkspaceInspectionsRoute:
       AuthenticatedWorkspaceInspectionsRouteWithChildren,
     AuthenticatedWorkspaceInventoryRoute:
@@ -8813,11 +8835,15 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
+
 import type { startInstance } from './start.ts'
+
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
+
     router: Awaited<ReturnType<typeof getRouter>>
+
     config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
