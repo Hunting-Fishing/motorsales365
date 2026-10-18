@@ -42,7 +42,101 @@ Security reconciliation branch: `completion/365-security`.
 
 ## Current resumption order (2026-10-18)
 
-**Catalog suggestions server READ is a LOCAL A10 candidate, not published.**
+**Wuling catalogue consolidation is a LOCAL A09 candidate, not published.**
+Recorded 18 October 2026; parent 82820f9a3f7d775de68289c76a8e3fe01f0f3e33,
+containing subject `Consolidate Wuling catalogue without losing models`.
+Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);
+fresh clean-head/branch/canonical remote/artifact checks retain remote577c/
+main70ab892a/non-main base and zero attached worktrees. No stopped diagnostic
+call, push, cancellation or deployment.
+[Exact trials, custody and limitations](evidence/WULING_CATALOGUE_IDENTITY.md).
+
+Only the two Wuling CAR_MAKES objects in src/data/vehicles.ts change.
+The first retains its exact make string and original ten-model prefix,
+then appends ONLY the second entry's eight unique strings in their original
+order; the redundant second object is removed. One Wuling now has18 unique
+models at the original zero-based index97. No renamed/canonicalized labels,
+invented IDs/year facts or saved-record rewrites. The entire remaining
+100103 LF bytes match parent. First-object content outside ONLY models is
+also identical; all non-Wuling entries/order/types/categories/year maps/
+normalizer/helpers remain unchanged. Existing five model ranges and the
+2002 make gate remain; unmapped models still follow existing visible rules.
+
+Two independent production reviews and root complete outside-block custody
+clear. First-match model helpers now reach the formerly hidden eight.
+Eight runtime consumer files and one type-only import remain whole-file
+LF-identical; engine/alias/resolver code is untouched. Moving those model
+strings earlier in a resolver scan is NOT proof every ambiguous free-text
+resolution remains identical. No actual picker/browser/saved-record/native
+fitment/model-year-fact/global A09 or release acceptance is inferred.
+
+FIRST actual focused50/50 in one file2.08s/tests63ms, actual exit0,
+zero failures/skips/cancellations. Independently counted8 plain+42
+parameterized:2 falsy-year/4 case/8 formerly-hidden/5 mapped/13 unmapped/
+5 make-gate/5 other-category. Actual pure data/helpers, no mocks/provider/
+Auth/SDK/I/O or timer change. Exact18 strings/order, selected references,
+five existing starts/bounds,13 unmapped defaults, distinct normalization,
+category maps, copy/sort/nonmutation/frozen fixtures and year dropdown
+behavior covered. NOT synthetic UI/browser/device or saved-storage proof.
+
+FIRST new parsed-YAML1/1 in3835.6287ms/subtest592.6153ms, actual exit0,
+ran BEFORE50 and is separate, NOT combined51 runtime acceptance. New
+mandatory unconditional2min/maxWorkers1 Wuling CI follows catalogue READ;
+six jobs/25min unit+native/15min OCR/quarantine/native/manual/realOCR/noDocker
+retained. Whole workflow/guard outside ONLY new step/group match parent LF.
+No own-head Linux/full-head runtime headroom/build/device/owner/live inference.
+
+FIRST existing fatal-or-changed-line ESLint policy reported8 source CRLF-only
+errors,0 warnings/0 fatal; new test/guard zero. ONE diagnosis verified all8
+Delete-CR messages and the tested LF source pin100489 bytes/e4328f2f...cc763.
+ONE mechanical4632 CRLF-to-LF-only correction preserved that ENTIRE tested
+LF text/hash. SAME installed ESLint/config/rules/SAME3files and staged+working
+HEAD diff then actual exit0:0 changed errors/0 warnings/0 fatal. All227 new
+test lines were required; source8/guard48 changed lines included with exact
+result/path checks/no zero fallback.44 source errors OUTSIDE changed lines
+remain, NOT whole-file lint/format clean or a parent-lint attribution.
+Lint alternative CONSUMED; recurrence STOP, no second guessed repair/budget.
+No rule/ignore/assertion/deadline/source-token/test behavior change or50 rerun.
+Selected LF object fragment plus nine other WHOLE owned files are formatted.
+FIRST normal full TypeScript actual exit0/no diagnostics; root heavy checks
+serialized through ACTUAL exit. No runtime/test/type/SQL alternative consumed.
+
+Board read FIRST; applicable AGENTS inventory no hits. Memory registry hits
+were unrelated Unity context, not relevant memory used. OpenAI Docs skill/
+official search+actual linked October9 dot page fetched BEFORE initial
+automation snapshot. This is pure local catalogue work, no Supabase request.
+Current changed authority prefixes/preambles read SEPARATELY with strict
+unique ordered markers/full metadata/actual exits. OLD aggregate ledger-tail/
+bulk/audit/padded-reader STOP/PARTIAL and consumed alternatives persist.
+Audit file untouched, NOT read/appended/reassigned/reaccepted this heartbeat.
+All16 IDs/fix order/all18+N1–N3 retained; no whole-A09 reclassification or
+fully-closed count inferred from this source/data portion. A10 remains PARTIAL.
+
+NEXT bounded independent A09 verification: actual FitmentBar uses raw makes
+and first-match models/native Year/Make/Model selects, not year filtering.
+Use real data in isolated synthetic UI to verify one Wuling/all18 selectable
+models, exact onContextChange/string-year/sessionStorage365_parts_ymm and
+Search /parts/search DTO, stored second-only-model hydration and existing
+different/same/empty-make clearing. Router-only mock as needed; no component
+refactor, new once-only/StrictMode callback contract or A08 remap. This next
+UI evidence is NOT implemented/accepted here; real browser/device remains.
+
+Do NOT rerun unchanged50/newCI1 or historical cohorts. Published577c
+unit117292126712 terminal UNKNOWN: NO PUSH/cancel/elapsed-time inference/
+unchanged CodeReview/status/log/CLI/dashboard/connector fallback.
+My Requests UI first71/72+failed isolated alternative remains STOPPED;
+new50/type/lint/CI does not reopen it. All older CodeReview/Auth-source/
+manual-label/final-pin/hosting/recovery/A12policy/bulk/auditDIFF/twoA07reader/
+oldledger/wildcard/Markdown stops and consumed alternatives persist.
+A02 durable/offline/backlog/selected-tow/mark-ACK proof and A07 live Notes
+privacy OPEN. No SQL/schema/migration/grant/generated/dependency/Storage/
+hosted/Buddy/366 mutation or real private/customer/notification/money/stock
+action. Unknown financial/stock/Storage outcomes require DURABLE reconciliation.
+Native authority/whole recovery/compatible atomic commerce-stock/hosting/
+QA-device/owner/main/live and47/12/5/2 remain OPEN; missed Day2 milestones
+not closed.22Oct21:00Manila at risk, no supported full-scope forecast/scope cut.
+
+**Prior catalog suggestions server READ, LOCAL and not published.**
 Recorded 18 October 2026; parent 27c888393799924466173136d1ec2ca7b6c6ac24,
 containing subject `Reject malformed catalog suggestion read responses`.
 Same [draft PR68](https://github.com/Hunting-Fishing/motorsales365/pull/68);

@@ -357,6 +357,10 @@ jobs:
         timeout-minutes: 2
         run: npx vitest run src/lib/catalog-suggestions-read.test.ts --maxWorkers=1
 
+      - name: Wuling catalogue identity (synthetic data, never quarantined)
+        timeout-minutes: 2
+        run: npx vitest run src/data/vehicles.wuling.test.ts --maxWorkers=1
+
       - name: Retail lead assignment caller and private lifetimes (never quarantined)
         run: npx vitest run src/lib/leads.functions.test.ts 'src/routes/dashboard.team.leads_.$id.test.tsx' --maxWorkers=1
 
