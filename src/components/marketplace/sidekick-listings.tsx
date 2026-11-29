@@ -7,6 +7,11 @@ const eligible = new Set([
   "boat",
   "equipment",
   "tires",
+  "parts",
+  "airplane",
+  "drone",
+  "salvage",
+  "other",
 ]);
 const supported = new Set(["q", "min", "max", "sort"]);
 const price = new Intl.NumberFormat("en-PH", {

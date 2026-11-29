@@ -134,6 +134,8 @@ const searchSchema = z.object({
 
 const CATEGORY_LABEL: Record<string, string> = {
   car: "Cars",
+  truck: "Trucks",
+  tires: "Vehicle tires",
   motorcycle: "Motorcycles",
   boat: "Boats",
   airplane: "Airplanes",

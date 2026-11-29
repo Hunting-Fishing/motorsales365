@@ -7,6 +7,11 @@ export const categories = new Map(
     boat: "Boats",
     equipment: "Heavy equipment",
     tires: "Vehicle tires",
+    parts: "Automotive parts & accessories",
+    airplane: "Aircraft",
+    drone: "Drones & aerial equipment",
+    salvage: "Automotive salvage",
+    other: "Other transport vehicles",
   }),
 );
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
