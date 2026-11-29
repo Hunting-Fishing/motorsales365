@@ -1,3 +1,4 @@
+import { SidekickListings } from "@/components/marketplace/sidekick-listings";
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import ogBrowse from "@/assets/og/browse.jpg";
 import { useMemo, useState } from "react";
@@ -664,6 +665,7 @@ function BrowsePage() {
               </>
             );
           })()}
+          {viewMode === "grid" && <SidekickListings category={category} search={search} />}
         </div>
       </div>
 
