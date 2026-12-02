@@ -19,7 +19,7 @@ export default function EmployeeScheduling() {
   return (
     <>
       <Helmet>
-        <title>Staff Scheduling | All Business 365</title>
+        <title>Staff Scheduling | 365 Motor Sales</title>
         <meta name="description" content="Manage employee schedules, vessel and equipment assignments, time-off requests, and PTO" />
       </Helmet>
 

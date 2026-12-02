@@ -23,7 +23,7 @@ export default function StaffMembers() {
   return (
     <>
       <Helmet>
-        <title>Staff Members | All Business 365</title>
+        <title>Staff Members | 365 Motor Sales</title>
       </Helmet>
       
       <div className="space-y-6">

@@ -45,7 +45,7 @@ export default function Timesheet() {
   return (
     <>
       <Helmet>
-        <title>My Timesheet | All Business 365</title>
+        <title>My Timesheet | 365 Motor Sales</title>
       </Helmet>
 
       <div className="space-y-6">

@@ -21,7 +21,7 @@ export function CustomerPortalHeader() {
             </div>
             <div className="flex flex-col leading-tight">
               <span className="font-heading text-sm font-semibold text-foreground">Customer Portal</span>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">All Business 365</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">365 Motor Sales</span>
             </div>
           </Link>
 
@@ -94,7 +94,7 @@ export function CustomerPortalFooter() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} All Business 365. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} 365 Motor Sales. All rights reserved.</p>
           <p className="inline-flex items-center gap-1.5">
             <Sparkles className="h-3 w-3 text-primary" /> Crafted for modern service businesses
           </p>

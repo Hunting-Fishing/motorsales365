@@ -1,0 +1,321 @@
+{
+  "version": "1.0.0",
+  "assetClass": "MOTORCYCLE_49CC_PLUS",
+  "displayName": "Motorcycles & Scooters 49cc+",
+  "identityFields": [
+    "vin_or_chassis_number",
+    "engine_number",
+    "plate_number",
+    "year",
+    "make",
+    "model",
+    "variant",
+    "motorcycle_type",
+    "engine_cc",
+    "motor_power_kw",
+    "powertrain",
+    "transmission",
+    "final_drive",
+    "cooling_type",
+    "brake_system",
+    "odometer",
+    "odometer_unit",
+    "color"
+  ],
+  "statusModel": {
+    "good": {
+      "label": "Good / Operating Normally",
+      "score": 100,
+      "colorToken": "green"
+    },
+    "watch": {
+      "label": "Monitor / Service Soon",
+      "score": 60,
+      "colorToken": "amber"
+    },
+    "bad": {
+      "label": "Immediate Attention / Unsafe",
+      "score": 10,
+      "colorToken": "red"
+    },
+    "na": {
+      "label": "Not Applicable / Not Inspected",
+      "score": null,
+      "colorToken": "gray"
+    }
+  },
+  "reportTypes": [
+    {
+      "code": "MOTO_PRE_LISTING",
+      "name": "Motorcycle Pre-Listing / Pre-Purchase",
+      "publicSummaryEligible": true
+    },
+    {
+      "code": "MOTO_PRE_SERVICE",
+      "name": "Motorcycle Pre-Service / Work Order",
+      "publicSummaryEligible": false
+    },
+    {
+      "code": "MOTO_PRE_DETAIL",
+      "name": "Motorcycle Pre-Detail Condition",
+      "publicSummaryEligible": false
+    },
+    {
+      "code": "MOTO_POST_REPAIR",
+      "name": "Motorcycle Post-Repair Verification",
+      "publicSummaryEligible": true
+    },
+    {
+      "code": "MOTO_OWNER_UPDATE",
+      "name": "Owner Maintenance / Ride Update",
+      "publicSummaryEligible": false
+    }
+  ],
+  "vehicleTypes": [
+    "scooter",
+    "underbone",
+    "standard",
+    "sport",
+    "cruiser",
+    "touring",
+    "adventure",
+    "dual_sport",
+    "off_road",
+    "trike",
+    "electric",
+    "other"
+  ],
+  "finalDriveTypes": [
+    "chain",
+    "cvt_belt",
+    "external_belt",
+    "shaft",
+    "direct_electric",
+    "other"
+  ],
+  "conditionalRules": [
+    {
+      "when": "powertrain=combustion",
+      "require": [
+        "engine_cc>=49",
+        "engine_number"
+      ]
+    },
+    {
+      "when": "powertrain=electric",
+      "hide": [
+        "engine_cc",
+        "combustion_engine_checks"
+      ],
+      "require": [
+        "motor_power_kw",
+        "traction_battery_condition",
+        "charging_port_condition",
+        "motor_controller_condition",
+        "isolation_warning_status"
+      ],
+      "show": [
+        "traction_battery_soh",
+        "traction_battery_enclosure",
+        "charging_port",
+        "charger_operation",
+        "hv_lv_wiring",
+        "motor_controller",
+        "isolation_insulation_status",
+        "thermal_warning_history",
+        "regenerative_braking"
+      ]
+    },
+    {
+      "when": "final_drive=chain",
+      "show": [
+        "chain_slack",
+        "chain_alignment",
+        "chain_lubrication",
+        "chain_tight_spots",
+        "chain_elongation",
+        "front_sprocket",
+        "rear_sprocket",
+        "master_link",
+        "chain_guard"
+      ]
+    },
+    {
+      "when": "final_drive=external_belt",
+      "show": [
+        "belt_wear_cracking",
+        "belt_tension_deflection",
+        "belt_contamination",
+        "front_pulley",
+        "rear_pulley",
+        "pulley_alignment",
+        "belt_guard"
+      ]
+    },
+    {
+      "when": "final_drive=cvt_belt",
+      "show": [
+        "cvt_case",
+        "cvt_air_filter",
+        "belt_width_wear",
+        "belt_interval",
+        "variator_faces",
+        "rollers_sliders",
+        "centrifugal_clutch",
+        "clutch_bell",
+        "clutch_operation",
+        "final_reduction_oil"
+      ]
+    },
+    {
+      "when": "final_drive=shaft",
+      "show": [
+        "final_drive_oil",
+        "shaft_leaks",
+        "output_seals",
+        "shaft_boot",
+        "spline_play",
+        "rear_drive_bearing",
+        "final_drive_noise",
+        "breather_plugs"
+      ]
+    },
+    {
+      "when": "final_drive=direct_electric",
+      "show": [
+        "motor_mounting",
+        "motor_bearing_noise",
+        "reduction_gear_leaks",
+        "drive_unit_wiring",
+        "motor_temperature_warning",
+        "regenerative_braking"
+      ]
+    },
+    {
+      "when": "cooling=liquid",
+      "show": [
+        "coolant_level_condition",
+        "radiator",
+        "radiator_cap",
+        "hoses_clamps",
+        "water_pump",
+        "fan_operation",
+        "temperature_warning"
+      ]
+    },
+    {
+      "when": "cooling=air",
+      "show": [
+        "cooling_fin_cleanliness",
+        "cooling_fin_damage",
+        "airflow_obstruction",
+        "cooling_shrouds",
+        "surface_contamination",
+        "overheating_evidence"
+      ]
+    },
+    {
+      "when": "cooling=oil",
+      "show": [
+        "oil_cooler_core",
+        "oil_cooler_lines",
+        "oil_cooler_leaks",
+        "airflow_obstruction",
+        "oil_temperature_warning"
+      ]
+    },
+    {
+      "when": "brake_system contains ABS",
+      "show": [
+        "abs_warning_lamp",
+        "abs_scan",
+        "wheel_speed_sensors"
+      ]
+    }
+  ],
+  "requiredEvidenceRules": [
+    {
+      "condition": "status=bad",
+      "requires": [
+        "technician_note",
+        "finding_photo"
+      ],
+      "minimumPhotos": 1
+    },
+    {
+      "condition": "frame_or_steering_item AND status in [watch,bad]",
+      "requires": [
+        "note",
+        "photo",
+        "recommendation"
+      ]
+    },
+    {
+      "condition": "tire_item",
+      "requires": [
+        "tread_depth",
+        "pressure",
+        "date_code_or_age_result"
+      ]
+    },
+    {
+      "condition": "brake_item",
+      "requires": [
+        "friction_material_measurement_or_documented_visual_result"
+      ]
+    },
+    {
+      "condition": "chain_drive",
+      "requires": [
+        "chain_slack",
+        "lubrication_condition",
+        "sprocket_condition"
+      ]
+    },
+    {
+      "condition": "battery_test_performed",
+      "requires": [
+        "resting_voltage",
+        "cranking_voltage_or_na",
+        "charging_voltage"
+      ]
+    }
+  ],
+  "minimumPhotos": [
+    "front_overall",
+    "rear_overall",
+    "left_side",
+    "right_side",
+    "odometer",
+    "vin_or_chassis",
+    "engine_number"
+  ],
+  "finalization": {
+    "minimumApplicableCompletionPercent": 80,
+    "requireVinOrChassis": true,
+    "requireOdometer": true,
+    "requireInspector": true,
+    "finalizedReportsEditable": false,
+    "correctionMethod": "append_correction_or_addendum",
+    "hashFinalPayload": true
+  },
+  "workOrderAutomation": {
+    "onStatuses": [
+      "COMPLETED",
+      "PAID"
+    ],
+    "createsReportType": "MOTO_POST_REPAIR",
+    "createsVehicleEvent": true,
+    "idempotencyKey": "work_order_id + completion_version",
+    "recordInstalledParts": [
+      "part_name",
+      "brand",
+      "part_number",
+      "quantity",
+      "warranty",
+      "installed_at",
+      "odometer",
+      "component_location"
+    ]
+  }
+}

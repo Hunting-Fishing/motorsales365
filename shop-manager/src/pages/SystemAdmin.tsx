@@ -20,7 +20,7 @@ export default function DeveloperPortal() {
   return (
     <>
       <Helmet>
-        <title>System Administration | All Business 365</title>
+        <title>System Administration | 365 Motor Sales</title>
       </Helmet>
       
       <div className="space-y-6">

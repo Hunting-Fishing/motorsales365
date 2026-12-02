@@ -316,6 +316,7 @@ export const MODULE_ROUTES: Record<string, ModuleRouteConfig> = {
       { title: 'Invoices', href: '/invoices', icon: Receipt, description: 'Billing and invoices', group: 'Services' },
       { title: 'Payments', href: '/payments', icon: CreditCard, description: 'Payment processing', group: 'Services' },
       { title: 'Service Packages', href: '/service-packages', icon: Package, description: 'Service bundles', group: 'Services' },
+      { title: 'Digital Inspections', href: '/inspection-forms', icon: ClipboardList, description: 'Vehicle, detailing, and motorcycle inspection forms', group: 'Services' },
       
       // Customers
       { title: 'Customers', href: '/customers', icon: Users, description: 'Customer management', group: 'Customers' },

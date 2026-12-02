@@ -158,7 +158,7 @@ export default function Onboarding() {
               <Link to="/settings" className="hover:text-foreground transition-colors">Settings</Link>
             </div>
             <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} All Business 365. All rights reserved.
+              © {new Date().getFullYear()} 365 Motor Sales. All rights reserved.
             </p>
           </div>
         </div>

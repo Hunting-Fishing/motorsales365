@@ -12,9 +12,9 @@ export default function About() {
           {/* Header */}
           <div className="text-center space-y-4">
             <div className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center mb-6">
-              <img src={ab365Logo} alt="All Business 365" className="w-20 h-20 object-contain" />
+              <img src={ab365Logo} alt="365 Motor Sales" className="w-20 h-20 object-contain" />
             </div>
-            <h1 className="text-4xl font-heading gradient-text">About All Business 365</h1>
+            <h1 className="text-4xl font-heading gradient-text">About 365 Motor Sales</h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               The complete solution for professional service management
             </p>

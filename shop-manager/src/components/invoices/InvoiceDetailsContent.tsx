@@ -29,11 +29,11 @@ export function InvoiceDetailsContent({
   const { shopName } = useShopName();
   
   const companyInfo = {
-    companyName: shopName || "All Business 365",
+    companyName: shopName || "365 Motor Sales",
     companyDescription: "Work Order System",
     companyAddress: "123 Main Street, Anytown, CA 12345",
     companyPhone: "(555) 123-4567",
-    companyEmail: "billing@allbusiness365.com",
+    companyEmail: "billing@365motorsales.com",
   };
 
   return (

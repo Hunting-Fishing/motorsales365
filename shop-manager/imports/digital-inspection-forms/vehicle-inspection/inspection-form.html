@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>365 Motor Sales — Digital Vehicle Inspection</title>
+  <style>
+    :root{
+      --ink:#0f172a; --muted:#64748b; --line:#dbe3ee; --paper:#ffffff; --bg:#f3f6fa;
+      --brand:#0b4db8; --brand2:#0f6ddf; --good:#16803c; --watch:#d98b00; --bad:#c82727; --na:#6b7280;
+      --shadow:0 12px 34px rgba(15,23,42,.09); --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input,select,textarea{font:inherit}
+    .shell{max-width:1440px;margin:0 auto;padding:18px}
+    .topbar{display:flex;gap:18px;align-items:center;justify-content:space-between;background:#071a35;color:#fff;border-radius:20px;padding:18px 22px;box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:14px}.brandmark{width:54px;height:54px;border:2px dashed rgba(255,255,255,.55);border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:11px;text-align:center}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#c9d7ec}
+    .header-actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid transparent;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.btn.primary{background:#fff;color:#071a35}.btn.secondary{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+    .progress{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}.progress-bar{height:9px;background:#e8eef6;border-radius:20px;overflow:hidden;flex:1}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.2s}.progress strong{min-width:52px;text-align:right}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr) 330px;gap:14px;align-items:start}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 18px rgba(15,23,42,.04)}
+    .side{position:sticky;top:12px;overflow:hidden}.side h3,.summary h3{margin:0;padding:16px 16px 10px}.nav{padding:0 8px 12px}.nav button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:transparent;padding:10px 11px;border-radius:10px;color:#334155;cursor:pointer}.nav button:hover,.nav button.active{background:#eaf2ff;color:#0b4db8;font-weight:800}.nav .badge{font-size:11px;background:#e2e8f0;border-radius:99px;padding:2px 7px;color:#475569}.nav button.active .badge{background:#cfe1ff;color:#0b4db8}
+    .main{display:flex;flex-direction:column;gap:14px}.section{padding:18px}.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.section-title h2{font-size:18px;margin:0}.section-title p{margin:3px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.field{grid-column:span 4}.field.w6{grid-column:span 6}.field.w8{grid-column:span 8}.field.w12{grid-column:span 12}.field label{display:block;font-size:12px;font-weight:800;margin:0 0 5px;color:#334155}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px 11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4f8ff5;box-shadow:0 0 0 3px rgba(79,143,245,.13)}.field textarea{min-height:90px;resize:vertical}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap}.type-pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;cursor:pointer;font-weight:700}.type-pill.active{border-color:#0b4db8;background:#eaf2ff;color:#0b4db8}
+    .inspection-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.inspection-table th,.inspection-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.inspection-table th{background:#f7f9fc;text-align:left;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:#475569}.inspection-table tr:last-child td{border-bottom:0}.inspection-table .item{font-weight:700;min-width:180px}.status-group{display:grid;grid-template-columns:repeat(4,32px);gap:5px}.status{width:32px;height:32px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-size:0;position:relative}.status::after{font-size:11px;font-weight:900;color:#fff;position:absolute;inset:0;display:grid;place-items:center}.status.good{background:#bfe6c8;border-color:#7fc18d}.status.good::after{content:'OK';color:#105f2d}.status.watch{background:#ffe6a6;border-color:#e6bf57}.status.watch::after{content:'!';color:#895500}.status.bad{background:#f5b6b6;border-color:#d97777}.status.bad::after{content:'X';color:#8e1717}.status.na{background:#e5e7eb;border-color:#c3c7ce}.status.na::after{content:'N/A';color:#4b5563;font-size:8px}.status.selected{outline:3px solid #111827;outline-offset:1px}.measure{width:85px!important;padding:7px 8px!important}.note{min-width:150px}.note input{width:100%;padding:7px 8px;border:1px solid #d4dbe5;border-radius:8px}
+    .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px}.metric h4{margin:0 0 10px}.corner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.corner{border:1px solid #dbe3ee;border-radius:10px;padding:9px}.corner strong{display:block;margin-bottom:7px}.compact{display:grid;grid-template-columns:1fr 1fr;gap:7px}.compact input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px}
+    .damage-wrap{display:grid;grid-template-columns:minmax(280px,1fr) 280px;gap:14px}.vehicle-map{position:relative;min-height:500px;background:linear-gradient(#f8fafc,#eef3f8);border:1px solid var(--line);border-radius:14px;overflow:hidden}.vehicle-map svg{position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)}.damage-marker{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:900;cursor:pointer}.marker-minor{background:#d98b00}.marker-major{background:#c82727}.marker-note{background:#0b4db8}.damage-list{max-height:420px;overflow:auto}.damage-entry{border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}.damage-entry strong{display:block}.damage-entry small{color:var(--muted)}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.photo-slot{min-height:125px;border:1px dashed #94a3b8;border-radius:12px;background:#f8fafc;display:grid;place-items:center;text-align:center;padding:10px;position:relative;overflow:hidden}.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer}.photo-slot span{color:#475569;font-weight:700}
+    .summary{position:sticky;top:12px;padding-bottom:14px}.score{margin:0 16px 14px;padding:16px;border-radius:14px;background:#071a35;color:#fff}.score-value{font-size:38px;font-weight:900;line-height:1}.score-label{color:#c9d7ec}.severity{margin-top:12px;display:inline-flex;padding:5px 9px;border-radius:99px;font-weight:900;background:#dfe7f4;color:#071a35}.summary-list{padding:0 16px}.summary-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.legend{margin:14px 16px 0;border-top:1px solid var(--line);padding-top:12px}.legend-row{display:flex;align-items:center;gap:8px;margin:7px 0;color:#475569}.dot{width:12px;height:12px;border-radius:3px}.dot.good{background:#81c995}.dot.watch{background:#f6ca69}.dot.bad{background:#e88888}.dot.na{background:#cfd4dc}
+    .sig-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}.signature{border:1px solid var(--line);border-radius:12px;padding:12px}.signature canvas{width:100%;height:145px;border:1px dashed #94a3b8;border-radius:9px;touch-action:none}.signature .sig-actions{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+    .helper{font-size:12px;color:var(--muted)}.required{color:var(--bad)}.hidden{display:none!important}.toast{position:fixed;right:18px;bottom:18px;background:#071a35;color:#fff;padding:12px 15px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:1150px){.layout{grid-template-columns:230px minmax(0,1fr)}.summary{grid-column:1/-1;position:static;display:grid;grid-template-columns:220px 1fr}.summary h3{grid-column:1/-1}.legend{margin-top:0}}
+    @media(max-width:760px){.shell{padding:8px}.topbar{align-items:flex-start;flex-direction:column;border-radius:14px}.layout{display:block}.side,.summary{position:static;margin-bottom:12px}.side{overflow:auto}.nav{display:flex;gap:6px}.nav button{min-width:160px}.grid{grid-template-columns:1fr}.field,.field.w6,.field.w8,.field.w12{grid-column:1}.damage-wrap,.metric-grid,.sig-wrap{grid-template-columns:1fr}.inspection-table{display:block;overflow-x:auto}.photo-grid{grid-template-columns:1fr 1fr}.summary{display:block}.status-group{grid-template-columns:repeat(4,28px)}.status{width:28px;height:28px}}
+    @media print{body{background:#fff}.shell{max-width:none;padding:0}.topbar{border-radius:0;box-shadow:none}.side,.header-actions,.progress,.toast,.no-print{display:none!important}.layout{display:block}.card{box-shadow:none;border-color:#aaa}.section{break-inside:avoid}.main{gap:8px}.summary{position:static;break-before:page}.vehicle-map{min-height:400px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark">YOUR<br>365 LOGO</div>
+      <div><h1>365 Motor Sales — Digital Vehicle Inspection</h1><p>VIN-linked condition, maintenance and repair history</p></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn secondary" id="saveDraft">Save draft</button>
+      <button class="btn secondary" id="exportJson">Export JSON</button>
+      <button class="btn secondary" onclick="window.print()">Print report</button>
+      <button class="btn primary" id="finalize">Finalize inspection</button>
+    </div>
+  </header>
+
+  <div class="progress"><span>Completion</span><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><strong id="progressText">0%</strong></div>
+
+  <div class="layout">
+    <aside class="card side">
+      <h3>Inspection workflow</h3>
+      <nav class="nav" id="nav"></nav>
+    </aside>
+
+    <main class="main" id="main"></main>
+
+    <aside class="card summary">
+      <h3>Live report summary</h3>
+      <div class="score"><div class="score-value" id="scoreValue">—</div><div class="score-label">Condition score / 100</div><span class="severity" id="safetyBadge">Not assessed</span></div>
+      <div class="summary-list">
+        <div class="summary-row"><span>Checked</span><strong id="countChecked">0</strong></div>
+        <div class="summary-row"><span>Pass</span><strong id="countGood">0</strong></div>
+        <div class="summary-row"><span>Monitor</span><strong id="countWatch">0</strong></div>
+        <div class="summary-row"><span>Immediate</span><strong id="countBad">0</strong></div>
+        <div class="summary-row"><span>Photos</span><strong id="countPhotos">0</strong></div>
+        <div class="summary-row"><span>Damage markers</span><strong id="countDamage">0</strong></div>
+      </div>
+      <div class="legend">
+        <div class="legend-row"><span class="dot good"></span> Checked / acceptable</div>
+        <div class="legend-row"><span class="dot watch"></span> Monitor / service soon</div>
+        <div class="legend-row"><span class="dot bad"></span> Unsafe / immediate action</div>
+        <div class="legend-row"><span class="dot na"></span> Not applicable / not inspected</div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const templates = {
+  listing: {
+    name:'Pre-Listing / Pre-Purchase',
+    sections:[
+      ['Identity & documents',['VIN plate / chassis number','Registration / title consistency','Plate number','Odometer reading','Service records supplied','Keys / remotes supplied']],
+      ['Exterior & structure',['Body panels','Paint finish','Glass / windshield','Lights / lenses','Mirrors','Doors / hood / trunk operation','Frame / structural evidence','Rust / corrosion','Previous repair evidence']],
+      ['Interior & safety',['Seats / restraints','Airbag / SRS warning','Dashboard controls','HVAC operation','Power accessories','Interior trim','Odor / smoke / mildew','Water intrusion evidence']],
+      ['Underhood',['Engine oil condition / level','Coolant condition / level','Brake fluid','Power steering fluid','Transmission fluid','Belts / tensioners','Hoses / clamps','Battery / terminals','Visible leaks','Engine mounts']],
+      ['Under vehicle',['Brakes / lines / hoses','Steering linkage','Suspension / shocks / struts','CV boots / driveshaft / U-joints','Exhaust system','Fuel system','Differential / transfer case','Wheel bearings','Underbody / corrosion','Fluid leaks']],
+      ['Electrical & diagnostics',['Battery test','Charging voltage','Starting system','Exterior lighting','Horn','Wipers / washers','OBD diagnostic scan','Readiness monitors','Warning lamps']],
+      ['Road test',['Cold start behavior','Idle quality','Acceleration','Transmission operation','Brake performance','Steering / tracking','Suspension noise','Wheel / tire vibration','Cruise control','Road-test warning lamps']]
+    ]
+  },
+  service: {
+    name:'Pre-Service / Work Order',
+    sections:[
+      ['Customer concern',['Customer-stated concern','Warning lamps reported','Noise / vibration reported','Leak / odor reported','Requested services confirmed']],
+      ['Courtesy inspection',['Engine oil','Coolant','Brake fluid','Battery / terminals','Belts / hoses','Air filter','Cabin filter','Exterior lights','Wipers / washers','Visible leaks']],
+      ['Chassis',['Front brakes','Rear brakes','Tires / pressures','Steering components','Suspension','CV boots / driveshaft','Exhaust','Wheel bearings']],
+      ['Post-repair verification',['Installed parts verified','Torque procedures recorded','Fluid levels restored','Diagnostic codes cleared / documented','Road test passed','No new warning lamps','Work area clean','Old parts disposition recorded']]
+    ]
+  },
+  detail: {
+    name:'Pre-Detail Condition',
+    sections:[
+      ['Exterior condition',['Deep scratches','Light scratches','Swirls / holograms','Clear-coat failure','Paint chips','Paint oxidation','Dents / dings','Body rust','Bumper damage','Wheel damage','Cracked windshield','Tailgate / trunk damage','Ripped / torn flooring or liner','Trim / emblem damage','Decal / wrap damage','Cracked headlight / taillight','Fogged lamp lens','Tire pressure','Water-spot density','Floor cleanliness','Seat cleanliness','Glass cleanliness']],
+      ['Interior condition',['Engine-bay cleanliness','Interior cleanliness','Exterior cleanliness','Dash / console cleanliness','Interior odor','Pet hair','Smoke residue','Stains / spills','Mold / mildew evidence','Personal items present','Child-seat condition','Sensitive electronics noted']],
+      ['Detailer protections',['Existing ceramic coating','PPF / vinyl wrap present','Fresh paint / body repair','Matte / satin finish','Aftermarket wheels','Soft-top / convertible roof','ADAS camera / sensor zones','Do-not-pressure-wash areas']]
+    ]
+  },
+  owner: {
+    name:'Owner Maintenance / Ride Update',
+    sections:[
+      ['Maintenance event',['Oil and filter change','Air filter replacement','Cabin filter replacement','Brake service','Tire replacement / rotation','Battery replacement','Coolant service','Transmission service','Suspension repair','Electrical repair','Body / paint repair','Accessory installation']],
+      ['Owner condition check',['New warning lamp','New noise / vibration','Fluid leak observed','Tire damage observed','Body damage observed','Interior damage observed','Mileage recorded','Receipt uploaded','Installed part number recorded']]
+    ]
+  }
+};
+
+let state={
+  template:'listing', reportId:'DRAFT-'+Date.now(), finalized:false,
+  vehicle:{}, inspector:{}, statuses:{}, measures:{}, notes:{}, damage:[], photos:{}, signatures:{}, recommendations:''
+};
+
+const staticSections=[
+  {id:'setup',label:'Report setup'},
+  {id:'vehicle',label:'Vehicle & VIN'},
+  {id:'damage',label:'Damage map'},
+  {id:'measurements',label:'Tires, brakes & battery'},
+  {id:'photos',label:'Evidence photos'},
+  {id:'recommendations',label:'Findings & authorization'},
+];
+
+const main=document.getElementById('main');
+const nav=document.getElementById('nav');
+
+function key(section,item){return section+'::'+item}
+function esc(s=''){return String(s).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[m]))}
+
+function render(){
+  renderNav();
+  main.innerHTML = renderSetup()+renderVehicle()+renderTemplateSections()+renderDamage()+renderMeasurements()+renderPhotos()+renderRecommendations();
+  bind(); updateSummary();
+}
+
+function renderNav(){
+  const dynamic=templates[state.template].sections.map((s,i)=>({id:'sec-'+i,label:s[0]}));
+  nav.innerHTML=[...staticSections.slice(0,2),...dynamic,...staticSections.slice(2)].map((s,i)=>`<button data-go="${s.id}" class="${i===0?'active':''}"><span>${esc(s.label)}</span><span class="badge" id="badge-${s.id}">0</span></button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+
+function renderSetup(){return `<section class="card section" id="setup"><div class="section-title"><div><h2>1. Report setup</h2><p>Select the inspection workflow. Every finalized report becomes a timestamped VIN event.</p></div><span class="helper">Report ${esc(state.reportId)}</span></div>
+<div class="pill-row">${Object.entries(templates).map(([id,t])=>`<button class="type-pill ${state.template===id?'active':''}" data-template="${id}">${esc(t.name)}</button>`).join('')}</div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label>Inspection date <span class="required">*</span></label><input data-path="inspectionDate" type="datetime-local" value="${state.inspectionDate||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16)}"></div>
+<div class="field"><label>Inspection location</label><input data-path="location" value="${esc(state.location||'')}"></div>
+<div class="field"><label>Source / verification</label><select data-path="source"><option>365 Verified Shop</option><option>Independent Shop</option><option>Mechanic / Technician</option><option>Vehicle Owner</option><option>Automated Work Order Event</option></select></div>
+<div class="field"><label>Inspector / technician name <span class="required">*</span></label><input data-path="inspector.name" value="${esc(state.inspector.name||'')}"></div>
+<div class="field"><label>Shop / business name</label><input data-path="inspector.shop" value="${esc(state.inspector.shop||'')}"></div>
+<div class="field"><label>License / employee ID</label><input data-path="inspector.credential" value="${esc(state.inspector.credential||'')}"></div>
+</div></section>`}
+
+function renderVehicle(){return `<section class="card section" id="vehicle"><div class="section-title"><div><h2>2. Vehicle identity</h2><p>VIN is the permanent history key. Do not permit silent changes after finalization.</p></div><button class="btn ghost no-print" id="decodeVin">Decode VIN</button></div>
+<div class="grid">
+<div class="field w8"><label>VIN / chassis number <span class="required">*</span></label><input data-path="vehicle.vin" maxlength="17" placeholder="17-character VIN or regional chassis number" value="${esc(state.vehicle.vin||'')}"></div>
+<div class="field"><label>Plate number</label><input data-path="vehicle.plate" value="${esc(state.vehicle.plate||'')}"></div>
+<div class="field"><label>Year</label><input data-path="vehicle.year" type="number" min="1900" max="2100" value="${esc(state.vehicle.year||'')}"></div>
+<div class="field"><label>Make</label><input data-path="vehicle.make" value="${esc(state.vehicle.make||'')}"></div>
+<div class="field"><label>Model</label><input data-path="vehicle.model" value="${esc(state.vehicle.model||'')}"></div>
+<div class="field"><label>Trim / variant</label><input data-path="vehicle.trim" value="${esc(state.vehicle.trim||'')}"></div>
+<div class="field"><label>Body type</label><select data-path="vehicle.bodyType"><option>Car</option><option>SUV / Crossover</option><option>Pickup / Truck</option><option>Van</option><option>Motorcycle</option><option>Commercial / Equipment</option><option>Other</option></select></div>
+<div class="field"><label>Odometer <span class="required">*</span></label><input data-path="vehicle.odometer" type="number" min="0" value="${esc(state.vehicle.odometer||'')}"></div>
+<div class="field"><label>Odometer unit</label><select data-path="vehicle.odometerUnit"><option>km</option><option>mi</option><option>hours</option></select></div>
+<div class="field"><label>Fuel / powertrain</label><select data-path="vehicle.powertrain"><option>Gasoline</option><option>Diesel</option><option>Hybrid</option><option>Battery Electric</option><option>LPG / CNG</option><option>Other</option></select></div>
+<div class="field w6"><label>Customer / owner</label><input data-path="vehicle.owner" value="${esc(state.vehicle.owner||'')}"></div>
+<div class="field w6"><label>Related listing / work order ID</label><input data-path="relatedRecord" value="${esc(state.relatedRecord||'')}"></div>
+</div></section>`}
+
+function renderTemplateSections(){
+ return templates[state.template].sections.map((sec,si)=>`<section class="card section" id="sec-${si}"><div class="section-title"><div><h2>${si+3}. ${esc(sec[0])}</h2><p>Record condition, objective measurement and evidence—not only a checkbox.</p></div><span class="helper">${sec[1].length} checkpoints</span></div>
+ <table class="inspection-table"><thead><tr><th>Inspection item</th><th>Condition</th><th>Measurement</th><th>Technician note</th></tr></thead><tbody>
+ ${sec[1].map(item=>renderItem(sec[0],item)).join('')}
+ </tbody></table></section>`).join('')
+}
+
+function renderItem(section,item){const k=key(section,item),s=state.statuses[k]||'';return `<tr data-key="${esc(k)}"><td class="item">${esc(item)}</td><td><div class="status-group">${['good','watch','bad','na'].map(x=>`<button type="button" class="status ${x} ${s===x?'selected':''}" data-status="${x}" title="${x}"></button>`).join('')}</div></td><td><input class="measure" data-measure="${esc(k)}" placeholder="value / unit" value="${esc(state.measures[k]||'')}"></td><td class="note"><input data-note="${esc(k)}" placeholder="Finding, location, cause, evidence…" value="${esc(state.notes[k]||'')}"></td></tr>`}
+
+function renderDamage(){return `<section class="card section" id="damage"><div class="section-title"><div><h2>Damage and condition map</h2><p>Select a marker type, then click the vehicle. Each marker is saved with coordinates, severity and notes.</p></div><button class="btn ghost no-print" id="clearDamage">Clear markers</button></div>
+<div class="damage-wrap"><div class="vehicle-map" id="vehicleMap">
+<svg viewBox="0 0 300 620" aria-label="Generic top view vehicle diagram"><g fill="#fff" stroke="#64748b" stroke-width="4"><path d="M87 36 Q150 5 213 36 L239 110 L250 480 Q247 553 205 590 L95 590 Q53 553 50 480 L61 110 Z"/><rect x="78" y="120" width="144" height="120" rx="32" fill="#e7eef7"/><rect x="76" y="360" width="148" height="118" rx="28" fill="#e7eef7"/><path d="M70 275 Q150 245 230 275 L230 330 Q150 350 70 330 Z" fill="#f8fafc"/><rect x="23" y="135" width="31" height="105" rx="13" fill="#334155"/><rect x="246" y="135" width="31" height="105" rx="13" fill="#334155"/><rect x="23" y="380" width="31" height="105" rx="13" fill="#334155"/><rect x="246" y="380" width="31" height="105" rx="13" fill="#334155"/></g><g fill="#64748b" font-size="13" text-anchor="middle"><text x="150" y="25">FRONT</text><text x="150" y="610">REAR</text></g></svg>
+</div><div><div class="grid" style="display:grid;grid-template-columns:1fr;gap:9px"><div class="field w12"><label>Marker type</label><select id="markerType"><option value="minor">Minor / cosmetic</option><option value="major">Major / safety or structural</option><option value="note">Information / protection</option></select></div><div class="field w12"><label>Damage category</label><select id="damageCategory"><option>Scratch</option><option>Dent / ding</option><option>Chip</option><option>Crack</option><option>Rust / corrosion</option><option>Stain / contamination</option><option>Missing / loose part</option><option>Previous repair</option><option>Do-not-touch area</option><option>Other</option></select></div><div class="field w12"><label>Marker note</label><input id="damageNote" placeholder="e.g., 8 cm scratch through clear coat"></div></div><h4>Recorded markers</h4><div class="damage-list" id="damageList"></div></div></div></section>`}
+
+function renderMeasurements(){return `<section class="card section" id="measurements"><div class="section-title"><div><h2>Objective measurements</h2><p>Measurements preserve value and enable future trend analysis.</p></div></div>
+<div class="metric-grid">
+<div class="metric"><h4>Tires</h4><div class="corner-grid">${['LF','RF','LR','RR'].map(c=>`<div class="corner"><strong>${c}</strong><div class="compact"><input data-metric="tire.${c}.tread" placeholder="tread mm"><input data-metric="tire.${c}.psi" placeholder="PSI"></div><input data-metric="tire.${c}.dot" placeholder="DOT / date code" style="width:100%;margin-top:7px;border:1px solid #cbd5e1;border-radius:8px;padding:7px"></div>`).join('')}</div></div>
+<div class="metric"><h4>Brake friction material</h4><div class="corner-grid">${['LF','RF','LR','RR'].map(c=>`<div class="corner"><strong>${c}</strong><div class="compact"><input data-metric="brake.${c}.pad" placeholder="pad mm"><input data-metric="brake.${c}.rotor" placeholder="rotor mm"></div></div>`).join('')}</div></div>
+<div class="metric"><h4>Battery / charging</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Resting voltage</label><input data-metric="battery.resting" placeholder="12.6 V"></div><div class="field w12"><label>Charging voltage</label><input data-metric="battery.charging" placeholder="14.2 V"></div><div class="field w12"><label>Rated CCA</label><input data-metric="battery.ratedCca"></div><div class="field w12"><label>Measured CCA</label><input data-metric="battery.measuredCca"></div></div></div>
+<div class="metric"><h4>Diagnostic scan</h4><div class="grid" style="grid-template-columns:1fr"><div class="field w12"><label>OBD scan result</label><select data-metric="diagnostics.result"><option>Not scanned</option><option>No codes</option><option>Stored / history codes</option><option>Pending codes</option><option>Active fault codes</option><option>Communication unavailable</option></select></div><div class="field w12"><label>DTCs / scan summary</label><textarea data-metric="diagnostics.codes" placeholder="P-code, module, status and freeze-frame summary"></textarea></div></div></div>
+</div></section>`}
+
+const photoLabels=['Front 3/4','Rear 3/4','Driver side','Passenger side','Interior / dash','Odometer','VIN / chassis','Engine bay','Underbody','Damage close-up','Repair evidence','Receipt / part label'];
+function renderPhotos(){return `<section class="card section" id="photos"><div class="section-title"><div><h2>Evidence photos</h2><p>Require overview, VIN, odometer and close-up evidence for critical findings.</p></div><span class="helper">JPEG/PNG preview in this prototype</span></div><div class="photo-grid">${photoLabels.map((l,i)=>`<label class="photo-slot" data-photo-slot="${i}">${state.photos[i]?`<img src="${state.photos[i]}" alt="${esc(l)}">`:''}<span>${esc(l)}<br><small>Tap to add</small></span><input type="file" accept="image/*" data-photo="${i}"></label>`).join('')}</div></section>`}
+
+function renderRecommendations(){return `<section class="card section" id="recommendations"><div class="section-title"><div><h2>Findings, recommendations and authorization</h2><p>Separate observed condition, recommended action, estimate status and customer authorization.</p></div></div>
+<div class="grid">
+<div class="field w12"><label>Executive summary</label><textarea data-path="executiveSummary" placeholder="Overall condition, major findings, limitations and roadworthiness statement">${esc(state.executiveSummary||'')}</textarea></div>
+<div class="field w6"><label>Immediate / safety-critical actions</label><textarea data-path="immediateActions" placeholder="Do not drive, tow recommended, repair before sale, etc.">${esc(state.immediateActions||'')}</textarea></div>
+<div class="field w6"><label>Maintenance / monitor actions</label><textarea data-path="maintenanceActions" placeholder="Due soon, reinspect interval, cosmetic options, etc.">${esc(state.maintenanceActions||'')}</textarea></div>
+<div class="field w6"><label>Inspection limitations</label><textarea data-path="limitations" placeholder="No disassembly, inaccessible areas, road test not permitted, wet vehicle, etc.">${esc(state.limitations||'')}</textarea></div>
+<div class="field w6"><label>Customer authorization / decision</label><select data-path="authorization"><option>Pending</option><option>Authorized — all recommended work</option><option>Authorized — selected work only</option><option>Declined — recorded</option><option>Information only</option></select></div>
+</div>
+<div class="sig-wrap" style="margin-top:14px"><div class="signature"><strong>Inspector signature</strong><canvas id="sigInspector" width="600" height="180"></canvas><div class="sig-actions"><input data-path="inspector.signedName" placeholder="Printed name" value="${esc(state.inspector.signedName||'')}"><button class="btn ghost clearSig" data-canvas="sigInspector">Clear</button></div></div><div class="signature"><strong>Customer / owner acknowledgement</strong><canvas id="sigCustomer" width="600" height="180"></canvas><div class="sig-actions"><input data-path="customerSignedName" placeholder="Printed name" value="${esc(state.customerSignedName||'')}"><button class="btn ghost clearSig" data-canvas="sigCustomer">Clear</button></div></div></div>
+<p class="helper" style="margin-top:12px">Acknowledgement confirms receipt of the condition report; it does not automatically authorize repairs unless the authorization field states otherwise.</p>
+</section>`}
+
+function setPath(path,value){const parts=path.split('.');let o=state;parts.forEach((p,i)=>{if(i===parts.length-1)o[p]=value;else o=o[p]||(o[p]={})})}
+function getPath(obj,path){return path.split('.').reduce((o,p)=>o?.[p],obj)}
+function bind(){
+ document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{state.template=b.dataset.template;state.statuses={};state.measures={};state.notes={};render()});
+ document.querySelectorAll('[data-path]').forEach(el=>{if(!el.value && getPath(state,el.dataset.path))el.value=getPath(state,el.dataset.path);el.oninput=()=>{setPath(el.dataset.path,el.value);updateSummary()}});
+ document.querySelectorAll('tr[data-key]').forEach(row=>row.querySelectorAll('[data-status]').forEach(btn=>btn.onclick=()=>{state.statuses[row.dataset.key]=btn.dataset.status;row.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('selected',x===btn));updateSummary()}));
+ document.querySelectorAll('[data-measure]').forEach(el=>el.oninput=()=>{state.measures[el.dataset.measure]=el.value;updateSummary()});
+ document.querySelectorAll('[data-note]').forEach(el=>el.oninput=()=>state.notes[el.dataset.note]=el.value);
+ document.querySelectorAll('[data-metric]').forEach(el=>{el.value=getPath(state.measures,el.dataset.metric)||'';el.oninput=()=>setPath(state.measures,el.dataset.metric,el.value)});
+ document.getElementById('vehicleMap').onclick=e=>{if(e.target.closest('.damage-marker'))return;const r=e.currentTarget.getBoundingClientRect();const x=((e.clientX-r.left)/r.width*100).toFixed(2),y=((e.clientY-r.top)/r.height*100).toFixed(2);state.damage.push({id:crypto.randomUUID?.()||String(Date.now()),x,y,type:document.getElementById('markerType').value,category:document.getElementById('damageCategory').value,note:document.getElementById('damageNote').value});document.getElementById('damageNote').value='';renderDamageMarkers();updateSummary()};
+ document.getElementById('clearDamage').onclick=()=>{state.damage=[];renderDamageMarkers();updateSummary()};
+ document.querySelectorAll('[data-photo]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{state.photos[inp.dataset.photo]=rd.result;render();};rd.readAsDataURL(f)});
+ document.getElementById('saveDraft').onclick=saveDraft;document.getElementById('exportJson').onclick=exportJson;document.getElementById('finalize').onclick=finalize;
+ document.getElementById('decodeVin').onclick=()=>toast('VIN decoder hook: connect this button to your VIN/chassis decoding service.');
+ document.querySelectorAll('.clearSig').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.canvas);c.getContext('2d').clearRect(0,0,c.width,c.height);state.signatures[b.dataset.canvas]=null});
+ setupSignature('sigInspector');setupSignature('sigCustomer');renderDamageMarkers();
+}
+function renderDamageMarkers(){const map=document.getElementById('vehicleMap'),list=document.getElementById('damageList');map.querySelectorAll('.damage-marker').forEach(m=>m.remove());state.damage.forEach((d,i)=>{const m=document.createElement('button');m.className='damage-marker marker-'+d.type;m.style.left=d.x+'%';m.style.top=d.y+'%';m.textContent=i+1;m.title=d.category+': '+d.note;m.onclick=e=>{e.stopPropagation();state.damage=state.damage.filter(x=>x.id!==d.id);renderDamageMarkers();updateSummary()};map.appendChild(m)});list.innerHTML=state.damage.length?state.damage.map((d,i)=>`<div class="damage-entry"><strong>#${i+1} ${esc(d.category)}</strong><small>${esc(d.type)} · x ${d.x}% / y ${d.y}%</small><div>${esc(d.note||'No note')}</div></div>`).join(''):'<p class="helper">No damage markers recorded.</p>'}
+function setupSignature(id){const c=document.getElementById(id),ctx=c.getContext('2d');ctx.lineWidth=3;ctx.lineCap='round';let down=false;const pos=e=>{const r=c.getBoundingClientRect(),p=e.touches?.[0]||e;return{x:(p.clientX-r.left)*c.width/r.width,y:(p.clientY-r.top)*c.height/r.height}};const start=e=>{down=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault()};const move=e=>{if(!down)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()};const end=()=>{if(down){down=false;state.signatures[id]=c.toDataURL()}};c.onpointerdown=start;c.onpointermove=move;c.onpointerup=end;c.onpointerleave=end;c.ontouchstart=start;c.ontouchmove=move;c.ontouchend=end;if(state.signatures[id]){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=state.signatures[id]}}
+function counts(){const vals=Object.values(state.statuses);return{checked:vals.length,good:vals.filter(x=>x==='good').length,watch:vals.filter(x=>x==='watch').length,bad:vals.filter(x=>x==='bad').length,na:vals.filter(x=>x==='na').length,total:templates[state.template].sections.reduce((n,s)=>n+s[1].length,0)}}
+function updateSummary(){const c=counts();const assessed=Math.max(0,c.checked-c.na);const raw=assessed?Math.round((c.good*100+c.watch*60+c.bad*10)/assessed):null;document.getElementById('scoreValue').textContent=raw??'—';document.getElementById('countChecked').textContent=c.checked+'/'+c.total;document.getElementById('countGood').textContent=c.good;document.getElementById('countWatch').textContent=c.watch;document.getElementById('countBad').textContent=c.bad;document.getElementById('countPhotos').textContent=Object.keys(state.photos).length;document.getElementById('countDamage').textContent=state.damage.length;const complete=Math.round((c.checked/c.total)*85 + (state.vehicle.vin?5:0)+(state.vehicle.odometer?3:0)+(state.inspector.name?3:0)+(Object.keys(state.photos).length?4:0));document.getElementById('progressFill').style.width=Math.min(100,complete)+'%';document.getElementById('progressText').textContent=Math.min(100,complete)+'%';const b=document.getElementById('safetyBadge');if(!assessed)b.textContent='Not assessed';else if(c.bad)b.textContent='Immediate action present';else if(c.watch)b.textContent='Service / monitor';else b.textContent='No urgent finding';document.querySelectorAll('[id^="badge-sec-"]').forEach((el,i)=>{const sec=templates[state.template].sections[i];el.textContent=sec[1].filter(item=>state.statuses[key(sec[0],item)]).length+'/'+sec[1].length})}
+function validate(){const errors=[];if(!state.vehicle.vin)errors.push('VIN / chassis number');if(!state.vehicle.odometer)errors.push('odometer');if(!state.inspector.name)errors.push('inspector name');if(counts().checked<Math.ceil(counts().total*.8))errors.push('at least 80% of checkpoints assessed');return errors}
+function saveDraft(){localStorage.setItem('inspection365Draft',JSON.stringify(state));toast('Draft saved in this browser.')}
+function exportJson(){const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(state.vehicle.vin||'vehicle')+'-'+state.template+'-inspection.json';a.click();URL.revokeObjectURL(a.href)}
+function finalize(){const errors=validate();if(errors.length){toast('Cannot finalize: '+errors.join(', '));return}state.finalized=true;state.finalizedAt=new Date().toISOString();state.reportId='365-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,8).toUpperCase();saveDraft();toast('Inspection finalized. Production should now lock the report and create a VIN history event.');render()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),3200)}
+try{const d=JSON.parse(localStorage.getItem('inspection365Draft'));if(d&&confirm('A local 365 inspection draft exists. Restore it?'))state=d}catch{}
+render();
+</script>
+</body>
+</html>

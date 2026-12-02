@@ -103,6 +103,8 @@ const PageLoader = () => {
 
 // Core Pages
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
+const InspectionFormLibrary = lazy(() => import('@/pages/InspectionFormLibrary'));
+const InspectionFormPrototype = lazy(() => import('@/pages/InspectionFormPrototype'));
 const ModuleHub = lazy(() => import('@/pages/ModuleHub'));
 const Shopping = lazy(() => import('@/pages/Shopping'));
 const ProductDetail = lazy(() => import('@/pages/ProductDetail'));
@@ -450,6 +452,8 @@ function App() {
                   <Route path="/module-hub" element={<ModuleHub />} />
                   <Route path="/dashboard" element={<Navigate to="/module-hub" replace />} />
                   <Route path="/repair-shop-dashboard" element={<Dashboard />} />
+                  <Route path="/inspection-forms" element={<InspectionFormLibrary />} />
+                  <Route path="/inspection-forms/:slug" element={<InspectionFormPrototype />} />
                   {/* Automotive Module */}
                   <Route path="/automotive" element={<AutomotiveDashboard />} />
                   <Route path="/automotive/vehicle-history" element={<AutomotiveVehicleHistory />} />

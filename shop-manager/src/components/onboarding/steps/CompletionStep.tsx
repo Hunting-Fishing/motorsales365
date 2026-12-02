@@ -21,7 +21,7 @@ export function CompletionStep({ onComplete, isCompleting, isCompleted }: Comple
         </CardHeader>
         <CardContent className="text-center">
           <p className="text-muted-foreground mb-6">
-            Your All Business 365 account has been successfully configured.
+            Your 365 Motor Sales account has been successfully configured.
           </p>
         </CardContent>
       </Card>
@@ -42,7 +42,7 @@ export function CompletionStep({ onComplete, isCompleting, isCompleted }: Comple
         ) : (
           <>
             <p className="text-muted-foreground">
-              You're all set! Click the button below to complete your All Business 365 setup.
+              You're all set! Click the button below to complete your 365 Motor Sales setup.
             </p>
             <Button onClick={onComplete} size="lg">
               Complete Setup

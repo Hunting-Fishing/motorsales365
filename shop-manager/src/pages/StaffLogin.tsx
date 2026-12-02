@@ -208,7 +208,7 @@ export default function StaffLogin() {
               <div className="p-2 bg-white/20 rounded-xl backdrop-blur group-hover:bg-white/30 transition-colors">
                 <Wrench className="h-6 w-6" />
               </div>
-              <span className="text-2xl font-bold">All Business 365</span>
+              <span className="text-2xl font-bold">365 Motor Sales</span>
             </Link>
           </div>
           
@@ -273,7 +273,7 @@ export default function StaffLogin() {
         <div className="lg:hidden p-4 border-b bg-muted/30">
           <Link to="/" className="inline-flex items-center gap-2 text-foreground">
             <Wrench className="h-5 w-5 text-primary" />
-            <span className="font-bold">All Business 365</span>
+            <span className="font-bold">365 Motor Sales</span>
           </Link>
         </div>
         
@@ -432,7 +432,7 @@ export default function StaffLogin() {
         
         {/* Bottom Footer */}
         <div className="p-4 border-t text-center text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} All Business 365. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} 365 Motor Sales. All rights reserved.</p>
         </div>
       </div>
     </div>

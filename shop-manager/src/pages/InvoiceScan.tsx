@@ -11,7 +11,7 @@ export default function InvoiceScan() {
   return (
     <>
       <Helmet>
-        <title>Scan Invoice | All Business 365</title>
+        <title>Scan Invoice | 365 Motor Sales</title>
       </Helmet>
 
       <div className="space-y-6">

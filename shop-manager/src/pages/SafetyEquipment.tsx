@@ -56,7 +56,7 @@ export default function SafetyEquipment() {
   return (
     <>
       <Helmet>
-        <title>Safety Equipment | All Business 365</title>
+        <title>Safety Equipment | 365 Motor Sales</title>
         <meta name="description" content="Manage safety equipment including fire extinguishers, first aid kits, emergency equipment, and life-saving devices." />
       </Helmet>
       

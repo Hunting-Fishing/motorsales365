@@ -1,0 +1,38 @@
+{
+  "CONDITIONAL_LOGIC_MATRIX.md": {
+    "bytes": 2963,
+    "sha256": "83a72a7ba162799c150624acbc60c272532962587d321155d6a9fee726094831"
+  },
+  "DETAILING_ACCEPTANCE_TESTS.md": {
+    "bytes": 4040,
+    "sha256": "76dec2e00a5a342cc5d716c67936accf16c97eba36abe71fbfd1491d0364d716"
+  },
+  "LOVABLE_DETAILING_BUILD_PROMPT.md": {
+    "bytes": 5930,
+    "sha256": "431c7f7527e649f9b192b44bf1c4db3de0f7b2f11d8bcca40f324761d8074e9b"
+  },
+  "README.md": {
+    "bytes": 1602,
+    "sha256": "4c8d20f60b96b5fee75bd82381d7f8aa20094ff1fb5b4b8ef16d99c07f18c510"
+  },
+  "detailing-template-config.json": {
+    "bytes": 48365,
+    "sha256": "6cf2d138c13d80e6ee87cde236e20a2847d18bb65f97a8d9c81395e78233c4e9"
+  },
+  "pre-detail-car-wash-form.html": {
+    "bytes": 86714,
+    "sha256": "17f611a3b5d2af45f21d4f527537d8150dbb6511f3bf5bf2b757c8b3a2045776"
+  },
+  "sample-detailing-report.json": {
+    "bytes": 894,
+    "sha256": "7f46e3543f6f0fae6832772256a0f381e1014163b1a6cf7fc6c5b37aabe42f12"
+  },
+  "supabase-detailing-extension.sql": {
+    "bytes": 12489,
+    "sha256": "a75175edf38915a35e07f5ca52ad8c540d5f2235de06c898f7805cb268eed875"
+  },
+  "supabase-inspections-core.sql": {
+    "bytes": 12281,
+    "sha256": "af8f69c3eb39fb5ef3b35acbb3bc8ab1e66664c382fbede1bd0b6cb74be4f170"
+  }
+}

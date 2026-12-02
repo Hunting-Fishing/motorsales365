@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "statusModel": {
+    "good": {"label": "Checked / Acceptable", "score": 100, "colorToken": "green"},
+    "watch": {"label": "Service Soon / Monitor", "score": 60, "colorToken": "amber"},
+    "bad": {"label": "Immediate / Unsafe", "score": 10, "colorToken": "red"},
+    "na": {"label": "Not Applicable / Not Inspected", "score": null, "colorToken": "gray"}
+  },
+  "requiredEvidenceRules": [
+    {"condition": "status=bad", "requires": ["technician_note", "photo"], "minimumPhotos": 1},
+    {"condition": "structural_or_safety_item AND status in [watch,bad]", "requires": ["technician_note", "photo", "recommendation"]},
+    {"condition": "tire_item", "requires": ["tread_depth", "psi"]},
+    {"condition": "brake_item", "requires": ["friction_material_mm"]},
+    {"condition": "battery_test_performed", "requires": ["resting_voltage", "charging_voltage", "rated_cca", "measured_cca"]}
+  ],
+  "reportTypes": [
+    {"code": "PRE_LISTING", "name": "Pre-Listing / Pre-Purchase Inspection", "publisher": ["verified_shop", "independent_shop", "mechanic"], "publicSummaryEligible": true},
+    {"code": "PRE_SERVICE", "name": "Pre-Service / Work Order Inspection", "publisher": ["verified_shop", "independent_shop", "mechanic"], "publicSummaryEligible": false},
+    {"code": "PRE_DETAIL", "name": "Pre-Detail Condition Report", "publisher": ["detail_shop", "mechanic"], "publicSummaryEligible": false},
+    {"code": "POST_REPAIR", "name": "Post-Repair Verification", "publisher": ["verified_shop", "independent_shop", "mechanic", "system"], "publicSummaryEligible": true},
+    {"code": "OWNER_UPDATE", "name": "Owner Maintenance / Ride Update", "publisher": ["owner"], "publicSummaryEligible": false}
+  ],
+  "verificationLevels": [
+    {"code": "SYSTEM_GENERATED", "label": "Generated from a completed work order"},
+    {"code": "OWNER_REPORTED", "label": "Owner reported; receipt or media may be attached"},
+    {"code": "SHOP_REPORTED", "label": "Submitted by a shop account"},
+    {"code": "365_VERIFIED", "label": "Identity and business verification completed"}
+  ],
+  "immutability": {
+    "finalizedReportsEditable": false,
+    "correctionMethod": "append_correction_event",
+    "retainOriginal": true,
+    "hashFinalReport": true
+  }
+}

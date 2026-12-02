@@ -1,0 +1,1739 @@
+{
+  "templateCode": "DETAIL_PRECHECK_365",
+  "version": 1,
+  "name": "365 Pre-Detail / Car Wash Digital Check-In",
+  "reportType": "PRE_DETAIL",
+  "statusOptions": [
+    {
+      "code": "CLEAR",
+      "label": "Clear",
+      "color": "#18864b",
+      "score": 100
+    },
+    {
+      "code": "EXISTING",
+      "label": "Existing condition",
+      "color": "#d99a00",
+      "score": 70
+    },
+    {
+      "code": "LIMIT",
+      "label": "Service limitation",
+      "color": "#ef7d00",
+      "score": 35
+    },
+    {
+      "code": "STOP",
+      "label": "Stop / manager review",
+      "color": "#cf2d2d",
+      "score": 0
+    },
+    {
+      "code": "NA",
+      "label": "N/A",
+      "color": "#7b8794",
+      "score": null
+    }
+  ],
+  "services": [
+    {
+      "code": "express_exterior",
+      "name": "Express Exterior Wash",
+      "description": "Pre-rinse, safe wash, rinse and dry.",
+      "defaultPrice": 450
+    },
+    {
+      "code": "premium_handwash",
+      "name": "Premium Hand Wash",
+      "description": "Two-bucket/contact-safe wash, wheels and finish-safe drying.",
+      "defaultPrice": 900
+    },
+    {
+      "code": "interior_refresh",
+      "name": "Interior Refresh",
+      "description": "Vacuum, wipe-down, glass and light spot cleaning.",
+      "defaultPrice": 1200
+    },
+    {
+      "code": "full_detail",
+      "name": "Full Interior + Exterior Detail",
+      "description": "Comprehensive decontamination and interior restoration workflow.",
+      "defaultPrice": 4500
+    },
+    {
+      "code": "decontamination",
+      "name": "Exterior Decontamination",
+      "description": "Tar, iron, sap, mineral and bonded contamination treatment.",
+      "defaultPrice": 1800
+    },
+    {
+      "code": "paint_correction",
+      "name": "Paint Correction",
+      "description": "Measured machine polishing after finish-risk assessment.",
+      "defaultPrice": 6500
+    },
+    {
+      "code": "ceramic_service",
+      "name": "Ceramic Coating Prep / Application",
+      "description": "Panel preparation, coating inspection and controlled application.",
+      "defaultPrice": 12000
+    },
+    {
+      "code": "engine_bay",
+      "name": "Engine Bay Detail",
+      "description": "Low-moisture or controlled cleaning with sensitive-component protection.",
+      "defaultPrice": 1800
+    },
+    {
+      "code": "underbody",
+      "name": "Underbody / Wheel-Well Cleaning",
+      "description": "Clearance, leak and component-risk inspection before cleaning.",
+      "defaultPrice": 1600
+    },
+    {
+      "code": "headlight_restoration",
+      "name": "Headlight Restoration",
+      "description": "Lens condition recording, sanding/polishing and UV protection.",
+      "defaultPrice": 1800
+    },
+    {
+      "code": "odor_treatment",
+      "name": "Odor Treatment",
+      "description": "Source assessment before deodorizing or ozone-compatible treatment.",
+      "defaultPrice": 2000
+    },
+    {
+      "code": "pet_hair",
+      "name": "Pet Hair Removal",
+      "description": "Severity-based interior extraction and hair removal.",
+      "defaultPrice": 1600
+    },
+    {
+      "code": "biohazard",
+      "name": "Biohazard / Severe Contamination",
+      "description": "Manager-reviewed PPE, isolation and specialist handling workflow.",
+      "defaultPrice": 5000
+    },
+    {
+      "code": "fleet_wash",
+      "name": "Fleet / Commercial Wash",
+      "description": "Standardized condition capture for repeated commercial service.",
+      "defaultPrice": 700
+    },
+    {
+      "code": "custom",
+      "name": "Custom Service",
+      "description": "Shop-defined scope with written limitations and authorization.",
+      "defaultPrice": 0
+    }
+  ],
+  "modules": [
+    {
+      "code": "exterior_condition",
+      "title": "Exterior Body & Paint \u2014 Pre-Existing Condition",
+      "always": true,
+      "description": "Record visible condition before water, chemicals, tools or contact media touch the vehicle.",
+      "items": [
+        {
+          "code": "paint_overall",
+          "label": "Overall paint/finish condition",
+          "required": true
+        },
+        {
+          "code": "scratches",
+          "label": "Scratches / scuffs / wash marring",
+          "required": true
+        },
+        {
+          "code": "dents_dings",
+          "label": "Dents / dings / creases",
+          "required": true
+        },
+        {
+          "code": "stone_chips",
+          "label": "Stone chips / edge chips",
+          "required": true
+        },
+        {
+          "code": "clearcoat",
+          "label": "Clear-coat failure / peeling / checking",
+          "required": true
+        },
+        {
+          "code": "oxidation",
+          "label": "Oxidation / fading / chalking",
+          "required": true
+        },
+        {
+          "code": "rust_corrosion",
+          "label": "Rust / corrosion / bubbling",
+          "required": true
+        },
+        {
+          "code": "previous_repairs",
+          "label": "Visible repaint / body repair / mismatched finish",
+          "required": true
+        },
+        {
+          "code": "front_bumper",
+          "label": "Front bumper / splitter / lower lip",
+          "required": true
+        },
+        {
+          "code": "rear_bumper",
+          "label": "Rear bumper / diffuser",
+          "required": true
+        },
+        {
+          "code": "hood",
+          "label": "Hood / bonnet",
+          "required": true
+        },
+        {
+          "code": "roof",
+          "label": "Roof / roof rails / antenna",
+          "required": true
+        },
+        {
+          "code": "trunk_tailgate",
+          "label": "Trunk, hatch or tailgate",
+          "required": true
+        },
+        {
+          "code": "doors_quarters",
+          "label": "Doors / fenders / quarter panels",
+          "required": true
+        },
+        {
+          "code": "grille_badges",
+          "label": "Grille / emblems / badges",
+          "required": true
+        },
+        {
+          "code": "handles_caps",
+          "label": "Door handles / mirror caps",
+          "required": true
+        },
+        {
+          "code": "trim_mouldings",
+          "label": "Exterior plastic, chrome and rubber trim",
+          "required": true
+        },
+        {
+          "code": "weatherseals",
+          "label": "Door, window and body weather seals",
+          "required": true
+        },
+        {
+          "code": "fuel_charge_door",
+          "label": "Fuel or charge-port door",
+          "required": true
+        },
+        {
+          "code": "plates_frames",
+          "label": "License plates / plate frames",
+          "required": true
+        },
+        {
+          "code": "decals_graphics",
+          "label": "Decals / graphics / pinstripes",
+          "required": true
+        },
+        {
+          "code": "water_leak_evidence",
+          "label": "Evidence of prior water ingress",
+          "required": true,
+          "safetyCritical": true
+        }
+      ]
+    },
+    {
+      "code": "glass_lighting_sensors",
+      "title": "Glass, Lighting, Cameras & Sensors",
+      "always": true,
+      "description": "Protect the shop from disputes involving chips, tint, lighting, cameras and driver-assistance hardware.",
+      "items": [
+        {
+          "code": "windshield",
+          "label": "Windshield chips / cracks / pitting",
+          "required": true
+        },
+        {
+          "code": "side_rear_glass",
+          "label": "Side and rear glass condition",
+          "required": true
+        },
+        {
+          "code": "glass_scratches",
+          "label": "Glass scratches / mineral etching",
+          "required": true
+        },
+        {
+          "code": "window_tint",
+          "label": "Tint bubbles / peeling / scratches / discoloration",
+          "required": true
+        },
+        {
+          "code": "headlights",
+          "label": "Headlamp lenses / moisture / haze",
+          "required": true
+        },
+        {
+          "code": "taillights",
+          "label": "Tail lamps / moisture / damage",
+          "required": true
+        },
+        {
+          "code": "fog_aux_lights",
+          "label": "Fog and auxiliary lights",
+          "required": true
+        },
+        {
+          "code": "signals_markers",
+          "label": "Signals / side markers / reflectors",
+          "required": true
+        },
+        {
+          "code": "mirrors_cameras",
+          "label": "Mirrors and mirror-mounted cameras",
+          "required": true
+        },
+        {
+          "code": "front_camera_radar",
+          "label": "Forward camera / radar cover / sensor area",
+          "required": true
+        },
+        {
+          "code": "parking_sensors",
+          "label": "Parking sensors / ultrasonic covers",
+          "required": true
+        },
+        {
+          "code": "reverse_camera",
+          "label": "Reverse camera lens / housing",
+          "required": true
+        },
+        {
+          "code": "wiper_arms_blades",
+          "label": "Wiper arms / blades / caps",
+          "required": true
+        },
+        {
+          "code": "washer_nozzles",
+          "label": "Washer nozzles and visible hoses",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "wheels_tires_lower",
+      "title": "Wheels, Tires, Brakes & Lower Areas",
+      "always": true,
+      "description": "Capture curb rash, special finishes, low-profile tire risks, leaks and underbody clearance.",
+      "items": [
+        {
+          "code": "wheel_finish",
+          "label": "Wheel finish / coating / polished surfaces",
+          "required": true
+        },
+        {
+          "code": "curb_rash",
+          "label": "Curb rash / gouges / bent rim evidence",
+          "required": true
+        },
+        {
+          "code": "wheel_caps_covers",
+          "label": "Center caps / wheel covers / trim rings",
+          "required": true
+        },
+        {
+          "code": "tire_sidewalls",
+          "label": "Tire sidewalls / cuts / bulges",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "tire_tread",
+          "label": "Visible tire tread condition",
+          "required": true,
+          "measurement": "mm"
+        },
+        {
+          "code": "valve_stems",
+          "label": "Valve stems / TPMS caps",
+          "required": true
+        },
+        {
+          "code": "lug_nuts",
+          "label": "Lug nuts / locks / missing caps",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "brake_dust",
+          "label": "Brake-dust severity / bonded deposits",
+          "required": true
+        },
+        {
+          "code": "calipers_rotors",
+          "label": "Visible calipers / rotors / drums",
+          "required": true
+        },
+        {
+          "code": "wheel_well_liners",
+          "label": "Wheel-well liners / clips / guards",
+          "required": true
+        },
+        {
+          "code": "mud_flaps_steps",
+          "label": "Mud flaps / running boards / side steps",
+          "required": true
+        },
+        {
+          "code": "visible_fluid_leaks",
+          "label": "Visible oil, coolant, fuel or hydraulic leaks",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "ground_clearance",
+          "label": "Ground clearance / lowered suspension risk",
+          "required": true,
+          "measurement": "mm",
+          "safetyCritical": true
+        },
+        {
+          "code": "tow_hitch",
+          "label": "Tow hitch / wiring socket / accessories",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "operational_check",
+      "title": "Check-In Functional Verification",
+      "always": true,
+      "description": "A brief non-diagnostic function check before moving, washing or detailing the vehicle.",
+      "items": [
+        {
+          "code": "warning_lights",
+          "label": "Dashboard warning lights present",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "engine_start",
+          "label": "Vehicle starts / powers on normally",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "gear_selection",
+          "label": "Gear selector / park engagement",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "parking_brake",
+          "label": "Parking brake indication / operation",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "power_windows",
+          "label": "Power windows operation",
+          "required": true
+        },
+        {
+          "code": "door_locks",
+          "label": "Door lock operation",
+          "required": true
+        },
+        {
+          "code": "power_mirrors",
+          "label": "Power mirror operation",
+          "required": true
+        },
+        {
+          "code": "power_seats",
+          "label": "Power seat movement",
+          "required": true
+        },
+        {
+          "code": "sunroof_operation",
+          "label": "Sunroof / moonroof operation",
+          "required": true
+        },
+        {
+          "code": "trunk_hatch_operation",
+          "label": "Trunk / hatch / tailgate operation",
+          "required": true
+        },
+        {
+          "code": "wipers_washers",
+          "label": "Wipers and washers",
+          "required": true
+        },
+        {
+          "code": "horn",
+          "label": "Horn",
+          "required": true
+        },
+        {
+          "code": "camera_display",
+          "label": "Camera / parking display functionality",
+          "required": true
+        },
+        {
+          "code": "parking_sensor_alert",
+          "label": "Parking sensor alert status",
+          "required": true
+        },
+        {
+          "code": "audio_screen",
+          "label": "Infotainment screen / visible damage",
+          "required": true
+        },
+        {
+          "code": "hvac_basic",
+          "label": "HVAC fan basic operation",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "contamination",
+      "title": "Contamination & Soil Assessment",
+      "always": true,
+      "description": "Determine chemical choice, labor, PPE, surcharge and whether work must stop for specialist review.",
+      "items": [
+        {
+          "code": "loose_soil",
+          "label": "Loose dust / ordinary road film",
+          "required": true
+        },
+        {
+          "code": "heavy_mud",
+          "label": "Heavy mud / clay / agricultural soil",
+          "required": true
+        },
+        {
+          "code": "insects",
+          "label": "Insect residue",
+          "required": true
+        },
+        {
+          "code": "bird_droppings",
+          "label": "Bird droppings / etching risk",
+          "required": true
+        },
+        {
+          "code": "tree_sap",
+          "label": "Tree sap / resin",
+          "required": true
+        },
+        {
+          "code": "road_tar",
+          "label": "Road tar / asphalt",
+          "required": true
+        },
+        {
+          "code": "iron_fallout",
+          "label": "Industrial fallout / rail dust / iron",
+          "required": true
+        },
+        {
+          "code": "hard_water",
+          "label": "Hard-water spots / mineral deposits",
+          "required": true
+        },
+        {
+          "code": "overspray",
+          "label": "Paint, concrete or construction overspray",
+          "required": true
+        },
+        {
+          "code": "adhesive_residue",
+          "label": "Adhesive / tape / sticker residue",
+          "required": true
+        },
+        {
+          "code": "grease_oil",
+          "label": "Grease / oil contamination",
+          "required": true
+        },
+        {
+          "code": "salt_coastal",
+          "label": "Road salt / coastal salt deposits",
+          "required": true
+        },
+        {
+          "code": "pet_hair_soil",
+          "label": "Pet hair / animal soil",
+          "required": true
+        },
+        {
+          "code": "mold_mildew",
+          "label": "Mold / mildew / suspected spores",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bodily_fluids",
+          "label": "Blood, vomit, urine, feces or bodily-fluid contamination",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "sharps_hazard",
+          "label": "Needles, glass shards or sharps risk",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "chemical_unknown",
+          "label": "Unknown chemical or powder contamination",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "pest_evidence",
+          "label": "Insect, rodent or pest evidence",
+          "required": true,
+          "safetyCritical": true
+        }
+      ]
+    },
+    {
+      "code": "accessories_personal_property",
+      "title": "Accessories, Loose Items & Custody",
+      "always": true,
+      "description": "Document accessories, removables, keys and customer property before service.",
+      "items": [
+        {
+          "code": "roof_rack_box",
+          "label": "Roof rack / cargo box / crossbars",
+          "required": true
+        },
+        {
+          "code": "spoilers_bodykit",
+          "label": "Spoilers / body kit / splitters",
+          "required": true
+        },
+        {
+          "code": "antennas_flags",
+          "label": "Antennas / flags / removable ornaments",
+          "required": true
+        },
+        {
+          "code": "aftermarket_lighting",
+          "label": "Aftermarket lights / exposed wiring",
+          "required": true
+        },
+        {
+          "code": "dashcams_devices",
+          "label": "Dashcam / GPS / toll devices",
+          "required": true
+        },
+        {
+          "code": "phone_mounts",
+          "label": "Phone mounts / adhesive accessories",
+          "required": true
+        },
+        {
+          "code": "child_seat",
+          "label": "Child seat / booster seat",
+          "required": true
+        },
+        {
+          "code": "seat_covers",
+          "label": "Seat covers / steering wheel cover",
+          "required": true
+        },
+        {
+          "code": "floor_mats",
+          "label": "Floor mats \u2014 count and condition",
+          "required": true,
+          "measurement": "count"
+        },
+        {
+          "code": "cargo_items",
+          "label": "Cargo / trunk / bed contents",
+          "required": true
+        },
+        {
+          "code": "valuables_present",
+          "label": "Valuables or sensitive documents present",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "keys_received",
+          "label": "Keys / fobs received",
+          "required": true,
+          "measurement": "count"
+        },
+        {
+          "code": "wheel_lock_key",
+          "label": "Wheel-lock key location",
+          "required": true
+        },
+        {
+          "code": "alarm_immobilizer",
+          "label": "Alarm / immobilizer / special start instructions",
+          "required": true
+        },
+        {
+          "code": "aftermarket_security",
+          "label": "Aftermarket security / tracking devices",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "interior_condition",
+      "title": "Interior Pre-Detail Condition",
+      "conditionsAny": [
+        {
+          "serviceIn": [
+            "interior_refresh",
+            "full_detail",
+            "odor_treatment",
+            "pet_hair",
+            "biohazard",
+            "custom"
+          ]
+        }
+      ],
+      "description": "Record stains, wear, electronics and fragile materials before interior work.",
+      "items": [
+        {
+          "code": "driver_seat",
+          "label": "Driver seat condition",
+          "required": true
+        },
+        {
+          "code": "passenger_seat",
+          "label": "Front passenger seat condition",
+          "required": true
+        },
+        {
+          "code": "rear_seats",
+          "label": "Rear seats / third row",
+          "required": true
+        },
+        {
+          "code": "seat_tears_burns",
+          "label": "Tears, burns, punctures or seam damage",
+          "required": true
+        },
+        {
+          "code": "seat_function",
+          "label": "Manual / power seat controls",
+          "required": true
+        },
+        {
+          "code": "seat_belts",
+          "label": "Seat belts, buckles and pretensioner covers",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "carpet",
+          "label": "Carpet condition / permanent wear",
+          "required": true
+        },
+        {
+          "code": "floor_mats_int",
+          "label": "Floor mats / liners",
+          "required": true
+        },
+        {
+          "code": "headliner",
+          "label": "Headliner stains / sagging / loose fabric",
+          "required": true
+        },
+        {
+          "code": "dashboard",
+          "label": "Dashboard cracks / softness / coatings",
+          "required": true
+        },
+        {
+          "code": "instrument_cluster",
+          "label": "Instrument cluster lens",
+          "required": true
+        },
+        {
+          "code": "center_console",
+          "label": "Center console / cupholders",
+          "required": true
+        },
+        {
+          "code": "door_panels",
+          "label": "Door panels / armrests",
+          "required": true
+        },
+        {
+          "code": "piano_black_trim",
+          "label": "Gloss-black / delicate interior trim",
+          "required": true
+        },
+        {
+          "code": "screens",
+          "label": "Screens / touch panels / anti-glare coatings",
+          "required": true
+        },
+        {
+          "code": "switchgear",
+          "label": "Buttons / switchgear / labels",
+          "required": true
+        },
+        {
+          "code": "vents",
+          "label": "Air vents / fragile louvers",
+          "required": true
+        },
+        {
+          "code": "steering_wheel",
+          "label": "Steering wheel material and wear",
+          "required": true
+        },
+        {
+          "code": "cargo_area",
+          "label": "Cargo / trunk lining",
+          "required": true
+        },
+        {
+          "code": "odor_source",
+          "label": "Odor type and suspected source",
+          "required": true
+        },
+        {
+          "code": "moisture_intrusion",
+          "label": "Wet carpet / standing water / leak evidence",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "personal_data_visible",
+          "label": "Personal information visible on screens/documents",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "wrap_ppf",
+      "title": "Vinyl Wrap / Paint-Protection Film Controls",
+      "conditionsAny": [
+        {
+          "field": "finishType",
+          "in": [
+            "wrapped",
+            "ppf",
+            "wrapped_ppf"
+          ]
+        },
+        {
+          "field": "hasWrapPpf",
+          "equals": "yes"
+        }
+      ],
+      "description": "Use finish-safe chemicals and pressure. Lifted edges and prior defects must be photographed.",
+      "items": [
+        {
+          "code": "film_type_known",
+          "label": "Film type / brand / installation age documented",
+          "required": true
+        },
+        {
+          "code": "film_edge_lift",
+          "label": "Lifted edges / corners / seams",
+          "required": true
+        },
+        {
+          "code": "film_bubbles",
+          "label": "Bubbles / trapped moisture / tunneling",
+          "required": true
+        },
+        {
+          "code": "film_tears_cuts",
+          "label": "Tears / cuts / punctures",
+          "required": true
+        },
+        {
+          "code": "film_discoloration",
+          "label": "Yellowing / discoloration / staining",
+          "required": true
+        },
+        {
+          "code": "film_adhesive",
+          "label": "Exposed adhesive / residue",
+          "required": true
+        },
+        {
+          "code": "film_stretch_marks",
+          "label": "Stretch marks / texture variation",
+          "required": true
+        },
+        {
+          "code": "film_pressure_risk",
+          "label": "Pressure-washer edge risk identified",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "film_heat_risk",
+          "label": "Heat / steam limitation identified",
+          "required": true
+        },
+        {
+          "code": "film_polish_prohibition",
+          "label": "No clay, compound or polish without written approval",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "film_warranty_terms",
+          "label": "Customer coating/wrap care instructions available",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "matte_satin",
+      "title": "Matte / Satin Finish Controls",
+      "conditionsAny": [
+        {
+          "field": "finishType",
+          "in": [
+            "matte",
+            "satin"
+          ]
+        }
+      ],
+      "description": "No gloss-enhancing wax, abrasive polish or uncontrolled spot treatment.",
+      "items": [
+        {
+          "code": "matte_uniformity",
+          "label": "Finish uniformity / prior gloss patches",
+          "required": true
+        },
+        {
+          "code": "matte_oil_marks",
+          "label": "Oil / grease fingerprints",
+          "required": true
+        },
+        {
+          "code": "matte_chemical_stains",
+          "label": "Chemical staining / streaking",
+          "required": true
+        },
+        {
+          "code": "matte_water_spots",
+          "label": "Mineral spotting",
+          "required": true
+        },
+        {
+          "code": "matte_polished_edges",
+          "label": "Accidentally polished / burnished areas",
+          "required": true
+        },
+        {
+          "code": "matte_product_control",
+          "label": "Matte-safe product plan confirmed",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "matte_no_wax",
+          "label": "No wax / gloss enhancer authorization confirmed",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "matte_spot_test",
+          "label": "Hidden-area spot test completed",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "ceramic_existing",
+      "title": "Existing Ceramic / Sealant Assessment",
+      "conditionsAny": [
+        {
+          "field": "finishType",
+          "in": [
+            "ceramic",
+            "coated"
+          ]
+        },
+        {
+          "field": "hasCeramic",
+          "equals": "yes"
+        }
+      ],
+      "description": "Determine coating age, warranty constraints and whether abrasion is permitted.",
+      "items": [
+        {
+          "code": "coating_brand_age",
+          "label": "Coating brand / installer / age documented",
+          "required": true
+        },
+        {
+          "code": "coating_warranty",
+          "label": "Warranty / maintenance requirements known",
+          "required": true
+        },
+        {
+          "code": "coating_hydrophobicity",
+          "label": "Observed hydrophobic behavior",
+          "required": true
+        },
+        {
+          "code": "coating_water_spots",
+          "label": "Water spotting / mineral etching",
+          "required": true
+        },
+        {
+          "code": "coating_high_spots",
+          "label": "Visible high spots / uneven application",
+          "required": true
+        },
+        {
+          "code": "coating_failure",
+          "label": "Localized coating failure",
+          "required": true
+        },
+        {
+          "code": "coating_topper",
+          "label": "Recent topper / sealant disclosed",
+          "required": true
+        },
+        {
+          "code": "coating_abrasion_auth",
+          "label": "Abrasive polishing authorization status",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "coating_product_plan",
+          "label": "Coating-compatible wash chemistry selected",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "fresh_repainted",
+      "title": "Fresh Paint / Repaint Risk Controls",
+      "conditionsAny": [
+        {
+          "field": "finishType",
+          "in": [
+            "fresh_paint",
+            "repainted"
+          ]
+        }
+      ],
+      "description": "Painter cure instructions control chemical, heat, pressure and protection choices.",
+      "items": [
+        {
+          "code": "paint_date",
+          "label": "Paint date / cure age documented",
+          "required": true,
+          "measurement": "days"
+        },
+        {
+          "code": "paint_shop_instructions",
+          "label": "Painter instructions available",
+          "required": true
+        },
+        {
+          "code": "paint_softness",
+          "label": "Soft / uncured / solvent-sensitive finish suspected",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "paint_mask_edges",
+          "label": "Tape lines / blend edges / masking defects",
+          "required": true
+        },
+        {
+          "code": "paint_solvent_pop",
+          "label": "Solvent pop / sanding marks / texture",
+          "required": true
+        },
+        {
+          "code": "paint_pressure_limit",
+          "label": "Pressure and chemical limitations confirmed",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "paint_no_sealant",
+          "label": "Wax/sealant prohibition during cure confirmed",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "paint_spot_test",
+          "label": "Hidden-area spot test completed",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "soft_top",
+      "title": "Convertible / Soft-Top Controls",
+      "conditionsAny": [
+        {
+          "field": "roofType",
+          "in": [
+            "soft_fabric",
+            "soft_vinyl",
+            "removable_soft"
+          ]
+        }
+      ],
+      "description": "Inspect seams, drains, seals, rear window and leak history before wet service.",
+      "items": [
+        {
+          "code": "top_material",
+          "label": "Top material identified",
+          "required": true
+        },
+        {
+          "code": "top_fabric_condition",
+          "label": "Fabric/vinyl wear, fading or cracking",
+          "required": true
+        },
+        {
+          "code": "top_seams",
+          "label": "Seams / stitching / bonding",
+          "required": true
+        },
+        {
+          "code": "top_rear_window",
+          "label": "Rear window / plastic clarity / separation",
+          "required": true
+        },
+        {
+          "code": "top_seals",
+          "label": "Header, door and body seals",
+          "required": true
+        },
+        {
+          "code": "top_drain_channels",
+          "label": "Drain channels / visible blockage",
+          "required": true
+        },
+        {
+          "code": "top_leak_history",
+          "label": "Known leak history documented",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "top_operation",
+          "label": "Roof operation / latch status",
+          "required": true
+        },
+        {
+          "code": "top_pressure_limit",
+          "label": "No high pressure at seams / seals",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "top_protectant_auth",
+          "label": "Material-specific protectant authorized",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "ev_hybrid",
+      "title": "EV / Hybrid Wash-Safety Controls",
+      "conditionsAny": [
+        {
+          "field": "powertrain",
+          "in": [
+            "ev",
+            "phev",
+            "hybrid"
+          ]
+        }
+      ],
+      "description": "No invasive electrical work. Record visible charge-port, high-voltage and cooling-intake risks.",
+      "items": [
+        {
+          "code": "ev_charge_port_closed",
+          "label": "Charge port closed, latched and undamaged",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "ev_charge_door_seal",
+          "label": "Charge-door seal / drain condition",
+          "required": true
+        },
+        {
+          "code": "ev_active_charging",
+          "label": "Vehicle disconnected from charging equipment",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "ev_hv_labels",
+          "label": "High-voltage labels and orange cabling visibly intact",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "ev_frunk",
+          "label": "Frunk contents / seals / drainage",
+          "required": true
+        },
+        {
+          "code": "ev_battery_intake",
+          "label": "Battery cooling intake unobstructed",
+          "required": true
+        },
+        {
+          "code": "ev_underbody_shield",
+          "label": "Battery underbody shield visible condition",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "ev_12v_condition",
+          "label": "12V system / warning status",
+          "required": true
+        },
+        {
+          "code": "ev_no_pressure_hv",
+          "label": "No pressure/steam at HV connectors or cooling vents",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "ev_special_move",
+          "label": "Special power-on / towing / neutral instructions documented",
+          "required": true,
+          "safetyCritical": true
+        }
+      ]
+    },
+    {
+      "code": "pickup_bed",
+      "title": "Pickup Bed / Tonneau / Tailgate Controls",
+      "conditionsAny": [
+        {
+          "field": "vehicleCategory",
+          "in": [
+            "pickup",
+            "ute"
+          ]
+        }
+      ],
+      "description": "Record bed contents, liner, tonneau and drainage before cleaning.",
+      "items": [
+        {
+          "code": "bed_contents",
+          "label": "Bed contents removed / documented",
+          "required": true
+        },
+        {
+          "code": "bed_liner",
+          "label": "Bed liner type and condition",
+          "required": true
+        },
+        {
+          "code": "bed_coating",
+          "label": "Spray-in coating damage / peeling",
+          "required": true
+        },
+        {
+          "code": "tonneau_cover",
+          "label": "Tonneau cover / seams / locks",
+          "required": true
+        },
+        {
+          "code": "bed_drains",
+          "label": "Bed drain holes / trapped debris",
+          "required": true
+        },
+        {
+          "code": "tailgate_function",
+          "label": "Tailgate / step / camera operation",
+          "required": true
+        },
+        {
+          "code": "bed_power_outlet",
+          "label": "Bed outlet / lighting / accessories",
+          "required": true
+        },
+        {
+          "code": "hitch_wiring",
+          "label": "Hitch wiring and trailer socket protected",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "engine_bay",
+      "title": "Engine Bay Detail Risk Assessment",
+      "conditionsAny": [
+        {
+          "serviceIn": [
+            "engine_bay"
+          ]
+        }
+      ],
+      "description": "Engine-bay service remains blocked until sensitive areas and leaks are reviewed.",
+      "items": [
+        {
+          "code": "engine_temperature",
+          "label": "Engine cool enough for service",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "engine_oil_leak",
+          "label": "Active oil or fluid leaks",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "engine_fuel_leak",
+          "label": "Fuel smell / visible fuel leak",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "engine_intake",
+          "label": "Open/exposed intake or aftermarket filter",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "engine_battery",
+          "label": "Battery terminals / covers",
+          "required": true
+        },
+        {
+          "code": "engine_alternator",
+          "label": "Alternator / generator exposure",
+          "required": true
+        },
+        {
+          "code": "engine_fusebox",
+          "label": "Fuse/relay box covers latched",
+          "required": true
+        },
+        {
+          "code": "engine_coils",
+          "label": "Ignition coils / plug wells / distributor",
+          "required": true
+        },
+        {
+          "code": "engine_ecu_wiring",
+          "label": "ECU / connectors / non-OEM wiring",
+          "required": true
+        },
+        {
+          "code": "engine_alarm_audio",
+          "label": "Alarm, audio or accessory modules",
+          "required": true
+        },
+        {
+          "code": "engine_insulation",
+          "label": "Hood insulation / labels / adhesives",
+          "required": true
+        },
+        {
+          "code": "engine_method",
+          "label": "Low-moisture method and masking plan approved",
+          "required": true,
+          "safetyCritical": true
+        }
+      ]
+    },
+    {
+      "code": "underbody",
+      "title": "Underbody / Wheel-Well Service Controls",
+      "conditionsAny": [
+        {
+          "serviceIn": [
+            "underbody"
+          ]
+        }
+      ],
+      "description": "Inspect clearance, loose panels, leaks and sensitive coatings before pressure cleaning.",
+      "items": [
+        {
+          "code": "under_clearance",
+          "label": "Lift/ramp/pressure-wand clearance confirmed",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "under_loose_panels",
+          "label": "Loose splash shields / liners / fasteners",
+          "required": true
+        },
+        {
+          "code": "under_active_leaks",
+          "label": "Active leaks requiring stop-work",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "under_rust",
+          "label": "Structural rust / delamination evidence",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "under_coating",
+          "label": "Undercoating / wax / rustproofing condition",
+          "required": true
+        },
+        {
+          "code": "under_sensors",
+          "label": "Visible sensors / connectors / air suspension",
+          "required": true
+        },
+        {
+          "code": "under_exhaust_hot",
+          "label": "Exhaust temperature safe",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "under_drain_plan",
+          "label": "Wash-water and contamination control plan",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "paint_correction",
+      "title": "Paint Correction Readiness",
+      "conditionsAny": [
+        {
+          "serviceIn": [
+            "paint_correction",
+            "ceramic_service"
+          ]
+        }
+      ],
+      "description": "Correction cannot begin until finish type, defects, thickness and test spot are documented.",
+      "items": [
+        {
+          "code": "pc_clean_decon",
+          "label": "Wash and decontamination completed",
+          "required": true
+        },
+        {
+          "code": "pc_light_inspection",
+          "label": "Controlled-light defect inspection",
+          "required": true
+        },
+        {
+          "code": "pc_thickness_hood",
+          "label": "Paint thickness \u2014 hood",
+          "required": true,
+          "measurement": "\u00b5m"
+        },
+        {
+          "code": "pc_thickness_roof",
+          "label": "Paint thickness \u2014 roof",
+          "required": true,
+          "measurement": "\u00b5m"
+        },
+        {
+          "code": "pc_thickness_left",
+          "label": "Paint thickness \u2014 left side",
+          "required": true,
+          "measurement": "\u00b5m"
+        },
+        {
+          "code": "pc_thickness_right",
+          "label": "Paint thickness \u2014 right side",
+          "required": true,
+          "measurement": "\u00b5m"
+        },
+        {
+          "code": "pc_thickness_rear",
+          "label": "Paint thickness \u2014 rear",
+          "required": true,
+          "measurement": "\u00b5m"
+        },
+        {
+          "code": "pc_edge_risk",
+          "label": "Edges, body lines and thin areas identified",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "pc_test_spot",
+          "label": "Test spot result documented",
+          "required": true
+        },
+        {
+          "code": "pc_expected_result",
+          "label": "Realistic correction target authorized",
+          "required": true
+        },
+        {
+          "code": "pc_irreparable_defects",
+          "label": "Defects excluded from correction documented",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "ceramic_service",
+      "title": "Ceramic Coating Preparation & Environment",
+      "conditionsAny": [
+        {
+          "serviceIn": [
+            "ceramic_service"
+          ]
+        }
+      ],
+      "description": "Verify surface, environment, cure time and aftercare before coating application.",
+      "items": [
+        {
+          "code": "cc_surface_bare",
+          "label": "Surface stripped / panel-wiped as required",
+          "required": true
+        },
+        {
+          "code": "cc_polish_residue",
+          "label": "Polish oils / residue removed",
+          "required": true
+        },
+        {
+          "code": "cc_panel_defects",
+          "label": "Remaining defects accepted",
+          "required": true
+        },
+        {
+          "code": "cc_temp_humidity",
+          "label": "Temperature / humidity within product range",
+          "required": true
+        },
+        {
+          "code": "cc_lighting",
+          "label": "Inspection lighting adequate",
+          "required": true
+        },
+        {
+          "code": "cc_dust_control",
+          "label": "Dust and airborne contamination controlled",
+          "required": true
+        },
+        {
+          "code": "cc_product_batch",
+          "label": "Product and batch/lot recorded",
+          "required": true
+        },
+        {
+          "code": "cc_cure_plan",
+          "label": "Indoor cure / water-avoidance plan confirmed",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "cc_aftercare",
+          "label": "Customer aftercare instructions accepted",
+          "required": true
+        },
+        {
+          "code": "cc_warranty_registration",
+          "label": "Warranty registration data prepared",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "biohazard",
+      "title": "Biohazard / Severe Contamination Controls",
+      "conditionsAny": [
+        {
+          "serviceIn": [
+            "biohazard"
+          ]
+        }
+      ],
+      "description": "Manager approval, PPE, isolation and disposal controls are mandatory before work.",
+      "items": [
+        {
+          "code": "bio_type",
+          "label": "Contamination type positively identified",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bio_area_isolated",
+          "label": "Vehicle/work area isolated",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bio_sharps_sweep",
+          "label": "Sharps sweep completed",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bio_ppe",
+          "label": "Required PPE selected and available",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bio_ventilation",
+          "label": "Ventilation plan",
+          "required": true
+        },
+        {
+          "code": "bio_disinfectant",
+          "label": "Compatible disinfectant and dwell time selected",
+          "required": true
+        },
+        {
+          "code": "bio_material_damage",
+          "label": "Material discoloration/damage risk disclosed",
+          "required": true
+        },
+        {
+          "code": "bio_waste",
+          "label": "Waste containment and disposal plan",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bio_manager",
+          "label": "Manager approval recorded",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bio_customer_auth",
+          "label": "Specialist scope and surcharge authorized",
+          "required": true,
+          "safetyCritical": true
+        },
+        {
+          "code": "bio_stop_condition",
+          "label": "Stop-work criteria reviewed",
+          "required": true,
+          "safetyCritical": true
+        }
+      ]
+    },
+    {
+      "code": "headlight_restoration",
+      "title": "Headlight Restoration Assessment",
+      "conditionsAny": [
+        {
+          "serviceIn": [
+            "headlight_restoration"
+          ]
+        }
+      ],
+      "description": "Distinguish external oxidation from internal damage and record coating limitations.",
+      "items": [
+        {
+          "code": "hl_external_oxidation",
+          "label": "External oxidation / failed UV coating",
+          "required": true
+        },
+        {
+          "code": "hl_internal_haze",
+          "label": "Internal haze / moisture",
+          "required": true
+        },
+        {
+          "code": "hl_cracks",
+          "label": "Cracks / impact damage",
+          "required": true
+        },
+        {
+          "code": "hl_delamination",
+          "label": "Lens delamination / crazing",
+          "required": true
+        },
+        {
+          "code": "hl_previous_repair",
+          "label": "Previous sanding / coating evidence",
+          "required": true
+        },
+        {
+          "code": "hl_masking",
+          "label": "Adjacent paint / trim masking plan",
+          "required": true
+        },
+        {
+          "code": "hl_expected_result",
+          "label": "Expected result and exclusions authorized",
+          "required": true
+        },
+        {
+          "code": "hl_uv_protection",
+          "label": "UV protection method selected",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "photoSlots": [
+    "Front overall",
+    "Rear overall",
+    "Left side",
+    "Right side",
+    "Roof / upper surfaces",
+    "Dashboard / odometer",
+    "Front interior",
+    "Rear interior",
+    "Cargo / trunk / bed",
+    "Wheels / lower areas",
+    "Primary concern close-up",
+    "Additional evidence"
+  ],
+  "photoRules": {
+    "base": 8,
+    "interior_refresh": 10,
+    "full_detail": 10,
+    "paint_correction": 12,
+    "ceramic_service": 12,
+    "engine_bay": 10,
+    "underbody": 10,
+    "biohazard": 12
+  },
+  "finalizationRules": {
+    "identity": [
+      "customerName",
+      "inspectorName",
+      "vehicleCategory",
+      "make",
+      "model",
+      "color",
+      "odometer"
+    ],
+    "vehicleIdentifierAny": [
+      "vin",
+      "plate"
+    ],
+    "requiresService": true,
+    "requiresCustomerSignature": true,
+    "requiresInspectorSignature": true,
+    "stopRequiresNoteAndEvidenceReference": true,
+    "managerReviewForStopOrBiohazard": true,
+    "finalizedReportsImmutable": true
+  }
+}

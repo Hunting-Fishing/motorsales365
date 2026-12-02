@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>365 Motor Sales — Digital Motorcycle Inspection 49cc+</title>
+  <style>
+    :root{
+      --ink:#0f172a; --muted:#64748b; --line:#dbe3ee; --paper:#ffffff; --bg:#f3f6fa;
+      --brand:#0b4db8; --brand2:#0f6ddf; --good:#16803c; --watch:#d98b00; --bad:#c82727; --na:#6b7280;
+      --shadow:0 12px 34px rgba(15,23,42,.09); --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input,select,textarea{font:inherit}
+    .shell{max-width:1440px;margin:0 auto;padding:18px}
+    .topbar{display:flex;gap:18px;align-items:center;justify-content:space-between;background:#071a35;color:#fff;border-radius:20px;padding:18px 22px;box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:14px}.brandmark{width:54px;height:54px;border:2px dashed rgba(255,255,255,.55);border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:11px;text-align:center}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#c9d7ec}
+    .header-actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid transparent;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.btn.primary{background:#fff;color:#071a35}.btn.secondary{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+    .progress{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}.progress-bar{height:9px;background:#e8eef6;border-radius:20px;overflow:hidden;flex:1}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.2s}.progress strong{min-width:52px;text-align:right}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr) 330px;gap:14px;align-items:start}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 18px rgba(15,23,42,.04)}
+    .side{position:sticky;top:12px;overflow:hidden}.side h3,.summary h3{margin:0;padding:16px 16px 10px}.nav{padding:0 8px 12px}.nav button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:transparent;padding:10px 11px;border-radius:10px;color:#334155;cursor:pointer}.nav button:hover,.nav button.active{background:#eaf2ff;color:#0b4db8;font-weight:800}.nav .badge{font-size:11px;background:#e2e8f0;border-radius:99px;padding:2px 7px;color:#475569}.nav button.active .badge{background:#cfe1ff;color:#0b4db8}
+    .main{display:flex;flex-direction:column;gap:14px}.section{padding:18px}.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.section-title h2{font-size:18px;margin:0}.section-title p{margin:3px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.field{grid-column:span 4}.field.w6{grid-column:span 6}.field.w8{grid-column:span 8}.field.w12{grid-column:span 12}.field label{display:block;font-size:12px;font-weight:800;margin:0 0 5px;color:#334155}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px 11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4f8ff5;box-shadow:0 0 0 3px rgba(79,143,245,.13)}.field textarea{min-height:90px;resize:vertical}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap}.type-pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;cursor:pointer;font-weight:700}.type-pill.active{border-color:#0b4db8;background:#eaf2ff;color:#0b4db8}
+    .inspection-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.inspection-table th,.inspection-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.inspection-table th{background:#f7f9fc;text-align:left;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:#475569}.inspection-table tr:last-child td{border-bottom:0}.inspection-table .item{font-weight:700;min-width:180px}.status-group{display:grid;grid-template-columns:repeat(4,32px);gap:5px}.status{width:32px;height:32px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-size:0;position:relative}.status::after{font-size:11px;font-weight:900;color:#fff;position:absolute;inset:0;display:grid;place-items:center}.status.good{background:#bfe6c8;border-color:#7fc18d}.status.good::after{content:'OK';color:#105f2d}.status.watch{background:#ffe6a6;border-color:#e6bf57}.status.watch::after{content:'!';color:#895500}.status.bad{background:#f5b6b6;border-color:#d97777}.status.bad::after{content:'X';color:#8e1717}.status.na{background:#e5e7eb;border-color:#c3c7ce}.status.na::after{content:'N/A';color:#4b5563;font-size:8px}.status.selected{outline:3px solid #111827;outline-offset:1px}.measure{width:85px!important;padding:7px 8px!important}.note{min-width:150px}.note input{width:100%;padding:7px 8px;border:1px solid #d4dbe5;border-radius:8px}
+    .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px}.metric h4{margin:0 0 10px}.corner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.corner{border:1px solid #dbe3ee;border-radius:10px;padding:9px}.corner strong{display:block;margin-bottom:7px}.compact{display:grid;grid-template-columns:1fr 1fr;gap:7px}.compact input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px}
+    .damage-wrap{display:grid;grid-template-columns:minmax(280px,1fr) 280px;gap:14px}.vehicle-map{position:relative;min-height:500px;background:linear-gradient(#f8fafc,#eef3f8);border:1px solid var(--line);border-radius:14px;overflow:hidden}.vehicle-map svg{position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)}.damage-marker{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:900;cursor:pointer}.marker-minor{background:#d98b00}.marker-major{background:#c82727}.marker-note{background:#0b4db8}.damage-list{max-height:420px;overflow:auto}.damage-entry{border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}.damage-entry strong{display:block}.damage-entry small{color:var(--muted)}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.photo-slot{min-height:125px;border:1px dashed #94a3b8;border-radius:12px;background:#f8fafc;display:grid;place-items:center;text-align:center;padding:10px;position:relative;overflow:hidden}.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer}.photo-slot span{color:#475569;font-weight:700}
+    .summary{position:sticky;top:12px;padding-bottom:14px}.score{margin:0 16px 14px;padding:16px;border-radius:14px;background:#071a35;color:#fff}.score-value{font-size:38px;font-weight:900;line-height:1}.score-label{color:#c9d7ec}.severity{margin-top:12px;display:inline-flex;padding:5px 9px;border-radius:99px;font-weight:900;background:#dfe7f4;color:#071a35}.summary-list{padding:0 16px}.summary-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.legend{margin:14px 16px 0;border-top:1px solid var(--line);padding-top:12px}.legend-row{display:flex;align-items:center;gap:8px;margin:7px 0;color:#475569}.dot{width:12px;height:12px;border-radius:3px}.dot.good{background:#81c995}.dot.watch{background:#f6ca69}.dot.bad{background:#e88888}.dot.na{background:#cfd4dc}
+    .sig-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}.signature{border:1px solid var(--line);border-radius:12px;padding:12px}.signature canvas{width:100%;height:145px;border:1px dashed #94a3b8;border-radius:9px;touch-action:none}.signature .sig-actions{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+    .helper{font-size:12px;color:var(--muted)}.required{color:var(--bad)}.hidden{display:none!important}.toast{position:fixed;right:18px;bottom:18px;background:#071a35;color:#fff;padding:12px 15px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:1150px){.layout{grid-template-columns:230px minmax(0,1fr)}.summary{grid-column:1/-1;position:static;display:grid;grid-template-columns:220px 1fr}.summary h3{grid-column:1/-1}.legend{margin-top:0}}
+    @media(max-width:760px){.shell{padding:8px}.topbar{align-items:flex-start;flex-direction:column;border-radius:14px}.layout{display:block}.side,.summary{position:static;margin-bottom:12px}.side{overflow:auto}.nav{display:flex;gap:6px}.nav button{min-width:160px}.grid{grid-template-columns:1fr}.field,.field.w6,.field.w8,.field.w12{grid-column:1}.damage-wrap,.metric-grid,.sig-wrap{grid-template-columns:1fr}.inspection-table{display:block;overflow-x:auto}.photo-grid{grid-template-columns:1fr 1fr}.summary{display:block}.status-group{grid-template-columns:repeat(4,28px)}.status{width:28px;height:28px}}
+    @media print{body{background:#fff}.shell{max-width:none;padding:0}.topbar{border-radius:0;box-shadow:none}.side,.header-actions,.progress,.toast,.no-print{display:none!important}.layout{display:block}.card{box-shadow:none;border-color:#aaa}.section{break-inside:avoid}.main{gap:8px}.summary{position:static;break-before:page}.vehicle-map{min-height:400px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark">YOUR<br>365 LOGO</div>
+      <div><h1>365 Motor Sales — Digital Motorcycle Inspection</h1><p>VIN/chassis-linked motorcycle condition, maintenance and repair history — 49cc+</p></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn secondary" id="saveDraft">Save draft</button>
+      <button class="btn secondary" id="exportJson">Export JSON</button>
+      <button class="btn secondary" onclick="window.print()">Print report</button>
+      <button class="btn primary" id="finalize">Finalize inspection</button>
+    </div>
+  </header>
+
+  <div class="progress"><span>Completion</span><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><strong id="progressText">0%</strong></div>
+
+  <div class="layout">
+    <aside class="card side">
+      <h3>Inspection workflow</h3>
+      <nav class="nav" id="nav"></nav>
+    </aside>
+
+    <main class="main" id="main"></main>
+
+    <aside class="card summary">
+      <h3>Live report summary</h3>
+      <div class="score"><div class="score-value" id="scoreValue">—</div><div class="score-label">Condition score / 100</div><span class="severity" id="safetyBadge">Not assessed</span></div>
+      <div class="summary-list">
+        <div class="summary-row"><span>Checked</span><strong id="countChecked">0</strong></div>
+        <div class="summary-row"><span>Good</span><strong id="countGood">0</strong></div>
+        <div class="summary-row"><span>Monitor / service soon</span><strong id="countWatch">0</strong></div>
+        <div class="summary-row"><span>Immediate / unsafe</span><strong id="countBad">0</strong></div>
+        <div class="summary-row"><span>Photos</span><strong id="countPhotos">0</strong></div>
+        <div class="summary-row"><span>Damage markers</span><strong id="countDamage">0</strong></div>
+      </div>
+      <div class="legend">
+        <div class="legend-row"><span class="dot good"></span> Good / operating normally</div>
+        <div class="legend-row"><span class="dot watch"></span> Monitor / service soon</div>
+        <div class="legend-row"><span class="dot bad"></span> Immediate attention / unsafe</div>
+        <div class="legend-row"><span class="dot na"></span> Not applicable / not inspected</div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div style="max-width:1440px;margin:0 auto;padding:0 18px 22px;color:#64748b;font-size:12px">Prototype: drafts and image previews are stored locally in this browser. Production must use authenticated Supabase storage, RLS, immutable finalization and signed evidence URLs.</div>
+
+<script>
+const templates = {
+  listing: {
+    name:'Pre-Listing / Pre-Purchase',
+    sections:[
+      ['Identity, documents & security',['VIN / chassis stamping','Engine number','Registration / title consistency','Plate number','Odometer reading','Service records supplied','Keys supplied','Steering lock','Immobilizer / alarm','Ownership identifiers / tamper evidence']],
+      ['Exterior, bodywork & cosmetics',['Fairings / body panels','Paint finish','Decals / graphics','Fuel tank exterior','Seat / upholstery','Windshield / screen','Mirrors','Luggage box / rack','Grab rails','Fenders / mudguards','Side stand','Center stand','Rust / corrosion','Previous crash or repair evidence','Missing / loose fasteners']],
+      ['Controls & cockpit',['Handlebar straightness','Throttle action and return','Clutch lever and free play','Front brake lever','Rear brake pedal / lever','Switches / buttons','Horn','Instrument cluster / display','Speedometer','Odometer display','Warning lamps','Ignition / key barrel','Steering movement / stops']],
+      ['Lights & electrical',['Headlight low beam','Headlight high beam','Tail light','Brake light — front control','Brake light — rear control','Front turn signals','Rear turn signals','Hazard lamps if equipped','Plate light','Battery terminals / security','Battery health','Charging system','Starter motor','Kill switch','Visible wiring / connectors','USB / accessory outlets']],
+      ['Tires, wheels & brakes',['Front tire tread / condition','Rear tire tread / condition','Front tire age / date code','Rear tire age / date code','Front tire pressure','Rear tire pressure','Front wheel / rim','Rear wheel / rim','Spokes / cast-wheel condition','Front wheel bearing','Rear wheel bearing','Front brake pads / shoes','Rear brake pads / shoes','Front disc / drum','Rear disc / drum','Brake fluid / reservoir','Brake hoses / lines','ABS / CBS warning and operation']],
+      ['Suspension, frame & steering',['Front forks','Fork seals / leakage','Rear shock(s)','Swingarm','Frame / subframe','Triple clamp','Steering-head bearings','Wheel alignment','Engine mounts','Foot pegs / floorboard','Chain guard / covers','Crash bars / guards']],
+      ['Engine, fuel, cooling & exhaust',['Engine oil level / condition','Engine oil leaks','Coolant level if applicable','Cooling hoses / radiator','Air-cooled fins / airflow','Fuel tank / cap','Fuel hoses / injection / carburetor','Air filter','Cold start','Idle quality','Throttle response','Smoke at startup','Exhaust system / mounting','Exhaust noise / leaks','Engine vibration / abnormal noise']],
+      ['Drivetrain & transmission',['Chain condition / lubrication','Chain slack / alignment','Front sprocket wear','Rear sprocket wear','CVT belt / case area','Drive belt condition / tension','Shaft / final-drive leakage','Clutch engagement','Gear selection / shifting','Transmission operation','Final-drive noise']],
+      ['Safety & road test',['Road test performed','Acceleration / power delivery','Braking straightness','Front brake performance','Rear brake performance','Steering / tracking','Suspension control','Stability / vibration','Unusual noise','ABS operation if equipped','Traction control if equipped','Speedometer accuracy observation','No warning lamps after test','Roadworthiness conclusion']]
+    ]
+  },
+  service: {
+    name:'Pre-Service / Work Order',
+    sections:[
+      ['Customer concern',['Customer-stated concern','Warning lamps reported','Starting concern','Noise / vibration reported','Leak / odor / smoke reported','Handling concern','Brake concern','Requested services confirmed']],
+      ['Arrival condition',['VIN / chassis confirmed','Engine number confirmed','Odometer recorded','Fuel level recorded','Existing body damage recorded','Accessories / loose items recorded','Keys received','Vehicle starts and moves']],
+      ['Courtesy safety inspection',['Front tire','Rear tire','Front brake','Rear brake','Steering / bearings','Forks / shocks','Lights / signals','Horn','Battery / charging','Chain / belt / shaft drive','Engine oil','Coolant if applicable','Visible leaks','Safety fasteners / stands']],
+      ['Diagnostic / functional checks',['Cold-start behavior','Idle quality','Warning lamps','Diagnostic scan if supported','Charging voltage','Road test before repair','Customer concern duplicated','Technician preliminary cause']],
+      ['Post-repair verification',['Installed parts verified','Part numbers recorded','Fastener torque recorded','Fluids restored / leaks checked','Chain / belt adjusted','Diagnostic codes documented','Warning lamps cleared / explained','Stationary functional test passed','Road test passed','Braking and steering confirmed','No new abnormal noise','Work area / motorcycle cleaned','Removed parts disposition recorded']]
+    ]
+  },
+  detail: {
+    name:'Pre-Detail Condition',
+    sections:[
+      ['Paint, fairings & exposed finishes',['Deep scratches','Light scratches / swirls','Paint chips','Paint oxidation / fading','Clear-coat failure','Dents / cracks','Fairing tabs / mounts','Rust / corrosion','Previous touch-up / repaint','Decal / graphic damage','Matte / satin finish present','Vinyl wrap / PPF present','Ceramic coating present']],
+      ['Motorcycle areas',['Fuel tank condition','Front fender','Rear fender / tail section','Headlight / lens','Tail light / lens','Turn-signal lenses','Windshield / screen','Mirrors','Wheels / rims','Engine exterior','Exhaust finish','Fork tubes','Swingarm','Chain / sprocket contamination','Seat / upholstery','Luggage / top box']],
+      ['Contamination & cleanliness',['Road tar / asphalt','Brake dust','Water spots','Tree sap','Bug residue','Oil / grease contamination','Fuel staining','Chain lubricant overspray','Mud / clay','Salt / coastal corrosion','Mold / mildew','Pet hair / biological contamination','Interior storage-box cleanliness','Helmet / personal items present']],
+      ['Detailer protection controls',['Do-not-pressure-wash zones','Air intake location','Electrical connectors / modules','Instrument cluster protection','Exhaust opening protection','Hot-surface warning','Fresh paint / repair area','Aftermarket electronics','Sensitive decals / pinstripes','Polished / anodized surfaces','Chain lubrication required after wash']]
+    ]
+  },
+  repair: {
+    name:'Post-Repair Verification',
+    sections:[
+      ['Work-order reconciliation',['Work order linked','Labor operations matched','Installed parts matched','Part brand / number captured','Quantity captured','Warranty information captured','Removed component identified','Technician identity confirmed','Completion odometer confirmed']],
+      ['Repair verification',['Repair area visually verified','Fasteners / torque marks verified','No loose components','No fluid leaks','Fluid levels correct','Electrical connectors secured','Routing / clips correct','Protective covers reinstalled','Diagnostic codes documented','Adaptations / reset performed if required']],
+      ['Safety verification',['Front brake function','Rear brake function','Steering movement','Throttle return','Clutch / transmission operation','Tire pressure','Wheel security','Chain / belt / final drive','Lights / signals / horn','Side / center stand switches','ABS / CBS if equipped']],
+      ['Final test',['Stationary test passed','Cold / hot restart passed','Road test performed','Acceleration normal','Braking straight','Tracking / stability normal','No abnormal noise','No new vibration','No warning lamps','Customer concern resolved','Reinspection interval recorded']]
+    ]
+  },
+  owner: {
+    name:'Owner Maintenance / Ride Update',
+    sections:[
+      ['Maintenance event',['Engine oil / filter change','Gear oil / final-drive oil change','Air filter service','Spark plug replacement','Coolant service','Brake-fluid service','Front brake service','Rear brake service','Front tire replacement','Rear tire replacement','Chain clean / lubricate / adjust','Chain and sprocket replacement','CVT belt / roller service','Drive belt replacement','Battery replacement','Fork service','Rear shock replacement','Electrical repair','Body / paint / decal repair','Accessory installation']],
+      ['Owner condition update',['New warning lamp','New noise / vibration','Starting concern','Fluid leak observed','Smoke / odor observed','Tire damage observed','Brake concern','Handling concern','Body damage observed','Odometer recorded','Receipt uploaded','Installed part number recorded','Shop / mechanic identified']]
+    ]
+  }
+};
+
+let state={
+  template:'listing', reportId:'MOTO-DRAFT-'+Date.now(), finalized:false,
+  vehicle:{powertrain:'Gasoline',motorcycleType:'Standard / Naked',drivetrain:'Chain',cooling:'Air-cooled',brakeSystem:'Conventional'}, inspector:{}, statuses:{}, measures:{}, notes:{}, damage:[], photos:{}, signatures:{}, recommendations:''
+};
+
+const staticSections=[
+  {id:'setup',label:'Report setup'},
+  {id:'vehicle',label:'Motorcycle & VIN/chassis'},
+  {id:'damage',label:'Damage map'},
+  {id:'measurements',label:'Measurements & test values'},
+  {id:'photos',label:'Evidence photos'},
+  {id:'recommendations',label:'Findings & authorization'},
+];
+
+const main=document.getElementById('main');
+const nav=document.getElementById('nav');
+
+function key(section,item){return section+'::'+item}
+function esc(s=''){return String(s).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[m]))}
+
+function render(){
+  renderNav();
+  main.innerHTML = renderSetup()+renderVehicle()+renderTemplateSections()+renderConditionalSections()+renderDamage()+renderMeasurements()+renderPhotos()+renderRecommendations();
+  bind(); updateSummary();
+}
+
+function renderNav(){
+  const dynamic=getVisibleTemplateSections().map((s,i)=>({id:'sec-'+i,label:s[0]}));
+  const conditional=getConditionalSections().map((s,i)=>({id:'conditional-'+i,label:s[0]}));
+  nav.innerHTML=[...staticSections.slice(0,2),...dynamic,...conditional,...staticSections.slice(2)].map((s,i)=>`<button data-go="${s.id}" class="${i===0?'active':''}"><span>${esc(s.label)}</span><span class="badge" id="badge-${s.id}">0</span></button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+
+function renderSetup(){return `<section class="card section" id="setup"><div class="section-title"><div><h2>1. Report setup</h2><p>Select the motorcycle workflow. Finalized reports become timestamped VIN/chassis history events.</p></div><span class="helper">Report ${esc(state.reportId)}</span></div>
+<div class="pill-row">${Object.entries(templates).map(([id,t])=>`<button class="type-pill ${state.template===id?'active':''}" data-template="${id}">${esc(t.name)}</button>`).join('')}</div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label>Inspection date <span class="required">*</span></label><input data-path="inspectionDate" type="datetime-local" value="${state.inspectionDate||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16)}"></div>
+<div class="field"><label>Inspection location</label><input data-path="location" value="${esc(state.location||'')}"></div>
+<div class="field"><label>Source / verification</label><select data-path="source"><option>365 Verified Shop</option><option>Independent Motorcycle Shop</option><option>Mechanic / Technician</option><option>Detailer</option><option>Vehicle Owner</option><option>Automated Work Order Event</option></select></div>
+<div class="field"><label>Inspector / technician name <span class="required">*</span></label><input data-path="inspector.name" value="${esc(state.inspector.name||'')}"></div>
+<div class="field"><label>Shop / business name</label><input data-path="inspector.shop" value="${esc(state.inspector.shop||'')}"></div>
+<div class="field"><label>License / employee ID</label><input data-path="inspector.credential" value="${esc(state.inspector.credential||'')}"></div>
+</div></section>`}
+
+function renderVehicle(){const electric=state.vehicle.powertrain==='Battery Electric';return `<section class="card section" id="vehicle"><div class="section-title"><div><h2>2. Motorcycle identity</h2><p>Use the VIN or regional chassis number as the permanent history key. The engine or motor number is recorded separately.</p></div><button class="btn ghost no-print" id="decodeVin">Decode VIN / chassis</button></div>
+<div class="grid">
+<div class="field w8"><label>VIN / chassis number <span class="required">*</span></label><input data-path="vehicle.vin" maxlength="40" placeholder="17-character VIN or regional chassis number" value="${esc(state.vehicle.vin||'')}"></div>
+<div class="field"><label>Plate number</label><input data-path="vehicle.plate" value="${esc(state.vehicle.plate||'')}"></div>
+<div class="field"><label>${electric?'Motor / drive-unit number':'Engine number'}</label><input data-path="vehicle.engineNumber" value="${esc(state.vehicle.engineNumber||'')}"></div>
+<div class="field"><label>Year</label><input data-path="vehicle.year" type="number" min="1900" max="2100" value="${esc(state.vehicle.year||'')}"></div>
+<div class="field"><label>Make</label><input data-path="vehicle.make" value="${esc(state.vehicle.make||'')}"></div>
+<div class="field"><label>Model</label><input data-path="vehicle.model" value="${esc(state.vehicle.model||'')}"></div>
+<div class="field"><label>Variant / trim</label><input data-path="vehicle.trim" value="${esc(state.vehicle.trim||'')}"></div>
+<div class="field"><label>Motorcycle type</label><select data-path="vehicle.motorcycleType"><option>Standard / Naked</option><option>Scooter</option><option>Underbone / Step-through</option><option>Sport / Supersport</option><option>Cruiser</option><option>Touring</option><option>Adventure / Dual-sport</option><option>Off-road / Enduro / Motocross</option><option>Trike / Three-wheel</option><option>Electric motorcycle / scooter</option><option>Other</option></select></div>
+<div class="field"><label>Powertrain</label><select data-path="vehicle.powertrain"><option>Gasoline</option><option>Diesel</option><option>Hybrid</option><option>Battery Electric</option><option>LPG / alternative fuel</option><option>Other</option></select></div>
+${electric?`<div class="field"><label>Motor rated power (kW) <span class="required">*</span></label><input data-path="vehicle.motorPowerKw" type="number" min="0" step="0.1" value="${esc(state.vehicle.motorPowerKw||'')}"></div><div class="field"><label>Traction battery nominal capacity</label><input data-path="vehicle.batteryCapacity" placeholder="kWh / Ah" value="${esc(state.vehicle.batteryCapacity||'')}"></div>`:`<div class="field"><label>Engine displacement (cc) <span class="required">*</span></label><input data-path="vehicle.engineCC" type="number" min="49" step="1" placeholder="49+" value="${esc(state.vehicle.engineCC||'')}"></div>`}
+<div class="field"><label>Transmission</label><select data-path="vehicle.transmission"><option>Manual</option><option>Semi-automatic</option><option>Automatic / CVT</option><option>Dual-clutch</option><option>Single-speed electric</option><option>Other</option></select></div>
+<div class="field"><label>Final drive</label><select data-path="vehicle.drivetrain"><option>Chain</option><option>CVT belt</option><option>External drive belt</option><option>Shaft drive</option><option>Direct electric drive</option><option>Other</option></select></div>
+<div class="field"><label>Cooling</label><select data-path="vehicle.cooling"><option>Air-cooled</option><option>Oil-cooled</option><option>Liquid-cooled</option><option>Electric / N/A</option></select></div>
+<div class="field"><label>Brake system</label><select data-path="vehicle.brakeSystem"><option>Conventional</option><option>CBS / linked brakes</option><option>ABS</option><option>Cornering ABS</option><option>Other</option></select></div>
+<div class="field"><label>Odometer <span class="required">*</span></label><input data-path="vehicle.odometer" type="number" min="0" value="${esc(state.vehicle.odometer||'')}"></div>
+<div class="field"><label>Odometer unit</label><select data-path="vehicle.odometerUnit"><option>km</option><option>mi</option><option>hours</option></select></div>
+<div class="field"><label>Color</label><input data-path="vehicle.color" value="${esc(state.vehicle.color||'')}"></div>
+<div class="field w6"><label>Customer / owner</label><input data-path="vehicle.owner" value="${esc(state.vehicle.owner||'')}"></div>
+<div class="field w6"><label>Related listing / work order ID</label><input data-path="relatedRecord" value="${esc(state.relatedRecord||'')}"></div>
+</div>
+<p class="helper" style="margin-top:12px">The form changes automatically for chain, external belt, shaft, scooter/CVT, liquid-cooled, air-cooled and electric motorcycles. Combustion motorcycles require 49cc or more; electric motorcycles use motor power instead of displacement.</p>
+</section>`}
+
+function isItemVisible(section,item){
+ const drive=state.vehicle.drivetrain, cooling=state.vehicle.cooling, electric=state.vehicle.powertrain==='Battery Electric';
+ if(section==='Drivetrain & transmission'){
+   if(item.includes('Chain condition')||item.includes('Chain slack')||item.includes('sprocket')) return drive==='Chain';
+   if(item.includes('CVT belt')) return drive==='CVT belt';
+   if(item.includes('Drive belt condition')) return drive==='External drive belt';
+   if(item.includes('Shaft / final-drive')) return drive==='Shaft drive';
+ }
+ if(section==='Engine, fuel, cooling & exhaust'){
+   if(item.includes('Coolant level')||item.includes('Cooling hoses / radiator')) return cooling==='Liquid-cooled';
+   if(item.includes('Air-cooled fins')) return cooling==='Air-cooled';
+   if(electric && ['Engine oil level / condition','Engine oil leaks','Fuel tank / cap','Fuel hoses / injection / carburetor','Air filter','Cold start','Idle quality','Smoke at startup','Exhaust system / mounting','Exhaust noise / leaks','Engine vibration / abnormal noise'].includes(item)) return false;
+ }
+ return true;
+}
+function getVisibleTemplateSections(){return templates[state.template].sections.map(([name,items])=>[name,items.filter(item=>isItemVisible(name,item))])}
+function getConditionalSections(){
+ const sections=[], drive=state.vehicle.drivetrain, cooling=state.vehicle.cooling, electric=state.vehicle.powertrain==='Battery Electric';
+ if(drive==='Chain') sections.push(['Chain-drive inspection',['Chain slack / free play','Chain alignment and adjuster equality','Chain lubrication coverage','Chain tight spots / seized links','Chain elongation / wear','Front sprocket tooth wear','Rear sprocket tooth wear','Master link / rivet condition','Chain guide / slider / guard']]);
+ if(drive==='External drive belt') sections.push(['External belt-drive inspection',['Drive-belt cracking / fraying / glazing','Drive-belt tension / deflection','Drive-belt contamination','Front pulley condition','Rear pulley condition','Pulley alignment / tracking','Belt guards and fasteners','Abnormal belt noise / vibration']]);
+ if(drive==='CVT belt') sections.push(['Scooter / CVT inspection',['CVT case / cover condition','CVT air intake / filter','CVT belt wear / width / service interval','Variator face condition','Variator rollers / sliders','Centrifugal clutch shoes','Clutch bell heat marks / glazing','Take-off shudder / clutch operation','Final-reduction gear oil / leakage']]);
+ if(drive==='Shaft drive') sections.push(['Shaft-drive inspection',['Final-drive oil level / condition','Final-drive housing leakage','Pinion / output seal leakage','Shaft boot / gaiter condition','Universal joint / spline play','Rear-drive bearing play','Final-drive noise on acceleration / coast','Breather and drain/fill plugs']]);
+ if(drive==='Direct electric drive') sections.push(['Electric final-drive inspection',['Hub or mid-drive motor mounting','Motor bearing noise / play','Reduction gear leakage if equipped','Drive-unit wiring and connectors','Motor temperature warning history','Regenerative-braking response']]);
+ if(cooling==='Liquid-cooled') sections.push(['Liquid-cooling system',['Coolant level and condition','Radiator core / fins / mounting','Radiator cap / pressure seal','Coolant hoses / clamps','Water-pump leakage / noise','Cooling-fan operation','Temperature warning / overheating history']]);
+ if(cooling==='Air-cooled') sections.push(['Air-cooling system',['Cooling-fin cleanliness','Cooling-fin damage / blockage','Airflow path obstruction','Cooling shrouds / ducting','Oil / debris buildup on cooling surfaces','Overheating / heat-discoloration evidence']]);
+ if(cooling==='Oil-cooled') sections.push(['Oil-cooling system',['Oil-cooler core / fins','Oil-cooler hoses / lines','Oil-cooler leakage','Airflow obstruction','Oil temperature / overheating warning']]);
+ if(electric) sections.push(['Electric motorcycle high-voltage system',['Traction-battery state of health / capacity','Traction-battery enclosure damage / water ingress','Traction-battery mounting and isolation','Charging-port condition / pins / cover','On-board or external charger operation','High-voltage cables / connectors / orange wiring','12 V auxiliary electrical system','Motor controller / inverter condition','Motor / controller cooling system','Isolation / insulation warning status','Battery-management-system warning / fault history','Thermal warning / abnormal battery temperature','Regenerative-braking operation','Emergency disconnect / service plug if equipped']]);
+ return sections;
+}
+function renderTemplateSections(){
+ return getVisibleTemplateSections().map((sec,si)=>`<section class="card section" id="sec-${si}"><div class="section-title"><div><h2>${si+3}. ${esc(sec[0])}</h2><p>Record condition, measurement, exact location and evidence—not only a checkbox.</p></div><span class="helper">${sec[1].length} checkpoints</span></div>
+ <table class="inspection-table"><thead><tr><th>Inspection item</th><th>Condition</th><th>Measurement</th><th>Technician note</th></tr></thead><tbody>
+ ${sec[1].map(item=>renderItem(sec[0],item)).join('')}
+ </tbody></table></section>`).join('')
+}
+function renderConditionalSections(){
+ const offset=getVisibleTemplateSections().length+3;
+ return getConditionalSections().map((sec,si)=>`<section class="card section" id="conditional-${si}"><div class="section-title"><div><h2>${offset+si}. ${esc(sec[0])}</h2><p>Shown automatically from the selected powertrain, final-drive and cooling configuration.</p></div><span class="helper">Conditional · ${sec[1].length} checkpoints</span></div>
+ <table class="inspection-table"><thead><tr><th>Inspection item</th><th>Condition</th><th>Measurement</th><th>Technician note</th></tr></thead><tbody>
+ ${sec[1].map(item=>renderItem(sec[0],item)).join('')}
+ </tbody></table></section>`).join('')
+}
+function renderItem(section,item){const k=key(section,item),s=state.statuses[k]||'';return `<tr data-key="${esc(k)}"><td class="item">${esc(item)}</td><td><div class="status-group">${['good','watch','bad','na'].map(x=>`<button type="button" class="status ${x} ${s===x?'selected':''}" data-status="${x}" title="${x}"></button>`).join('')}</div></td><td><input class="measure" data-measure="${esc(k)}" placeholder="value / unit" value="${esc(state.measures[k]||'')}"></td><td class="note"><input data-note="${esc(k)}" placeholder="Finding, location, cause, evidence…" value="${esc(state.notes[k]||'')}"></td></tr>`}
+
+function renderDamage(){return `<section class="card section" id="damage"><div class="section-title"><div><h2>Motorcycle damage and condition map</h2><p>Select a marker type, then click the diagram. Record the exact area, severity and evidence reference.</p></div><button class="btn ghost no-print" id="clearDamage">Clear markers</button></div>
+<div class="damage-wrap"><div class="vehicle-map" id="vehicleMap">
+<svg viewBox="0 0 420 620" aria-label="Generic motorcycle inspection diagram">
+<g fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <text x="210" y="24" fill="#475569" stroke="none" text-anchor="middle" font-size="14" font-weight="700">TOP VIEW</text>
+  <ellipse cx="210" cy="73" rx="24" ry="48" fill="#334155"/><path d="M210 120 L210 165 M155 150 L265 150 M175 145 Q210 125 245 145"/>
+  <path d="M175 170 Q210 145 245 170 L258 260 Q252 295 210 310 Q168 295 162 260 Z" fill="#e7eef7"/>
+  <path d="M175 315 Q210 292 245 315 L247 390 Q210 420 173 390 Z" fill="#f8fafc"/>
+  <ellipse cx="210" cy="477" rx="25" ry="70" fill="#334155"/><path d="M177 395 L158 448 M243 395 L262 448 M163 435 L135 475 M257 435 L285 475"/>
+  <text x="210" y="570" fill="#475569" stroke="none" text-anchor="middle" font-size="14" font-weight="700">SIDE VIEW</text>
+  <circle cx="88" cy="560" r="42" fill="#fff"/><circle cx="332" cy="560" r="42" fill="#fff"/>
+  <path d="M88 560 L145 505 L240 515 L332 560 M145 505 L172 560 L88 560 M172 560 L245 560 L240 515 M138 488 L112 454 L98 458 M108 462 L152 460 M180 505 Q205 462 245 500 L272 530 M245 500 L300 505 L332 560 M196 520 Q220 500 252 525 L240 555 L185 555 Z" fill="#e7eef7"/>
+  <path d="M205 560 L276 579" stroke="#334155" stroke-width="8"/>
+</g>
+<g fill="#64748b" font-size="12" font-weight="700"><text x="12" y="75">FRONT</text><text x="12" y="485">REAR</text></g>
+</svg>
+</div><div><div class="grid" style="display:grid;grid-template-columns:1fr;gap:9px"><div class="field w12"><label>Marker type</label><select id="markerType"><option value="minor">Minor / cosmetic</option><option value="major">Major / safety or structural</option><option value="note">Information / protection</option></select></div><div class="field w12"><label>Motorcycle area</label><select id="damageCategory"><option>Front wheel / tire</option><option>Front fork / fender</option><option>Headlight / front fairing</option><option>Handlebar / controls</option><option>Fuel tank / center body</option><option>Left fairing / body</option><option>Right fairing / body</option><option>Seat / tail section</option><option>Rear wheel / tire</option><option>Exhaust side</option><option>Engine / lower frame</option><option>Underside</option><option>Luggage / rack</option><option>Other</option></select></div><div class="field w12"><label>Damage category</label><select id="damageKind"><option>Scratch / abrasion</option><option>Dent / deformation</option><option>Chip / gouge</option><option>Crack / broken tab</option><option>Rust / corrosion</option><option>Leak / wetness</option><option>Missing / loose part</option><option>Previous repair</option><option>Heat / exhaust damage</option><option>Do-not-touch area</option><option>Other</option></select></div><div class="field w12"><label>Marker note</label><input id="damageNote" placeholder="e.g., left tank: 6 cm scratch through clear coat"></div></div><h4>Recorded markers</h4><div class="damage-list" id="damageList"></div></div></div></section>`}
+
+function renderConditionalMetricPanels(){
+ const drive=state.vehicle.drivetrain, cooling=state.vehicle.cooling, electric=state.vehicle.powertrain==='Battery Electric';let out='';
+ if(drive==='Chain') out+=`<div class="metric"><h4>Chain-drive measurements</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Chain slack / free play</label><input data-metric="drive.chain.slack" placeholder="mm"></div><div class="field w12"><label>Adjuster position L / R</label><input data-metric="drive.chain.adjusters"></div><div class="field w12"><label>Lubrication condition</label><select data-metric="drive.chain.lubrication"><option>Not assessed</option><option>Correct</option><option>Dry</option><option>Over-lubricated</option><option>Contaminated</option></select></div><div class="field w12"><label>Chain wear / tight spots</label><input data-metric="drive.chain.wear"></div><div class="field w12"><label>Front sprocket</label><input data-metric="drive.chain.frontSprocket"></div><div class="field w12"><label>Rear sprocket</label><input data-metric="drive.chain.rearSprocket"></div></div></div>`;
+ if(drive==='External drive belt') out+=`<div class="metric"><h4>External belt-drive measurements</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Belt deflection / tension</label><input data-metric="drive.externalBelt.tension" placeholder="mm / specification"></div><div class="field w12"><label>Belt wear / cracking</label><input data-metric="drive.externalBelt.wear"></div><div class="field w12"><label>Pulley alignment</label><input data-metric="drive.externalBelt.alignment"></div><div class="field w12"><label>Contamination</label><input data-metric="drive.externalBelt.contamination"></div></div></div>`;
+ if(drive==='CVT belt') out+=`<div class="metric"><h4>Scooter / CVT measurements</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>CVT belt width / wear</label><input data-metric="drive.cvt.beltWidth" placeholder="mm / condition"></div><div class="field w12"><label>Belt age / service interval</label><input data-metric="drive.cvt.interval"></div><div class="field w12"><label>Variator rollers / sliders</label><input data-metric="drive.cvt.rollers"></div><div class="field w12"><label>Clutch shoes / bell</label><input data-metric="drive.cvt.clutch"></div><div class="field w12"><label>Take-off / clutch operation</label><input data-metric="drive.cvt.operation"></div><div class="field w12"><label>Final-reduction oil</label><input data-metric="drive.cvt.finalOil"></div></div></div>`;
+ if(drive==='Shaft drive') out+=`<div class="metric"><h4>Shaft-drive measurements</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Final-drive oil condition / level</label><input data-metric="drive.shaft.oil"></div><div class="field w12"><label>Leak location / severity</label><input data-metric="drive.shaft.leak"></div><div class="field w12"><label>Rotational / spline play</label><input data-metric="drive.shaft.play"></div><div class="field w12"><label>Drive noise / road-test result</label><input data-metric="drive.shaft.noise"></div></div></div>`;
+ if(cooling==='Liquid-cooled') out+=`<div class="metric"><h4>Liquid-cooling measurements</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Coolant level / condition</label><input data-metric="cooling.liquid.coolant"></div><div class="field w12"><label>Coolant concentration / freeze point</label><input data-metric="cooling.liquid.concentration"></div><div class="field w12"><label>Radiator / hose pressure test</label><input data-metric="cooling.liquid.pressureTest"></div><div class="field w12"><label>Cooling-fan operation / trigger temp</label><input data-metric="cooling.liquid.fan"></div></div></div>`;
+ if(cooling==='Air-cooled') out+=`<div class="metric"><h4>Air-cooling measurements</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Cooling-fin condition</label><input data-metric="cooling.air.fins"></div><div class="field w12"><label>Airflow / shrouds / obstruction</label><input data-metric="cooling.air.airflow"></div><div class="field w12"><label>Observed operating temperature</label><input data-metric="cooling.air.temperature" placeholder="°C / observation"></div><div class="field w12"><label>Overheating evidence</label><input data-metric="cooling.air.overheat"></div></div></div>`;
+ if(cooling==='Oil-cooled') out+=`<div class="metric"><h4>Oil-cooling measurements</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Oil-cooler core / airflow</label><input data-metric="cooling.oil.core"></div><div class="field w12"><label>Cooler lines / leakage</label><input data-metric="cooling.oil.lines"></div><div class="field w12"><label>Oil temperature</label><input data-metric="cooling.oil.temperature" placeholder="°C"></div></div></div>`;
+ if(electric) out+=`<div class="metric"><h4>Electric traction system</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Traction battery SOH</label><input data-metric="electric.batterySoh" placeholder="% / diagnostic result"></div><div class="field w12"><label>State of charge at inspection</label><input data-metric="electric.soc" placeholder="%"></div><div class="field w12"><label>Pack voltage / cell balance</label><input data-metric="electric.packVoltage"></div><div class="field w12"><label>Charging-port / pin condition</label><input data-metric="electric.chargePort"></div><div class="field w12"><label>Charger operation</label><input data-metric="electric.charger"></div><div class="field w12"><label>Motor-controller / inverter result</label><input data-metric="electric.controller"></div><div class="field w12"><label>Isolation / insulation result or warning</label><input data-metric="electric.isolation"></div><div class="field w12"><label>Regenerative braking result</label><input data-metric="electric.regen"></div></div></div>`;
+ return out;
+}
+function renderMeasurements(){return `<section class="card section" id="measurements"><div class="section-title"><div><h2>Motorcycle measurements and test values</h2><p>Fields below change automatically for the selected drive system, cooling system and electric powertrain.</p></div></div>
+<div class="metric-grid">
+<div class="metric"><h4>Tires and wheels</h4><div class="corner-grid">${['Front','Rear'].map(c=>`<div class="corner"><strong>${c}</strong><div class="compact"><input data-metric="tire.${c}.tread" placeholder="tread mm"><input data-metric="tire.${c}.psi" placeholder="PSI / kPa"></div><input data-metric="tire.${c}.dateCode" placeholder="date code / manufacture date" style="width:100%;margin-top:7px;border:1px solid #cbd5e1;border-radius:8px;padding:7px"><input data-metric="tire.${c}.size" placeholder="tire size / brand / model" style="width:100%;margin-top:7px;border:1px solid #cbd5e1;border-radius:8px;padding:7px"></div>`).join('')}</div></div>
+<div class="metric"><h4>Brakes</h4><div class="corner-grid">${['Front','Rear'].map(c=>`<div class="corner"><strong>${c}</strong><div class="compact"><input data-metric="brake.${c}.friction" placeholder="pad/shoe mm"><input data-metric="brake.${c}.disc" placeholder="disc/drum mm"></div><input data-metric="brake.${c}.fluid" placeholder="fluid / feel / result" style="width:100%;margin-top:7px;border:1px solid #cbd5e1;border-radius:8px;padding:7px"></div>`).join('')}</div></div>
+${renderConditionalMetricPanels()}
+${state.vehicle.powertrain==='Battery Electric'?'':`<div class="metric"><h4>Battery, charging and starting</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Resting voltage</label><input data-metric="battery.resting" placeholder="12.6 V"></div><div class="field w12"><label>Cranking voltage</label><input data-metric="battery.cranking" placeholder="V"></div><div class="field w12"><label>Charging at idle</label><input data-metric="battery.chargingIdle" placeholder="V"></div><div class="field w12"><label>Charging at test RPM</label><input data-metric="battery.chargingRpm" placeholder="V @ RPM"></div><div class="field w12"><label>Rated / measured CCA</label><input data-metric="battery.cca" placeholder="rated / measured"></div></div></div>`}
+${state.vehicle.powertrain==='Battery Electric'?'':`<div class="metric"><h4>Engine, fluids and temperatures</h4><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field w12"><label>Engine oil condition / level</label><input data-metric="engine.oil"></div>${state.vehicle.cooling==='Liquid-cooled'?`<div class="field w12"><label>Coolant condition / level</label><input data-metric="engine.coolant"></div>`:''}<div class="field w12"><label>Idle speed</label><input data-metric="engine.idleRpm" placeholder="RPM"></div><div class="field w12"><label>Operating temperature</label><input data-metric="engine.temperature" placeholder="°C"></div><div class="field w12"><label>Compression / leakdown</label><input data-metric="engine.compression" placeholder="per cylinder"></div><div class="field w12"><label>Exhaust / emissions observation</label><input data-metric="engine.exhaust"></div></div></div>`}
+<div class="metric"><h4>Diagnostic scan / road test</h4><div class="grid" style="grid-template-columns:1fr"><div class="field w12"><label>Diagnostic result</label><select data-metric="diagnostics.result"><option>Not supported / not scanned</option><option>No codes</option><option>Stored / history codes</option><option>Pending codes</option><option>Active fault codes</option><option>Communication unavailable</option></select></div><div class="field w12"><label>DTC / module / scan summary</label><textarea data-metric="diagnostics.codes" placeholder="Code, module, status and freeze-frame summary"></textarea></div><div class="field w12"><label>Road-test distance and result</label><input data-metric="roadTest.summary" placeholder="km / mi, route, maximum speed, result"></div></div></div>
+</div></section>`}
+
+const photoLabels=['Front / overall','Rear / overall','Left side','Right side','Cockpit / instruments','Odometer','VIN / chassis stamping','Engine number','Front tire / brake','Rear tire / brake','Engine / fluid area','Chain / belt / shaft / CVT','Damage close-up','Repair evidence','Receipt / part label','Accessory / luggage inventory'];
+function renderPhotos(){return `<section class="card section" id="photos"><div class="section-title"><div><h2>Evidence photos</h2><p>Require overview, VIN, odometer and close-up evidence for critical findings.</p></div><span class="helper">JPEG/PNG preview in this prototype</span></div><div class="photo-grid">${photoLabels.map((l,i)=>`<label class="photo-slot" data-photo-slot="${i}">${state.photos[i]?`<img src="${state.photos[i]}" alt="${esc(l)}">`:''}<span>${esc(l)}<br><small>Tap to add</small></span><input type="file" accept="image/*" data-photo="${i}"></label>`).join('')}</div></section>`}
+
+function renderRecommendations(){return `<section class="card section" id="recommendations"><div class="section-title"><div><h2>Findings, recommendations and authorization</h2><p>Separate observed condition, recommended action, estimate status and customer authorization.</p></div></div>
+<div class="grid">
+<div class="field w12"><label>Executive summary</label><textarea data-path="executiveSummary" placeholder="Overall condition, major findings, limitations and roadworthiness statement">${esc(state.executiveSummary||'')}</textarea></div>
+<div class="field w6"><label>Immediate / safety-critical actions</label><textarea data-path="immediateActions" placeholder="Do not drive, tow recommended, repair before sale, etc.">${esc(state.immediateActions||'')}</textarea></div>
+<div class="field w6"><label>Maintenance / monitor actions</label><textarea data-path="maintenanceActions" placeholder="Due soon, reinspect interval, cosmetic options, etc.">${esc(state.maintenanceActions||'')}</textarea></div>
+<div class="field w6"><label>Inspection limitations</label><textarea data-path="limitations" placeholder="No disassembly, inaccessible areas, road test not permitted, wet vehicle, etc.">${esc(state.limitations||'')}</textarea></div>
+<div class="field w6"><label>Customer authorization / decision</label><select data-path="authorization"><option>Pending</option><option>Authorized — all recommended work</option><option>Authorized — selected work only</option><option>Declined — recorded</option><option>Information only</option></select></div>
+</div>
+<div class="sig-wrap" style="margin-top:14px"><div class="signature"><strong>Inspector signature</strong><canvas id="sigInspector" width="600" height="180"></canvas><div class="sig-actions"><input data-path="inspector.signedName" placeholder="Printed name" value="${esc(state.inspector.signedName||'')}"><button class="btn ghost clearSig" data-canvas="sigInspector">Clear</button></div></div><div class="signature"><strong>Customer / owner acknowledgement</strong><canvas id="sigCustomer" width="600" height="180"></canvas><div class="sig-actions"><input data-path="customerSignedName" placeholder="Printed name" value="${esc(state.customerSignedName||'')}"><button class="btn ghost clearSig" data-canvas="sigCustomer">Clear</button></div></div></div>
+<p class="helper" style="margin-top:12px">Acknowledgement confirms receipt of the condition report; it does not automatically authorize repairs unless the authorization field states otherwise.</p>
+</section>`}
+
+function setPath(path,value){const parts=path.split('.');let o=state;parts.forEach((p,i)=>{if(i===parts.length-1)o[p]=value;else o=o[p]||(o[p]={})})}
+function getPath(obj,path){return path.split('.').reduce((o,p)=>o?.[p],obj)}
+function bind(){
+ document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{state.template=b.dataset.template;state.statuses={};state.measures={};state.notes={};render()});
+ document.querySelectorAll('[data-path]').forEach(el=>{const existing=getPath(state,el.dataset.path);if(existing!==undefined&&existing!==null&&existing!=='')el.value=existing;el.oninput=()=>{setPath(el.dataset.path,el.value);if(['vehicle.powertrain','vehicle.drivetrain','vehicle.cooling'].includes(el.dataset.path)){render();return}updateSummary()}});
+ document.querySelectorAll('tr[data-key]').forEach(row=>row.querySelectorAll('[data-status]').forEach(btn=>btn.onclick=()=>{state.statuses[row.dataset.key]=btn.dataset.status;row.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('selected',x===btn));updateSummary()}));
+ document.querySelectorAll('[data-measure]').forEach(el=>el.oninput=()=>{state.measures[el.dataset.measure]=el.value;updateSummary()});
+ document.querySelectorAll('[data-note]').forEach(el=>el.oninput=()=>state.notes[el.dataset.note]=el.value);
+ document.querySelectorAll('[data-metric]').forEach(el=>{el.value=getPath(state.measures,el.dataset.metric)||'';el.oninput=()=>setPath(state.measures,el.dataset.metric,el.value)});
+ document.getElementById('vehicleMap').onclick=e=>{if(e.target.closest('.damage-marker'))return;const r=e.currentTarget.getBoundingClientRect();const x=((e.clientX-r.left)/r.width*100).toFixed(2),y=((e.clientY-r.top)/r.height*100).toFixed(2);state.damage.push({id:crypto.randomUUID?.()||String(Date.now()),x,y,type:document.getElementById('markerType').value,category:document.getElementById('damageCategory').value+' — '+document.getElementById('damageKind').value,note:document.getElementById('damageNote').value});document.getElementById('damageNote').value='';renderDamageMarkers();updateSummary()};
+ document.getElementById('clearDamage').onclick=()=>{state.damage=[];renderDamageMarkers();updateSummary()};
+ document.querySelectorAll('[data-photo]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{state.photos[inp.dataset.photo]=rd.result;render();};rd.readAsDataURL(f)});
+ document.getElementById('saveDraft').onclick=saveDraft;document.getElementById('exportJson').onclick=exportJson;document.getElementById('finalize').onclick=finalize;
+ document.getElementById('decodeVin').onclick=()=>toast('VIN decoder hook: connect to VIN decoding plus regional motorcycle chassis lookup; engine number remains a separate field.');
+ document.querySelectorAll('.clearSig').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.canvas);c.getContext('2d').clearRect(0,0,c.width,c.height);state.signatures[b.dataset.canvas]=null});
+ setupSignature('sigInspector');setupSignature('sigCustomer');renderDamageMarkers();
+}
+function renderDamageMarkers(){const map=document.getElementById('vehicleMap'),list=document.getElementById('damageList');map.querySelectorAll('.damage-marker').forEach(m=>m.remove());state.damage.forEach((d,i)=>{const m=document.createElement('button');m.className='damage-marker marker-'+d.type;m.style.left=d.x+'%';m.style.top=d.y+'%';m.textContent=i+1;m.title=d.category+': '+d.note;m.onclick=e=>{e.stopPropagation();state.damage=state.damage.filter(x=>x.id!==d.id);renderDamageMarkers();updateSummary()};map.appendChild(m)});list.innerHTML=state.damage.length?state.damage.map((d,i)=>`<div class="damage-entry"><strong>#${i+1} ${esc(d.category)}</strong><small>${esc(d.type)} · x ${d.x}% / y ${d.y}%</small><div>${esc(d.note||'No note')}</div></div>`).join(''):'<p class="helper">No damage markers recorded.</p>'}
+function setupSignature(id){const c=document.getElementById(id),ctx=c.getContext('2d');ctx.lineWidth=3;ctx.lineCap='round';let down=false;const pos=e=>{const r=c.getBoundingClientRect(),p=e.touches?.[0]||e;return{x:(p.clientX-r.left)*c.width/r.width,y:(p.clientY-r.top)*c.height/r.height}};const start=e=>{down=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault()};const move=e=>{if(!down)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()};const end=()=>{if(down){down=false;state.signatures[id]=c.toDataURL()}};c.onpointerdown=start;c.onpointermove=move;c.onpointerup=end;c.onpointerleave=end;c.ontouchstart=start;c.ontouchmove=move;c.ontouchend=end;if(state.signatures[id]){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=state.signatures[id]}}
+function currentInspectionSections(){return [...getVisibleTemplateSections(),...getConditionalSections()]}
+function counts(){const visibleKeys=new Set(currentInspectionSections().flatMap(sec=>sec[1].map(item=>key(sec[0],item))));const vals=Object.entries(state.statuses).filter(([k])=>visibleKeys.has(k)).map(([,v])=>v);return{checked:vals.length,good:vals.filter(x=>x==='good').length,watch:vals.filter(x=>x==='watch').length,bad:vals.filter(x=>x==='bad').length,na:vals.filter(x=>x==='na').length,total:[...visibleKeys].length}}
+function updateSummary(){const c=counts();const assessed=Math.max(0,c.checked-c.na);const raw=assessed?Math.round((c.good*100+c.watch*60+c.bad*10)/assessed):null;document.getElementById('scoreValue').textContent=raw??'—';document.getElementById('countChecked').textContent=c.checked+'/'+c.total;document.getElementById('countGood').textContent=c.good;document.getElementById('countWatch').textContent=c.watch;document.getElementById('countBad').textContent=c.bad;document.getElementById('countPhotos').textContent=Object.keys(state.photos).length;document.getElementById('countDamage').textContent=state.damage.length;const complete=Math.round((c.checked/c.total)*85 + (state.vehicle.vin?5:0)+(state.vehicle.odometer?3:0)+(state.inspector.name?3:0)+(Object.keys(state.photos).length?4:0));document.getElementById('progressFill').style.width=Math.min(100,complete)+'%';document.getElementById('progressText').textContent=Math.min(100,complete)+'%';const b=document.getElementById('safetyBadge');if(!assessed)b.textContent='Not assessed';else if(c.bad)b.textContent='Immediate action present';else if(c.watch)b.textContent='Service / monitor';else b.textContent='No urgent finding';document.querySelectorAll('[id^="badge-sec-"]').forEach((el,i)=>{const sec=getVisibleTemplateSections()[i];if(sec)el.textContent=sec[1].filter(item=>state.statuses[key(sec[0],item)]).length+'/'+sec[1].length});document.querySelectorAll('[id^="badge-conditional-"]').forEach((el,i)=>{const sec=getConditionalSections()[i];if(sec)el.textContent=sec[1].filter(item=>state.statuses[key(sec[0],item)]).length+'/'+sec[1].length})}
+function validate(){const errors=[];if(!state.vehicle.vin)errors.push('VIN / chassis number');if(!state.vehicle.odometer)errors.push('odometer');if(!state.inspector.name)errors.push('inspector name');const electric=state.vehicle.powertrain==='Battery Electric';if(!electric && (!state.vehicle.engineCC || Number(state.vehicle.engineCC)<49))errors.push('engine displacement of 49cc or more');if(electric && !state.vehicle.motorPowerKw)errors.push('electric motor rated power');if(counts().checked<Math.ceil(counts().total*.8))errors.push('at least 80% of visible checkpoints assessed');const visibleKeys=new Set(currentInspectionSections().flatMap(sec=>sec[1].map(item=>key(sec[0],item))));const immediateMissing=Object.entries(state.statuses).filter(([k,v])=>visibleKeys.has(k)&&v==='bad'&&(!String(state.notes[k]||'').trim()));if(immediateMissing.length)errors.push('a technician note for every visible immediate/unsafe finding');return errors}
+function saveDraft(){localStorage.setItem('inspection365MotorcycleDraft',JSON.stringify(state));toast('Draft saved in this browser.')}
+function exportJson(){const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(state.vehicle.vin||'motorcycle')+'-'+state.template+'-motorcycle-inspection.json';a.click();URL.revokeObjectURL(a.href)}
+function finalize(){const errors=validate();if(errors.length){toast('Cannot finalize: '+errors.join(', '));return}state.finalized=true;state.finalizedAt=new Date().toISOString();state.reportId='365-MOTO-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,8).toUpperCase();saveDraft();toast('Inspection finalized. Production should now lock the motorcycle report and create a VIN/chassis history event.');render()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),3200)}
+try{const d=JSON.parse(localStorage.getItem('inspection365MotorcycleDraft'));if(d&&confirm('A local 365 inspection draft exists. Restore it?'))state=d}catch{}
+render();
+</script>
+</body>
+</html>

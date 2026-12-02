@@ -2,7 +2,7 @@
  * Modules supported by the standalone 365 Motor Sales shop manager.
  *
  * Keep this list deliberately small. The cloned database may still contain
- * All Business 365 module rows, but those rows must not make unrelated
+ * 365 Motor Sales module rows, but those rows must not make unrelated
  * products visible in this application.
  */
 export const SUPPORTED_MODULE_SLUGS = [

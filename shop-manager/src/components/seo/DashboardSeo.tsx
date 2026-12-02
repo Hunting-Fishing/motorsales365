@@ -12,7 +12,7 @@ export const DashboardSeo: React.FC = () => {
     "description": "Professional dashboard for managing work orders, tracking equipment maintenance, and monitoring shop performance metrics",
     "mainEntity": {
       "@type": "SoftwareApplication",
-      "name": `${shopName || "All Business 365"} Dashboard`,
+      "name": `${shopName || "365 Motor Sales"} Dashboard`,
       "applicationCategory": "BusinessApplication"
     }
   };
@@ -24,7 +24,7 @@ export const DashboardSeo: React.FC = () => {
 
   return (
     <EnhancedSeoHead
-      title={`Work Order Management Dashboard - ${shopName || "All Business 365"}`}
+      title={`Work Order Management Dashboard - ${shopName || "365 Motor Sales"}`}
       description="Monitor your automotive shop's performance with our comprehensive dashboard. Track work orders, equipment maintenance, inventory levels, and team efficiency in real-time."
       keywords="work order dashboard, shop management dashboard, automotive service dashboard, equipment maintenance tracking, inventory management system"
       structuredData={structuredData}

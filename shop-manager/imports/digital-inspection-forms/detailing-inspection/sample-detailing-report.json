@@ -1,0 +1,38 @@
+{
+  "schema": "365.detailing.precheck.v1",
+  "status": "DRAFT",
+  "vehicle": {
+    "vin": "SAMPLEVIN123456789",
+    "plate": "ABC-1234",
+    "odometer": 48210,
+    "unit": "km"
+  },
+  "services": [
+    {
+      "code": "full_detail",
+      "price": 4500,
+      "currency": "PHP"
+    }
+  ],
+  "examples": {
+    "existingCondition": {
+      "itemCode": "scratches",
+      "status": "EXISTING",
+      "note": "Light scratches on left rear door",
+      "evidenceReference": "Photo 11"
+    },
+    "serviceLimitation": {
+      "itemCode": "film_edge_lift",
+      "status": "LIMIT",
+      "note": "Lifted PPF edge\u2014avoid pressure",
+      "evidenceReference": "Marker 2"
+    },
+    "stopWork": {
+      "itemCode": "sharps_hazard",
+      "status": "STOP",
+      "note": "Suspected sharp object under driver seat",
+      "evidenceReference": "Photo 12",
+      "managerReviewRequired": true
+    }
+  }
+}
