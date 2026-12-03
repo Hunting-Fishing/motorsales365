@@ -123,6 +123,7 @@ export function FitmentBar({ onContextChange }: Props) {
                 key={id}
                 type="button"
                 onClick={() => setMode(id)}
+                aria-label={label}
                 aria-pressed={active}
                 className={`flex flex-1 items-center justify-center gap-2 px-4 py-3.5 text-xs font-bold uppercase tracking-widest transition lg:justify-start lg:border-l-4 ${
                   active
