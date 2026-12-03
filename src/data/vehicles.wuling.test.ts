@@ -216,12 +216,12 @@ describe("Wuling stable model union", () => {
     for (const range of Object.values(existingYears)) expect(Object.isFrozen(range)).toBe(true);
   });
 
-  it("preserves the existing current-year-plus-one through 1920 dropdown contract", () => {
+  it("preserves the existing current-year-plus-one through 1885 dropdown contract", () => {
     const current = new Date().getFullYear();
     const years = getYearOptions();
     expect(years[0]).toBe(current + 1);
-    expect(years.at(-1)).toBe(1920);
-    expect(years).toHaveLength(current + 2 - 1920);
+    expect(years.at(-1)).toBe(1885);
+    expect(years).toHaveLength(current + 2 - 1885);
     expect(years.every((year, index) => index === 0 || years[index - 1] === year + 1)).toBe(true);
   });
 });

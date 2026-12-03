@@ -48,6 +48,7 @@ import { Route as DocumentCheckRouteImport } from './routes/document-check'
 import { Route as DispatchRouteImport } from './routes/dispatch'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as BundlesRouteImport } from './routes/bundles'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -590,6 +591,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyRoute = CompanyRouteImport.update({
@@ -2479,6 +2485,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/company': typeof CompanyRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/dispatch': typeof DispatchRouteWithChildren
@@ -2866,6 +2873,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/company': typeof CompanyRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/export': typeof ExportRouteWithChildren
   '/features': typeof FeaturesRoute
@@ -3241,6 +3249,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/company': typeof CompanyRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/dispatch': typeof DispatchRouteWithChildren
@@ -3631,6 +3640,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bundles'
     | '/company'
+    | '/compare'
     | '/contact'
     | '/dashboard'
     | '/dispatch'
@@ -4018,6 +4028,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bundles'
     | '/company'
+    | '/compare'
     | '/contact'
     | '/export'
     | '/features'
@@ -4392,6 +4403,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bundles'
     | '/company'
+    | '/compare'
     | '/contact'
     | '/dashboard'
     | '/dispatch'
@@ -4782,6 +4794,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BundlesRoute: typeof BundlesRoute
   CompanyRoute: typeof CompanyRoute
+  CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   DispatchRoute: typeof DispatchRouteWithChildren
@@ -5188,6 +5201,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/company': {
@@ -8673,6 +8693,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BundlesRoute: BundlesRoute,
   CompanyRoute: CompanyRoute,
+  CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRouteWithChildren,
   DispatchRoute: DispatchRouteWithChildren,
