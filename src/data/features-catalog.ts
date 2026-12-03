@@ -24,6 +24,7 @@ export type FeatureModule =
 
 export type Feature = {
   id: string;
+  capabilityId?: string; // explicit shared capability identity; article IDs stay stable
   module: FeatureModule;
   name: string;
   pitch: string;
@@ -1635,6 +1636,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "slug-redirects",
+    capabilityId: "slug-history",
     module: "marketplace",
     name: "Rename-safe slug history",
     pitch: "Rename your shop slug — old QR codes and shared links still work.",
@@ -2049,6 +2051,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "network-inquiries",
+    capabilityId: "inquiry-lifecycle",
     module: "parts-network",
     name: "Inquiry lifecycle: Pending → Accepted → Rejected",
     pitch: "Structured request/response so both sides know where things stand.",
@@ -2337,6 +2340,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "rm-live-auctions",
+    capabilityId: "rm-auctions",
     module: "marketplace",
     name: "Live auctions for vehicles & parts",
     pitch: "Coming soon: timed and live-room bidding on select inventory.",
@@ -2354,6 +2358,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "rm-vehicle-history",
+    capabilityId: "rm-vhistory",
     module: "trust-safety",
     name: "Vehicle history badges",
     pitch: "Coming soon: accident, flood, and service history badges on listings.",

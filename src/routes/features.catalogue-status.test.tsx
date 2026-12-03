@@ -50,7 +50,7 @@ vi.mock("@/components/features/comparison-table", () => ({
 
 const Page = Route.options.component as React.ComponentType;
 const statuses = ["live", "beta", "new", "roadmap"] as const;
-const expectedCounts: Record<FeatureStatus, number> = { live: 93, beta: 9, new: 4, roadmap: 14 };
+const expectedCounts: Record<FeatureStatus, number> = { live: 91, beta: 9, new: 4, roadmap: 12 };
 const statusLabels: Record<FeatureStatus, string> = {
   live: "Live",
   beta: "Beta",
@@ -58,7 +58,7 @@ const statusLabels: Record<FeatureStatus, string> = {
   roadmap: "Roadmap",
 };
 const explanation =
-  "Counts use unique catalogue IDs and their stated labels, not verified release availability. Beta and New are separate from Live.";
+  "Counts use declared capability IDs within each stated label. Multiple articles can share one count; labels are not verified release availability. Beta and New are separate from Live.";
 const firstById = new Map<string, Feature>();
 for (const entry of FEATURES) if (!firstById.has(entry.id)) firstById.set(entry.id, entry);
 const unique = Array.from(firstById.values());
@@ -108,8 +108,11 @@ function expectRendered(expected: Feature[]) {
       expect(section.querySelectorAll('[class~="group/row"]')).toHaveLength(matching.length);
       const heading = within(section).getByRole("heading", { level: 2 });
       expect(heading).toHaveTextContent(mod.label);
+      const capabilityCount = new Set(matching.map((entry) => entry.capabilityId ?? entry.id)).size;
       expect(heading).toHaveTextContent(
-        new RegExp(`·\\s*${matching.length} feature${matching.length === 1 ? "" : "s"}`),
+        new RegExp(
+          `·\\s*${capabilityCount} ${capabilityCount === 1 ? "capability" : "capabilities"}`,
+        ),
       );
     }
   }
@@ -162,11 +165,11 @@ afterEach(() => {
 
 // Actual helper/catalogue/page/ModuleSection/FeatureRow/StatusBadge and installed
 // UI execute. Only four tests mount a page; pure fixtures handle other vectors.
-// Counts describe stated labels for exact unique IDs, not unique capabilities,
-// verified release availability, permissions, screenshot/clipboard behavior,
+// Counts describe stated labels for declared capability identities, not verified
+// unique workflows, release availability, permissions, screenshot/clipboard behavior,
 // destination services, Auth/provider/browser/device or complete A15 acceptance.
 describe("feature catalogue summary", () => {
-  it("counts the current exact labels once per ID and keeps the first rm-loans object/copy without mutating raw data", () => {
+  it("counts declared capability labels and keeps the first rm-loans object/copy without mutating raw data", () => {
     const refs = [...FEATURES];
     const snapshot = FEATURES.map((entry) => ({
       ...entry,
@@ -175,7 +178,7 @@ describe("feature catalogue summary", () => {
     }));
     const result = getFeatureCatalogueSummary(FEATURES);
     expect(result.counts).toEqual(expectedCounts);
-    expect(Object.values(result.counts).reduce((sum, count) => sum + count, 0)).toBe(120);
+    expect(Object.values(result.counts).reduce((sum, count) => sum + count, 0)).toBe(116);
     expect(result.features).toHaveLength(120);
     expect(result.features.map((entry) => entry.id)).toEqual(unique.map((entry) => entry.id));
     const loans = FEATURES.filter((entry) => entry.id === "rm-loans");
@@ -223,6 +226,7 @@ describe("feature catalogue summary", () => {
     expect(getFeatureCatalogueSummary(Object.freeze([]))).toEqual({
       features: [],
       counts: emptyCounts(),
+      capabilityCount: 0,
     });
   });
 
