@@ -8,6 +8,7 @@ import { MobileTabBar } from "./mobile-tab-bar";
 import { FloatingHelpWidget } from "./support/floating-help-widget";
 import { NotificationsListener } from "./notifications-listener";
 import bannerImage from "@/assets/banner.webp";
+import { isOperationalLayoutPath } from "@/lib/operational-layout";
 
 // Hotspots overlaid on the banner image's tile strip.
 // Coordinates are normalized percentages of the banner so they stay aligned
@@ -70,45 +71,47 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
       <PaymentTestModeBanner />
-      <div className="relative block bg-white">
-        <img
-          src={bannerImage}
-          alt="365 Motor Sales — Buy, Sell, List Vehicles & Equipment across the Philippines"
-          className="h-auto w-full object-contain object-center"
-          loading="eager"
-        />
-        {/* Logo area → home */}
-        <Link
-          to="/"
-          aria-label="365 Motor Sales home"
-          title="Home"
-          className="absolute rounded-md transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          style={{ left: "24%", top: "8%", width: "28%", height: "60%" }}
-        />
-        {/* Category tile hotspots */}
-        {HOTSPOTS.map((h) =>
-          "params" in h ? (
-            <Link
-              key={h.label}
-              to={h.to}
-              params={h.params}
-              aria-label={h.label}
-              title={h.label}
-              className="absolute rounded-md transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              style={{ left: h.left, width: h.width, top: TILE_TOP, height: TILE_HEIGHT }}
-            />
-          ) : (
-            <Link
-              key={h.label}
-              to={h.to}
-              aria-label={h.label}
-              title={h.label}
-              className="absolute rounded-md transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              style={{ left: h.left, width: h.width, top: TILE_TOP, height: TILE_HEIGHT }}
-            />
-          ),
-        )}
-      </div>
+      {!isOperationalLayoutPath(pathname) && (
+        <div className="relative block bg-white">
+          <img
+            src={bannerImage}
+            alt="365 Motor Sales — Buy, Sell, List Vehicles & Equipment across the Philippines"
+            className="h-auto w-full object-contain object-center"
+            loading="eager"
+          />
+          {/* Logo area → home */}
+          <Link
+            to="/"
+            aria-label="365 Motor Sales home"
+            title="Home"
+            className="absolute rounded-md transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            style={{ left: "24%", top: "8%", width: "28%", height: "60%" }}
+          />
+          {/* Category tile hotspots */}
+          {HOTSPOTS.map((h) =>
+            "params" in h ? (
+              <Link
+                key={h.label}
+                to={h.to}
+                params={h.params}
+                aria-label={h.label}
+                title={h.label}
+                className="absolute rounded-md transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                style={{ left: h.left, width: h.width, top: TILE_TOP, height: TILE_HEIGHT }}
+              />
+            ) : (
+              <Link
+                key={h.label}
+                to={h.to}
+                aria-label={h.label}
+                title={h.label}
+                className="absolute rounded-md transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                style={{ left: h.left, width: h.width, top: TILE_TOP, height: TILE_HEIGHT }}
+              />
+            ),
+          )}
+        </div>
+      )}
       <div className="sticky top-0 z-50">
         <SiteHeader />
       </div>

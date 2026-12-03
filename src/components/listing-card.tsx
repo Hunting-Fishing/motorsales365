@@ -34,6 +34,7 @@ import { useListingPriceTrend } from "@/hooks/use-listing-price-trend";
 import { useListingPromo } from "@/hooks/use-listing-promo";
 import { deriveTrustSignals } from "@/lib/trust-signals";
 import { getSellerTier } from "@/lib/listing-tier";
+import { CompareToggle } from "@/components/listings/compare-toggle";
 import { cn } from "@/lib/utils";
 
 export interface ListingCardData {
@@ -456,6 +457,7 @@ export function ListingCard({
           )}
         </div>
       </Link>
+      <CompareToggle id={listing.id} title={listing.title} />
       {showServices && (
         <div className="border-t border-border px-4 pb-4 pt-2">
           <ServiceStrip listingId={listing.id} vehicleSummary={listing.title} compact />

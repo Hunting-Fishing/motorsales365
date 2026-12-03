@@ -19,8 +19,8 @@ const FAQ = [
     a: "Once approved, your inventory in 365 Shop Manager becomes visible to other partner shops (only stock levels and location — never your cost or supplier). You can source urgently needed parts from a nearby partner instead of losing the job.",
   },
   {
-    q: "What is the shared customer CRM?",
-    a: "With customer consent, a unified profile follows the vehicle and owner across partner shops — service history, previous quotes, notes. Customers get better service; you get warm context on first visit. Details are explained in our Privacy Policy.",
+    q: "Is shared customer CRM available?",
+    a: "Not yet. Cross-shop CRM is planned: customer consent and revocation must govern sharing of service history, quotes, and notes across partner shops. Current shop-scoped customer records and owner-shared vehicle summaries are separate, narrower workflows.",
   },
   {
     q: "Are there fees?",

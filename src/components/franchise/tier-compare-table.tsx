@@ -29,7 +29,8 @@ export function TierCompareTable({ tiers }: { tiers: FranchiseTier[] }) {
     },
     {
       label: "Shared customer CRM",
-      get: (t) => (t.includes_shared_crm ? <Check className="text-primary" /> : <X className="text-muted-foreground" />),
+      get: (t) =>
+        t.includes_shared_crm ? <span>Planned</span> : <X className="text-muted-foreground" />,
     },
     {
       label: "Branding",

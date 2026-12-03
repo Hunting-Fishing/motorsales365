@@ -3,6 +3,7 @@ import { Accordion } from "@/components/ui/accordion";
 import { FeatureRow } from "./feature-row";
 import type { Feature, FeatureModule } from "@/data/features-catalog";
 import { MODULES } from "@/data/features-catalog";
+import { getFeatureCatalogueSummary } from "@/lib/feature-catalogue-summary";
 import type { LatestScreenshot } from "./feature-screenshot";
 
 export function ModuleSection({
@@ -17,6 +18,7 @@ export function ModuleSection({
   const mod = MODULES.find((m) => m.id === moduleId);
   if (!mod || features.length === 0) return null;
   const Icon = (Icons as any)[mod.icon] ?? Icons.Star;
+  const { capabilityCount } = getFeatureCatalogueSummary(features);
 
   return (
     <section id={mod.id} className="scroll-mt-40">
@@ -28,7 +30,7 @@ export function ModuleSection({
           <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
             {mod.label}
             <span className="ml-2 text-sm font-medium text-muted-foreground">
-              · {features.length} feature{features.length === 1 ? "" : "s"}
+              · {capabilityCount} {capabilityCount === 1 ? "capability" : "capabilities"}
             </span>
           </h2>
           <p className="text-sm text-muted-foreground">{mod.intro}</p>
