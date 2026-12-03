@@ -75,11 +75,71 @@ const marketError = "Comparison market information could not be loaded.";
 const listings = state.registrations[0];
 const market = state.registrations[1];
 const id = (n = 1) => `a1000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+// Independent expected projection/category contract, not imported from the implementation.
+const categoryFields = [
+  ["body_type", "car"],
+  ["drivetrain", "car"],
+  ["mileage_km", "car"],
+  ["moto_type", "motorcycle"],
+  ["engine_cc", "motorcycle"],
+  ["moto_condition", "motorcycle"],
+  ["equipment_type", "equipment"],
+  ["brand", "equipment"],
+  ["hours", "equipment"],
+  ["operating_weight_tons", "equipment"],
+  ["attachment_type", "equipment"],
+  ["rental_or_sale", "equipment"],
+  ["with_operator", "equipment"],
+  ["boat_type", "boat"],
+  ["hull_material", "boat"],
+  ["boat_engine_type", "boat"],
+  ["length_ft", "boat"],
+  ["boat_usage", "boat"],
+  ["trailer_included", "boat"],
+  ["airworthiness", "airplane"],
+  ["maintenance_logs", "airplane"],
+  ["engine_hours", "airplane"],
+  ["airport_code", "airplane"],
+  ["aircraft_seller", "airplane"],
+  ["inspection_required", "airplane"],
+] as const;
+const categoryDefaults = {
+  body_type: null,
+  drivetrain: null,
+  mileage_km: null,
+  moto_type: null,
+  engine_cc: null,
+  moto_condition: null,
+  equipment_type: null,
+  brand: null,
+  hours: null,
+  operating_weight_tons: null,
+  attachment_type: null,
+  rental_or_sale: null,
+  with_operator: null,
+  boat_type: null,
+  hull_material: null,
+  boat_engine_type: null,
+  length_ft: null,
+  boat_usage: null,
+  trailer_included: null,
+  airworthiness: null,
+  maintenance_logs: null,
+  engine_hours: null,
+  airport_code: null,
+  aircraft_seller: null,
+  inspection_required: null,
+};
+const categoryProjection = categoryFields
+  .map(([field]) => `${field}:attributes->>${field}`)
+  .join(",");
 const projection =
   "id,title,category_slug,status,price_php,monthly_php,down_payment_php,price_hidden,negotiable,region,city,lat,lng,seller_type," +
   "make:attributes->>make,model:attributes->>model,year:attributes->>year,engine:attributes->>engine," +
   "transmission:attributes->>transmission,fuel:attributes->>fuel,part_type:attributes->>part_type," +
-  "part_brand:attributes->>part_brand,oem_aftermarket:attributes->>oem_aftermarket,listing_media(url,type,sort_order)";
+  "part_brand:attributes->>part_brand,oem_aftermarket:attributes->>oem_aftermarket," +
+  categoryProjection +
+  ",listing_media(url,type,sort_order)";
 const marketProjection =
   "id,category_slug,status,price_hidden,price_php,monthly_php,down_payment_php,region,city," +
   "make:attributes->>make,model:attributes->>model,year:attributes->>year";
@@ -108,6 +168,7 @@ function row(n = 1) {
     part_type: null,
     part_brand: null,
     oem_aftermarket: null,
+    ...categoryDefaults,
     listing_media: [{ url: "https://comparison.invalid/photo.jpg", type: "photo", sort_order: 0 }],
   };
 }
@@ -265,6 +326,7 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
             partBrand: null,
             oemAftermarket: null,
           },
+          categorySpecs: { ...categoryDefaults },
           coverUrl: "https://comparison.invalid/photo.jpg",
           seller: { type: "private", verification: "unavailable", tier: "unavailable" },
         },
@@ -383,13 +445,165 @@ describe("anonymous comparison listing and market server reads (synthetic SDK tr
       .mockReturnValueOnce(secondTransport.client);
     const first = await runListings();
     first.listings[0].specs.make = "LOCAL MUTATION";
+    first.listings[0].categorySpecs.body_type = "LOCAL CATEGORY MUTATION";
     first.listings[0].pricing.askingPhp = 1;
     const second = await runListings();
     expect(state.createClient).toHaveBeenCalledTimes(2);
     expect(second.listings[0].specs.make).toBe("Synthetic make");
+    expect(second.listings[0].categorySpecs.body_type).toBeNull();
     expect(second.listings[0].pricing.askingPhp).toBe(100000);
     expect(first.listings[0]).not.toBe(second.listings[0]);
     expect(first.listings[0].specs).not.toBe(second.listings[0].specs);
+    expect(first.listings[0].categorySpecs).not.toBe(second.listings[0].categorySpecs);
+  });
+  it("selects exactly the additional 25 technical JSON-text aliases without raw/private fields", async () => {
+    const transport = wire(response([row()]));
+    const result = await runListings();
+    const selected = transport.calls.find((call) => call.method === "select")?.args[0];
+    expect(selected).toBe(projection);
+    expect(categoryFields).toHaveLength(25);
+    expect(new Set(categoryFields.map(([field]) => field)).size).toBe(25);
+    expect(Object.keys(result.listings[0].categorySpecs)).toEqual(
+      categoryFields.map(([field]) => field),
+    );
+    expect(typeof selected).toBe("string");
+    const aliases = (selected as string)
+      .split(",")
+      .filter((part) => part.includes(":attributes->>"));
+    expect(aliases).toHaveLength(34); // Original nine plus these 25 additive fields.
+    for (const [field] of categoryFields)
+      expect(aliases.filter((part) => part === `${field}:attributes->>${field}`)).toHaveLength(1);
+    for (const forbidden of [
+      "*",
+      "user_id",
+      "vehicle_id",
+      "vin",
+      "plate",
+      "serial",
+      "email",
+      "phone",
+      "contact",
+      "private",
+      "document",
+      "profile",
+      "subscription",
+      "verification",
+      "trust",
+    ])
+      expect(selected).not.toContain(forbidden);
+  });
+  it("keeps only each exact supported category's values while returning all 25 own nullable keys", async () => {
+    for (const category of ["car", "motorcycle", "equipment", "boat", "airplane", "parts", "Car"]) {
+      const source: Record<string, unknown> = { ...row(), category_slug: category };
+      for (const [field] of categoryFields) source[field] = `  ${field} synthetic value  `;
+      Object.freeze(source);
+      wire(response([source]));
+      const result = await runListings();
+      const values = result.listings[0].categorySpecs;
+      expect(values).toEqual(
+        Object.fromEntries(
+          categoryFields.map(([field, allowed]) => [
+            field,
+            category === allowed ? `  ${field} synthetic value  ` : null,
+          ]),
+        ),
+      );
+      expect(Object.keys(values)).toEqual(categoryFields.map(([field]) => field));
+      for (const [field] of categoryFields) expect(Object.hasOwn(values, field)).toBe(true);
+      expect(result.listings[0].specs.make).toBe("Synthetic make");
+      expect(source.body_type).toBe("  body_type synthetic value  ");
+    }
+  });
+  it("requires every selected technical alias to be own, including unsupported categories", async () => {
+    let previous: unknown;
+    for (const [field] of categoryFields) {
+      for (const inherited of [false, true]) {
+        const source: Record<string, unknown> = { ...row(), category_slug: "parts" };
+        delete source[field];
+        if (inherited) Object.setPrototypeOf(source, { [field]: "INHERITED MUST NOT COUNT" });
+        wire(response([source]));
+        const failure = await generic(runListings(), listingError);
+        expect(failure).not.toBe(previous);
+        previous = failure;
+      }
+    }
+  });
+  it("validates all 25 nullable-string aliases before unsupported-category redaction", async () => {
+    for (const [field] of categoryFields) {
+      wire(response([{ ...row(), category_slug: "parts", [field]: 123 }]));
+      await generic(runListings(), listingError);
+    }
+    for (const value of [undefined, true, false, [], {}, 0]) {
+      wire(response([{ ...row(), body_type: value }]));
+      await generic(runListings(), listingError);
+    }
+  });
+  it("snapshots each admitted technical alias exactly once and never reads private extras", async () => {
+    const source: Record<string, unknown> = { ...row() };
+    const reads = new Map<string, number>();
+    for (const [field] of categoryFields)
+      Object.defineProperty(source, field, {
+        enumerable: true,
+        get: () => {
+          reads.set(field, (reads.get(field) ?? 0) + 1);
+          return `${field} snapshot`;
+        },
+      });
+    for (const field of [
+      "attributes",
+      "user_id",
+      "vehicle_id",
+      "vin",
+      "plate_number",
+      "serial_number",
+      "email",
+      "phone",
+      "private_notes",
+      "documents",
+      "profiles",
+      "subscriptions",
+      "seller_verified",
+      "registration_status",
+    ])
+      Object.defineProperty(source, field, {
+        get: () => {
+          throw new Error("PRIVATE EXTRA MUST NOT BE READ");
+        },
+      });
+    Object.freeze(source);
+    wire(response([source]));
+    const result = await runListings();
+    expect([...reads.entries()]).toEqual(categoryFields.map(([field]) => [field, 1]));
+    expect(result.listings[0].categorySpecs.body_type).toBe("body_type snapshot");
+    expect(result.listings[0].categorySpecs.boat_type).toBeNull();
+    expect(Object.keys(result.listings[0])).toEqual([
+      "id",
+      "title",
+      "categorySlug",
+      "status",
+      "pricing",
+      "location",
+      "specs",
+      "categorySpecs",
+      "coverUrl",
+      "seller",
+    ]);
+  });
+  it("rejects a throwing selected alias for the whole response with a fresh generic error", async () => {
+    const privateFailure = new Error("PRIVATE TECHNICAL ALIAS FAILURE");
+    const bad: Record<string, unknown> = { ...row(2), category_slug: "parts" };
+    Object.defineProperty(bad, "body_type", {
+      get: () => {
+        throw privateFailure;
+      },
+    });
+    wire(response([row(1), bad]));
+    const first = await generic(runListings({ ids: [id(1), id(2)] }), listingError);
+    expect(first).not.toBe(privateFailure);
+    wire(response([row(1), bad]));
+    const second = await generic(runListings({ ids: [id(1), id(2)] }), listingError);
+    expect(second).not.toBe(first);
+    expect(second).not.toBe(privateFailure);
   });
   it.each([
     ["asking", "price_php", 100001],

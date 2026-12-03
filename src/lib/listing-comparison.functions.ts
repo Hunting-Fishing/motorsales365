@@ -2,6 +2,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import {
+  COMPARISON_CATEGORY_SPEC_KEYS,
+  COMPARISON_CATEGORY_SPEC_PROJECTION,
+  getComparisonCategorySpecs,
+  type ComparisonCategorySpecKey,
+} from "@/lib/comparison-category-specs";
 
 const PUBLIC_365_URL = "https://wjxaajgvddtrxxtocxen.supabase.co";
 const SAMPLE_LIMIT = 200 as const;
@@ -59,6 +65,7 @@ export type PublicComparisonListing = {
     partBrand: string | null;
     oemAftermarket: string | null;
   };
+  categorySpecs: Record<ComparisonCategorySpecKey, string | null>;
   coverUrl: string | null;
   seller: {
     type: "private" | "business" | "staff";
@@ -103,13 +110,16 @@ const COMPARISON_FIELDS = [
   "lng",
   "seller_type",
   ...SPEC_FIELDS,
+  ...COMPARISON_CATEGORY_SPEC_KEYS,
   "listing_media",
 ] as const;
 const COMPARISON_SELECT =
   "id,title,category_slug,status,price_php,monthly_php,down_payment_php,price_hidden,negotiable,region,city,lat,lng,seller_type," +
   "make:attributes->>make,model:attributes->>model,year:attributes->>year,engine:attributes->>engine," +
   "transmission:attributes->>transmission,fuel:attributes->>fuel,part_type:attributes->>part_type," +
-  "part_brand:attributes->>part_brand,oem_aftermarket:attributes->>oem_aftermarket,listing_media(url,type,sort_order)";
+  "part_brand:attributes->>part_brand,oem_aftermarket:attributes->>oem_aftermarket," +
+  COMPARISON_CATEGORY_SPEC_PROJECTION +
+  ",listing_media(url,type,sort_order)";
 const MARKET_FIELDS = [
   "id",
   "category_slug",
@@ -192,6 +202,19 @@ function cover(value: unknown): string | null {
     throw new Error("Invalid cover URL.");
   return url;
 }
+function categorySpecs(
+  row: Record<string, unknown>,
+  category: string,
+): Record<ComparisonCategorySpecKey, string | null> {
+  const allowed = new Set(getComparisonCategorySpecs(category).map((field) => field.key));
+  return Object.fromEntries(
+    COMPARISON_CATEGORY_SPEC_KEYS.map((key) => {
+      // Validate every selected own alias before redacting other categories.
+      const value = nullableText(row[key]);
+      return [key, allowed.has(key) ? value : null];
+    }),
+  ) as Record<ComparisonCategorySpecKey, string | null>;
+}
 function listing(value: unknown): PublicComparisonListing {
   const row = fields(value, COMPARISON_FIELDS);
   const id = identifier(row.id);
@@ -238,6 +261,7 @@ function listing(value: unknown): PublicComparisonListing {
       partBrand: nullableText(row.part_brand),
       oemAftermarket: nullableText(row.oem_aftermarket),
     },
+    categorySpecs: categorySpecs(row, categorySlug),
     coverUrl: cover(row.listing_media),
     seller: { type, verification: "unavailable", tier: "unavailable" },
   };

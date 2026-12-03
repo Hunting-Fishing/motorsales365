@@ -12,6 +12,10 @@ import {
 } from "@/hooks/use-listing-comparison";
 import { getComparisonListings, getComparisonMarket } from "@/lib/listing-comparison.functions";
 import { comparisonDistanceKm, summarizeComparisonPrices } from "@/lib/comparison-summary";
+import {
+  COMPARISON_CATEGORY_SPECS,
+  formatComparisonCategorySpec,
+} from "@/lib/comparison-category-specs";
 
 export const Route = createFileRoute("/compare")({
   head: () => ({
@@ -102,6 +106,11 @@ function ComparisonRead({ ids }: { ids: readonly string[] }) {
       </section>
     );
   const { listings, unavailableIds } = query.data;
+  const categorySpecs = COMPARISON_CATEGORY_SPECS.filter((field) =>
+    listings.some((listing) =>
+      field.categories.some((category) => category === listing.categorySlug),
+    ),
+  );
   const remove = (id: string) => toggleComparisonId(id);
   const first = listings[0];
   return (
@@ -172,6 +181,21 @@ function ComparisonRead({ ids }: { ids: readonly string[] }) {
               {locationMessage}
             </p>
           </div>
+          {categorySpecs.length > 0 && (
+            <div className="space-y-1 text-xs text-muted-foreground">
+              <p>
+                Category-specific technical details are seller-supplied claims. They do not
+                establish verified condition, airworthiness or the completeness or authenticity of
+                maintenance logs.
+              </p>
+              {listings.some((listing) => listing.categorySlug === "equipment") && (
+                <p>
+                  Vehicle capacity rating uses the listing editor&apos;s label; the stored hours
+                  field has no verified unit.
+                </p>
+              )}
+            </div>
+          )}
           <div
             className="overflow-x-auto rounded-xl border bg-card"
             tabIndex={0}
@@ -264,6 +288,19 @@ function ComparisonRead({ ids }: { ids: readonly string[] }) {
                           key.replace(/([A-Z])/g, " $1"),
                           (l: (typeof listings)[number]) =>
                             l.specs[key as keyof typeof l.specs] ?? "Not provided",
+                        ] as const,
+                    ),
+                    ...categorySpecs.map(
+                      (field) =>
+                        [
+                          field.label,
+                          (l: (typeof listings)[number]) =>
+                            field.categories.some((category) => category === l.categorySlug)
+                              ? (formatComparisonCategorySpec(
+                                  field.key,
+                                  l.categorySpecs[field.key],
+                                ) ?? "Not provided")
+                              : "Not applicable",
                         ] as const,
                     ),
                     ["Seller type", (l) => l.seller.type],
