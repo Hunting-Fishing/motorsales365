@@ -18,6 +18,7 @@ import {
 } from "@/data/features-catalog";
 import { SHOP_SOFTWARE_MATRIX, MARKETPLACE_MATRIX } from "@/data/competitors-shop-software";
 import { listLatestFeatureScreenshots } from "@/lib/feature-screenshots.functions";
+import { getFeatureCatalogueSummary } from "@/lib/feature-catalogue-summary";
 
 export const Route = createFileRoute("/features")({
   component: FeaturesPage,
@@ -66,8 +67,7 @@ function FeaturesPage() {
   const [activeModules, setActiveModules] = useState<Set<FeatureModule>>(new Set());
   const [activeAnchor, setActiveAnchor] = useState<FeatureModule | null>(null);
 
-  const liveCount = FEATURES.filter((f) => f.status !== "roadmap").length;
-  const roadmapCount = FEATURES.filter((f) => f.status === "roadmap").length;
+  const { features, counts } = useMemo(() => getFeatureCatalogueSummary(FEATURES), []);
 
   // IntersectionObserver for sticky nav active state
   useEffect(() => {
@@ -89,7 +89,7 @@ function FeaturesPage() {
 
   const filtered: Feature[] = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return FEATURES.filter((f) => {
+    return features.filter((f) => {
       if (status !== "all" && f.status !== status) return false;
       if (activeModules.size > 0 && !activeModules.has(f.module)) return false;
       if (!needle) return true;
@@ -98,7 +98,7 @@ function FeaturesPage() {
         .toLowerCase()
         .includes(needle);
     });
-  }, [q, status, activeModules]);
+  }, [q, status, activeModules, features]);
 
   const liveByModule = useMemo(() => {
     const map: Record<FeatureModule, Feature[]> = {} as any;
@@ -174,15 +174,25 @@ function FeaturesPage() {
           {/* Stat pills */}
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary">
-              {liveCount} live features
+              {counts.live} labelled Live
             </span>
             <span className="rounded-full border bg-card px-3 py-1.5 text-sm font-medium">
-              {roadmapCount} on the roadmap
+              {counts.beta} labelled Beta
+            </span>
+            <span className="rounded-full border bg-card px-3 py-1.5 text-sm font-medium">
+              {counts.new} labelled New
+            </span>
+            <span className="rounded-full border bg-card px-3 py-1.5 text-sm font-medium">
+              {counts.roadmap} labelled Roadmap
             </span>
             <span className="rounded-full border bg-card px-3 py-1.5 text-sm font-medium">
               {MODULES.length} product areas
             </span>
           </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Counts use unique catalogue IDs and their stated labels, not verified release
+            availability. Beta and New are separate from Live.
+          </p>
 
           {/* Hero CTAs */}
           <div className="mt-8 flex flex-wrap gap-3">

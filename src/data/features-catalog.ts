@@ -62,7 +62,7 @@ export const MODULES: {
     id: "franchise",
     label: "Franchise & Partner Shops",
     icon: "Building2",
-    intro: "Join the 365 network — shared CRM, discounted parts, marketing lift.",
+    intro: "Join the 365 network — discounted parts, marketing lift, and planned shared CRM.",
   },
   {
     id: "partner-program",
@@ -152,7 +152,8 @@ export const PLAIN_LANGUAGE: Record<string, string> = {
   // Franchise
   "franchise-tiers": "Two ways to join: keep your own brand (Partner) or co-brand with 365 (Franchise). Both get parts discounts and shared customers.",
   "franchise-apply": "A clean application with document upload — no vague DMs, no back-channel deals.",
-  "shared-crm": "With the customer's OK, any partner shop can see prior service history — so nothing gets missed at the next visit.",
+  "shared-crm":
+    "Planned: with the customer's OK, partner shops will be able to share service history. Cross-shop CRM is not yet available.",
 
   // Partner Program
   "partner-apply": "Refer people to 365 with your own QR code and earn commissions on real activity. Independent contractor, no MLM, no downline.",
@@ -565,7 +566,7 @@ export const FEATURES: Feature[] = [
     name: "Two-tier program (Partner & Franchise)",
     pitch: "Keep your brand as a Partner, or co-brand as a full Franchise.",
     howItWorks:
-      "Tiers are admin-editable (/admin/franchise-tiers). Both include parts discounts, shared CRM, and marketing lift; Franchise adds co-branding.",
+      "Tiers are admin-editable (/admin/franchise-tiers). Both include parts discounts and marketing lift; shared CRM is planned. Franchise adds co-branding.",
     whyUseful: [
       "Choose the tier that fits your shop",
       "Transparent, admin-editable pricing",
@@ -600,19 +601,19 @@ export const FEATURES: Feature[] = [
     id: "shared-crm",
     module: "franchise",
     name: "Shared customer CRM",
-    pitch: "One customer profile across every partner shop (with consent).",
+    pitch: "Planned: one customer profile across partner shops, with consent.",
     howItWorks:
-      "Franchise members opt-in to the shared CRM. See prior service history and quotes from any partner shop, if the customer has consented.",
+      "Planned cross-shop CRM will require customer consent to share service history, quotes, and notes. Existing shop-scoped customer records and owner-shared vehicle summaries do not provide this full workflow; it is not yet available.",
     whyUseful: [
-      "No lost history when a customer switches shops",
-      "Consent-based — privacy respected",
-      "Cross-shop upsell without cold outreach",
+      "Planned continuity when a customer switches shops",
+      "Customer consent and revocation required before release",
+      "Cross-shop context without cold outreach is a planned benefit",
     ],
     vsCompetition: [
-      "Unique in PH — no competitor offers a networked CRM",
+      "Planned networked CRM; production availability remains unaccepted",
     ],
     route: "/franchise",
-    status: "live",
+    status: "roadmap",
   },
 
   // ─────────────── Partner Program ───────────────

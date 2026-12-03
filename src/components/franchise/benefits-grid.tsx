@@ -9,8 +9,8 @@ const PILLARS = [
   },
   {
     icon: Users,
-    title: "Shared customer CRM",
-    body: "One profile per customer across the network. See prior service history and quotes from any partner shop, with the customer's consent.",
+    title: "Shared customer CRM — planned",
+    body: "Planned: a consent-based profile across partner shops, including service history, quotes, and notes. This cross-shop workflow is not yet available.",
   },
   {
     icon: Megaphone,
