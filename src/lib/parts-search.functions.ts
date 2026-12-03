@@ -203,19 +203,25 @@ export const browseUsedParts = createServerFn({ method: "POST" })
     limit: Math.min(input.limit ?? 30, 120),
   }))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: listings, error } = await supabaseAdmin
-      .from("listings")
-      .select(
-        "id,title,price_php,negotiable,price_hidden,region,city,seller_type,boost_until,status,category_slug,view_count,attributes,user_id,listing_media(url,type)",
-      )
-      .eq("status", "active")
-      .in("category_slug", ["parts", "salvage"])
-      .order("boost_until", { ascending: false, nullsFirst: false })
-      .order("created_at", { ascending: false })
-      .limit(data.limit);
-    if (error) throw error;
-    return { listings: (listings ?? []).map((l) => mapListing(l, 0)) };
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: listings, error } = await supabaseAdmin
+        .from("listings")
+        .select(
+          "id,title,price_php,negotiable,price_hidden,region,city,seller_type,boost_until,status,category_slug,view_count,attributes,user_id,listing_media(url,type)",
+        )
+        .eq("status", "active")
+        .in("category_slug", ["parts", "salvage"])
+        .order("boost_until", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false })
+        .limit(data.limit);
+      if (error || !Array.isArray(listings)) {
+        throw new Error("Used parts could not be loaded.");
+      }
+      return { listings: listings.map((l) => mapListing(l, 0)) };
+    } catch {
+      throw new Error("Used parts could not be loaded.");
+    }
   });
 
 /** Catalog suggestions (OEM-equivalent reference cards) for the chosen
