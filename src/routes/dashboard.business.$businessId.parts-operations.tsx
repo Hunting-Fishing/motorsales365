@@ -21,6 +21,7 @@ import {
   createPartsReceivingException,
   createPartsReturn,
   createPartsWarrantyClaim,
+  dispatchPartsNetworkOrder,
   listPartsOperations,
   receivePartsNetworkOrder,
   recordInstalledComponent,
@@ -52,6 +53,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/dashboard/business/$businessId/parts-operations")({
   component: PartsOperationsPage,
@@ -65,6 +67,7 @@ export const Route = createFileRoute("/dashboard/business/$businessId/parts-oper
 
 function PartsOperationsPage() {
   const { businessId } = useParams({ from: "/dashboard/business/$businessId/parts-operations" });
+  const { user } = useAuth();
   const queryClient = useQueryClient();
   const load = useServerFn(listPartsOperations);
   const transitionOrder = useServerFn(transitionPartsNetworkOrder);
@@ -76,15 +79,18 @@ function PartsOperationsPage() {
   const [warrantyOrder, setWarrantyOrder] = useState<any | null>(null);
   const [installOrder, setInstallOrder] = useState<any | null>(null);
   const [receivingOrder, setReceivingOrder] = useState<any | null>(null);
+  const [dispatchOrder, setDispatchOrder] = useState<any | null>(null);
   const [exceptionOrder, setExceptionOrder] = useState<any | null>(null);
   const [locationOpen, setLocationOpen] = useState(false);
 
   const operations = useQuery({
-    queryKey: ["parts-operations", businessId],
+    queryKey: ["parts-operations", businessId, user?.id],
     queryFn: () => load({ data: { businessId } }),
+    enabled: Boolean(user),
   });
 
   const data = operations.data ?? {
+    canManage: false,
     orders: [],
     returns: [],
     warranties: [],
@@ -250,6 +256,8 @@ function PartsOperationsPage() {
                 order={order}
                 businessId={businessId}
                 busyKey={busyKey}
+                canManage={data.canManage}
+                onDispatch={() => setDispatchOrder(order)}
                 onStatus={(status) => changeOrder(order, status)}
                 onReceive={() => setReceivingOrder(order)}
                 onException={() => setExceptionOrder(order)}
@@ -403,6 +411,13 @@ function PartsOperationsPage() {
         onClose={() => setLocationOpen(false)}
         onSaved={refresh}
       />
+      {dispatchOrder ? (
+        <DispatchDialog
+          order={dispatchOrder}
+          onClose={() => setDispatchOrder(null)}
+          onSaved={refresh}
+        />
+      ) : null}
     </div>
   );
 }
@@ -427,6 +442,8 @@ function OrderCard({
   order,
   businessId,
   busyKey,
+  canManage,
+  onDispatch,
   onStatus,
   onReceive,
   onException,
@@ -437,6 +454,8 @@ function OrderCard({
   order: any;
   businessId: string;
   busyKey: string | null;
+  canManage: boolean;
+  onDispatch: () => void;
   onStatus: (status: string) => void;
   onReceive: () => void;
   onException: () => void;
@@ -447,7 +466,10 @@ function OrderCard({
   const supplierSide = order.supplier_business_id === businessId;
   const requesterSide = order.requester_business_id === businessId;
   const counterparty = supplierSide ? order.requester?.name : order.supplier?.name;
-  const actions = orderActions(order, supplierSide, requesterSide);
+  const dispatch: BranchDispatch | null = order.parts_order_dispatches ?? null;
+  const actions = orderActions(order, supplierSide, requesterSide).filter(
+    (action) => action.status !== "shipped" || (canManage && !dispatch),
+  );
   const events = [...(order.parts_order_events ?? [])].sort(
     (a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
   );
@@ -483,6 +505,20 @@ function OrderCard({
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
+        {dispatch ? (
+          <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
+            <p className="font-medium">Ship to {dispatch.destination_name}</p>
+            <p className="break-words text-muted-foreground">{branchAddress(dispatch)}</p>
+            {dispatch.dispatched_at ? (
+              <p className="mt-1 break-words">
+                {dispatch.carrier} · Tracking{" "}
+                <span className="font-mono">{dispatch.tracking_number}</span>
+              </p>
+            ) : (
+              <p className="mt-1 text-muted-foreground">Awaiting carrier dispatch</p>
+            )}
+          </div>
+        ) : null}
         <div className="divide-y rounded-md border">
           {(order.parts_order_lines ?? []).map((line: any) => (
             <div
@@ -504,6 +540,11 @@ function OrderCard({
         </div>
 
         <div className="flex flex-wrap gap-2">
+          {canManage && supplierSide && dispatch && order.status === "ready" ? (
+            <Button size="sm" onClick={onDispatch}>
+              <Truck className="mr-1 h-3.5 w-3.5" /> Record dispatch
+            </Button>
+          ) : null}
           {actions.map((action) => (
             <Button
               key={action.status}
@@ -517,11 +558,17 @@ function OrderCard({
           ))}
           {requesterSide && ["ready", "shipped", "partially_received"].includes(order.status) ? (
             <>
-              <Button size="sm" onClick={onReceive} disabled={busyKey === `${order.id}:receive`}>
+              <Button
+                size="sm"
+                onClick={onReceive}
+                disabled={
+                  busyKey === `${order.id}:receive` || Boolean(dispatch && !dispatch.dispatched_at)
+                }
+              >
                 <PackageCheck className="mr-1 h-3.5 w-3.5" />
                 {busyKey === `${order.id}:receive` ? "Receiving…" : "Receive items"}
               </Button>
-              {order.order_kind === "purchase" ? (
+              {order.order_kind === "purchase" && (!dispatch || dispatch.dispatched_at) ? (
                 <Button size="sm" variant="outline" onClick={onException}>
                   <AlertTriangle className="mr-1 h-3.5 w-3.5" /> Report discrepancy
                 </Button>
@@ -579,6 +626,118 @@ function orderActions(order: any, supplierSide: boolean, requesterSide: boolean)
     actions.push({ status: "cancelled", label: "Cancel", variant: "outline" });
   }
   return actions;
+}
+
+type BranchDispatch = {
+  destination_name: string;
+  address_line: string;
+  barangay: string | null;
+  city: string;
+  province: string;
+  postal_code: string | null;
+  carrier: string | null;
+  tracking_number: string | null;
+  dispatched_at: string | null;
+};
+
+function branchAddress(dispatch: BranchDispatch) {
+  return [
+    dispatch.address_line,
+    dispatch.barangay,
+    dispatch.city,
+    dispatch.province,
+    dispatch.postal_code,
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
+function DispatchDialog({
+  order,
+  onClose,
+  onSaved,
+}: {
+  order: { id: string; order_number: string; parts_order_dispatches: BranchDispatch };
+  onClose: () => void;
+  onSaved: () => Promise<void>;
+}) {
+  const dispatch = useServerFn(dispatchPartsNetworkOrder);
+  const [carrier, setCarrier] = useState("");
+  const [trackingNumber, setTrackingNumber] = useState("");
+  const [busy, setBusy] = useState(false);
+  const valid =
+    carrier.trim().length >= 2 && /^[A-Za-z0-9][A-Za-z0-9 -]{2,79}$/.test(trackingNumber.trim());
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || !valid) return;
+    setBusy(true);
+    try {
+      await dispatch({ data: { orderId: order.id, carrier, trackingNumber } });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not record dispatch");
+      setBusy(false);
+      return;
+    }
+    toast.success(`${order.order_number} marked shipped`);
+    onClose();
+    await onSaved();
+  }
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && !busy && onClose()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Record dispatch · {order.order_number}</DialogTitle>
+          <DialogDescription>
+            Enter the carrier and waybill after handoff. This marks the order shipped and deducts
+            the reserved stock; it does not book a shipment.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
+          <p className="font-medium">{order.parts_order_dispatches.destination_name}</p>
+          <p className="break-words text-muted-foreground">
+            {branchAddress(order.parts_order_dispatches)}
+          </p>
+        </div>
+        <form className="space-y-4" onSubmit={submit}>
+          <div className="space-y-1.5">
+            <Label htmlFor="dispatch-carrier">Carrier</Label>
+            <Input
+              id="dispatch-carrier"
+              value={carrier}
+              maxLength={80}
+              required
+              disabled={busy}
+              onChange={(event) => setCarrier(event.target.value)}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="dispatch-tracking">Tracking or waybill number</Label>
+            <Input
+              id="dispatch-tracking"
+              value={trackingNumber}
+              maxLength={80}
+              required
+              disabled={busy}
+              onChange={(event) => setTrackingNumber(event.target.value)}
+            />
+            <p className="text-xs text-muted-foreground">
+              Letters, numbers, spaces and hyphens only.
+            </p>
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={busy} onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={busy || !valid}>
+              {busy ? "Recording…" : "Mark shipped"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 function CaseCard({ number, status, title, note, actions, busyKey, onAction }: any) {
@@ -1411,6 +1570,7 @@ function LocationDialog({
     region: "",
     postalCode: "",
     pickupNotes: "",
+    networkVisible: true,
   });
   const [busy, setBusy] = useState(false);
   async function submit(event: React.FormEvent) {
@@ -1422,7 +1582,6 @@ function LocationDialog({
           businessId,
           ...form,
           locationType: form.locationType as any,
-          networkVisible: true,
           active: true,
         },
       });
@@ -1525,6 +1684,22 @@ function LocationDialog({
               />
             </div>
           </div>
+          <div>
+            <Label>Postal code (optional)</Label>
+            <Input
+              value={form.postalCode}
+              maxLength={20}
+              onChange={(event) => setForm({ ...form, postalCode: event.target.value })}
+            />
+          </div>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={form.networkVisible}
+              onChange={(event) => setForm({ ...form, networkVisible: event.target.checked })}
+            />
+            Show this location in the parts network
+          </label>
           <div>
             <Label>Pickup notes</Label>
             <Textarea

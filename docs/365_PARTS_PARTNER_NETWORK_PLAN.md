@@ -16,6 +16,9 @@
 > end-to-end validation, commercial decisions, and the applicable gates below
 > still precede external pilot use.
 
+> For the supplier-to-business branch delivery workflow, see the
+> [B2B dispatch pilot checklist](./365_B2B_DISPATCH_PILOT.md).
+
 ## 1. Purpose and scope
 
 This plan governs how parts move through 365: how a part is identified, who may
