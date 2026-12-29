@@ -10,6 +10,19 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
+const restoredDemoImages = new Set([
+  "02e59b7a-ca35-4bb9-b6d5-9ff15622acd1-180sx.jpg",
+  "06e53b05-6234-4284-ab5a-21036610061a-r32.jpg",
+  "0c8c4a23-2ed0-48ef-bd77-7c094617fe5e-z32.jpg",
+  "1ea6ebb5-24b0-46e3-ba59-4995eeb16e0c-celica.jpg",
+  "39ec0367-0395-489f-aa8c-26e69d93f405-supra.jpg",
+  "8b1f7da3-1133-4ce5-b5b9-ebc0644c6123-rx7.jpg",
+  "8f1c856e-45e6-436d-8e64-4feaf4961559-s13.jpg",
+  "d5cbceee-859a-4014-a121-e06c6edc7558-wrx.jpg",
+  "e2654ed6-5a62-482c-b251-6bd1fe3e7619-ae86.jpg",
+  "e55089b7-4211-45e9-8b26-467cb2919158-evo.jpg",
+]);
+
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
@@ -154,6 +167,16 @@ async function normalizeCatastrophicSsrResponse(
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Previously seeded demo listings still store these exact image paths.
+    // Redirect only known files to bundled media; never contact the old host.
+    const url = new URL(request.url);
+    const prefix = "/__l5e/assets-v1/";
+    if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith(prefix)) {
+      const key = url.pathname.slice(prefix.length).replace("/", "-");
+      if (restoredDemoImages.has(key)) {
+        return Response.redirect(new URL(`/media/restored-web/${key}.webp`, url.origin), 308);
+      }
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
