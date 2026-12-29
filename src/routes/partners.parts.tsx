@@ -54,7 +54,7 @@ const PARTNERSHIPS = [
     icon: ShieldCheck,
     title: "Dropship fulfilment",
     blurb:
-      "We sell, you ship. We handle the buyer, the listing, the support; you fulfill from your warehouse.",
+      "Apply to fulfill orders directly from your store or warehouse. Commercial terms, shipping and returns are agreed before activation.",
   },
 ];
 
@@ -121,8 +121,7 @@ function PartnersPartsPage() {
             <div>
               <p className="text-sm font-semibold">Ready to be a verified Associate supplier?</p>
               <p className="text-xs text-muted-foreground">
-                Skip the short form — go straight to full onboarding with document upload (Mayor's
-                permit, BIR 2303, DTI/SEC, ID).
+                Philippine businesses can proceed to full onboarding. International suppliers should register interest below for country-specific document review.
               </p>
             </div>
           </div>
@@ -147,14 +146,30 @@ function PartnersPartsPage() {
           ))}
         </div>
 
+        <section className="mb-6 rounded-xl border border-border bg-card p-5 space-y-3">
+          <h2 className="text-lg font-semibold">National and international supplier program</h2>
+          <p className="text-sm text-muted-foreground">We welcome automotive, motorcycle, commercial truck, tools and workshop equipment suppliers in the Philippines, China, Japan and Taiwan. Applications are subject to verification and commercial approval.</p>
+          <h3 className="text-sm font-semibold">How the proposed network works</h3>
+          <p className="text-sm">One catalog product can have multiple independent supplier offers. Buyers will be able to compare eligible offers by price, available stock, dispatch location, delivery cost and estimated arrival. Suppliers retain control of their own inventory and pricing. CRM inventory, CSV feeds and API connections are subject to integration review.</p>
+          <h3 className="text-sm font-semibold">Prepare for partnership review</h3>
+          <ul className="list-disc pl-5 text-sm space-y-1">
+            <li>Company registration, tax details and authorized business representative.</li>
+            <li>Warehouse and branch addresses, product categories, brands and distribution rights.</li>
+            <li>Sample catalog with manufacturer part numbers, fitment, stock, prices and currency.</li>
+            <li>Online resale and catalog-content permissions, minimum orders, dispatch and return terms.</li>
+            <li>For international suppliers: export capability, shipping terms, origin and customs documentation.</li>
+          </ul>
+          <p className="text-xs text-muted-foreground">Registration is an expression of interest, not an approved seller account. Live ordering, delivery estimates and cross-border fulfillment depend on verified integrations and approved agreements. Do not submit confidential documents in the notes field.</p>
+        </section>
+
         {/* Form */}
         {done ? (
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-6 text-center">
             <CheckCircle2 className="mx-auto mb-2 h-10 w-10 text-emerald-600" />
             <h2 className="text-lg font-semibold">Application received</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Thanks for your interest. Our team reviews applications within 2–3 business days
-              and will contact you at <span className="font-medium">{form.email}</span>.
+              Thanks for your interest. Our team will review your application
+              and contact you at <span className="font-medium">{form.email}</span>.
             </p>
           </div>
         ) : (
@@ -211,7 +226,7 @@ function PartnersPartsPage() {
                   onChange={(e) => setForm({ ...form, country: e.target.value })}
                   className={input}
                 >
-                  {["PH", "JP", "US", "SG", "MY", "TH", "ID", "VN", "AU", "CN", "Other"].map((c) => (
+                  {["PH", "JP", "US", "SG", "MY", "TH", "ID", "VN", "AU", "CN", "TW", "Other"].map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
@@ -267,7 +282,7 @@ function PartnersPartsPage() {
               </Field>
             </div>
 
-            <Field label="Notes (catalog feed format, regions served, anything else)">
+            <Field label="Notes (product categories, warehouse cities, catalog feed, shipping and resale terms)">
               <textarea
                 rows={3}
                 value={form.notes}
