@@ -6,7 +6,20 @@ import { VehicleEnginePicker } from "@/components/parts-wanted/vehicle-engine-pi
 import { FormFeedbackLink } from "@/components/form-feedback";
 import { createPartsWanted } from "@/lib/parts-wanted.functions";
 
+// Optional prefill carried from Parts reference cards. Nothing is saved until the user submits.
+type PrefillSearch = { ref?: string; title?: string; keywords?: string };
+const prefillSearch = (s: Record<string, unknown>): PrefillSearch => {
+  const str = (v: unknown, max: number) =>
+    typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined;
+  return {
+    ref: str(s.ref, 80),
+    title: str(s.title, 140),
+    keywords: str(s.keywords, 200),
+  };
+};
+
 export const Route = createFileRoute("/wanted-parts/new")({
+  validateSearch: prefillSearch,
   component: NewPartsWantedPage,
   head: () => ({
     meta: [
@@ -23,18 +36,21 @@ export const Route = createFileRoute("/wanted-parts/new")({
 function NewPartsWantedPage() {
   const create = useServerFn(createPartsWanted);
   const navigate = useNavigate();
+  const prefill = Route.useSearch();
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     kind: "part" as "part" | "parting_out",
-    title: "",
-    notes: "",
+    title: prefill.title ?? "",
+    notes: prefill.ref
+      ? `Requested from a 365 reference product card (${prefill.ref}). Reference only — no verified supplier offer. Please confirm compatibility, price, stock and terms.`
+      : "",
     make: "",
     model: "",
     year: null as number | null,
     engine_code: null as string | null,
     part_category: "",
     part_keywords: [] as string[],
-    keywords_text: "",
+    keywords_text: prefill.keywords ?? "",
     condition_pref: "any" as "any" | "used" | "new" | "oem" | "aftermarket",
     budget_max_php: "" as string | number,
     region: "",
@@ -95,6 +111,14 @@ function NewPartsWantedPage() {
           and show your request on the public parts-wanted board.
         </p>
       </header>
+
+      {prefill.ref && (
+        <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
+          Product details were carried over from a reference card. This is a request to sellers, not
+          an order — nothing is saved until you press “Post request”. Add the vehicle (required by
+          this form) so sellers can check compatibility.
+        </p>
+      )}
 
       <form onSubmit={submit} className="space-y-5">
         <div className="grid grid-cols-2 gap-2 rounded-md border border-border p-1">

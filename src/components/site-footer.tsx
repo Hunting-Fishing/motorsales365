@@ -179,8 +179,8 @@ export function SiteFooter() {
           <p className="font-medium text-foreground">Get the 365 MotorSales app</p>
           <InstallAppButton />
         </div>
-        <p>© {new Date().getFullYear()} 365 MotorSales Philippines. All prices in ₱ PHP.</p>
-        <p className="mt-1">Registered in the Philippines · Metro Manila · DPA-compliant.</p>
+        <p>© {new Date().getFullYear()} 365 MotorSales. Marketplace prices in ₱ PHP unless a seller states otherwise.</p>
+        <p className="mt-1">365 MotorSales is a brand serving buyers in the Philippines. Each seller sets its own terms.</p>
         <p className="mt-1">
           As an affiliate, 365 MotorSales earns from qualifying purchases made through outbound Shop
           links.

@@ -46,6 +46,9 @@ function FeedsPage() {
             <ArrowLeft className="h-3 w-3" /> Back to Parts Fulfillment
           </a>
           <h1 className="font-display text-2xl font-bold">Product Feeds</h1>
+          <a href="/admin/parts/supplier-import" className="text-xs text-primary hover:underline">
+            Supplier CSV import preview (no writes) →
+          </a>
           <p className="text-sm text-muted-foreground">
             Auto-pull product catalogs from Lazada, Shopee, AliExpress (via Involve Asia)
             into the universal Shop widget. Daily cron + manual sync.

@@ -238,7 +238,7 @@ export function FitmentBar({ onContextChange }: Props) {
           )}
 
           <p className="mt-3 text-[11px] text-white/50">
-            Guaranteed fitment via YMM · VIN decoding for PH-market vehicles · OEM cross-reference
+            Vehicle filters narrow listings · compatibility must be confirmed with the seller or manufacturer
           </p>
         </div>
       </div>

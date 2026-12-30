@@ -94,6 +94,7 @@ import { Route as RCodeRouteImport } from './routes/r.$code'
 import { Route as PayManualRouteImport } from './routes/pay.manual'
 import { Route as PassportSlugRouteImport } from './routes/passport.$slug'
 import { Route as PassportPremiumCheckoutRouteImport } from './routes/passport-premium.checkout'
+import { Route as PartsSupplierDemoRouteImport } from './routes/parts.supplier-demo'
 import { Route as PartsSearchRouteImport } from './routes/parts.search'
 import { Route as PartsNetworkRouteImport } from './routes/parts.network'
 import { Route as PartsCategoriesRouteImport } from './routes/parts.categories'
@@ -258,6 +259,7 @@ import { Route as ApiAdminBackfillProfilesRouteImport } from './routes/api/admin
 import { Route as AdminStaffAcademyAssetsRouteImport } from './routes/admin.staff-academy.assets'
 import { Route as AdminStaffAcademyIdRouteImport } from './routes/admin.staff-academy.$id'
 import { Route as AdminRedemptionsStaffIdRouteImport } from './routes/admin.redemptions_.$staffId'
+import { Route as AdminPartsSupplierImportRouteImport } from './routes/admin.parts.supplier-import'
 import { Route as AdminPartsOutreachRouteImport } from './routes/admin.parts.outreach'
 import { Route as AdminPartsFitmentRouteImport } from './routes/admin.parts.fitment'
 import { Route as AdminPartsFeedsRouteImport } from './routes/admin.parts.feeds'
@@ -821,6 +823,11 @@ const PassportPremiumCheckoutRoute = PassportPremiumCheckoutRouteImport.update({
   id: '/passport-premium/checkout',
   path: '/passport-premium/checkout',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PartsSupplierDemoRoute = PartsSupplierDemoRouteImport.update({
+  id: '/supplier-demo',
+  path: '/supplier-demo',
+  getParentRoute: () => PartsRoute,
 } as any)
 const PartsSearchRoute = PartsSearchRouteImport.update({
   id: '/search',
@@ -1664,6 +1671,12 @@ const AdminRedemptionsStaffIdRoute = AdminRedemptionsStaffIdRouteImport.update({
   path: '/redemptions/$staffId',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPartsSupplierImportRoute =
+  AdminPartsSupplierImportRouteImport.update({
+    id: '/supplier-import',
+    path: '/supplier-import',
+    getParentRoute: () => AdminPartsRoute,
+  } as any)
 const AdminPartsOutreachRoute = AdminPartsOutreachRouteImport.update({
   id: '/outreach',
   path: '/outreach',
@@ -2643,6 +2656,7 @@ export interface FileRoutesByFullPath {
   '/parts/categories': typeof PartsCategoriesRoute
   '/parts/network': typeof PartsNetworkRoute
   '/parts/search': typeof PartsSearchRoute
+  '/parts/supplier-demo': typeof PartsSupplierDemoRoute
   '/passport-premium/checkout': typeof PassportPremiumCheckoutRoute
   '/passport/$slug': typeof PassportSlugRoute
   '/pay/manual': typeof PayManualRoute
@@ -2741,6 +2755,7 @@ export interface FileRoutesByFullPath {
   '/admin/parts/feeds': typeof AdminPartsFeedsRoute
   '/admin/parts/fitment': typeof AdminPartsFitmentRoute
   '/admin/parts/outreach': typeof AdminPartsOutreachRoute
+  '/admin/parts/supplier-import': typeof AdminPartsSupplierImportRoute
   '/admin/redemptions/$staffId': typeof AdminRedemptionsStaffIdRoute
   '/admin/staff-academy/$id': typeof AdminStaffAcademyIdRoute
   '/admin/staff-academy/assets': typeof AdminStaffAcademyAssetsRoute
@@ -3017,6 +3032,7 @@ export interface FileRoutesByTo {
   '/parts/categories': typeof PartsCategoriesRoute
   '/parts/network': typeof PartsNetworkRoute
   '/parts/search': typeof PartsSearchRoute
+  '/parts/supplier-demo': typeof PartsSupplierDemoRoute
   '/passport-premium/checkout': typeof PassportPremiumCheckoutRoute
   '/passport/$slug': typeof PassportSlugRoute
   '/pay/manual': typeof PayManualRoute
@@ -3115,6 +3131,7 @@ export interface FileRoutesByTo {
   '/admin/parts/feeds': typeof AdminPartsFeedsRoute
   '/admin/parts/fitment': typeof AdminPartsFitmentRoute
   '/admin/parts/outreach': typeof AdminPartsOutreachRoute
+  '/admin/parts/supplier-import': typeof AdminPartsSupplierImportRoute
   '/admin/redemptions/$staffId': typeof AdminRedemptionsStaffIdRoute
   '/admin/staff-academy/$id': typeof AdminStaffAcademyIdRoute
   '/admin/staff-academy/assets': typeof AdminStaffAcademyAssetsRoute
@@ -3407,6 +3424,7 @@ export interface FileRoutesById {
   '/parts/categories': typeof PartsCategoriesRoute
   '/parts/network': typeof PartsNetworkRoute
   '/parts/search': typeof PartsSearchRoute
+  '/parts/supplier-demo': typeof PartsSupplierDemoRoute
   '/passport-premium/checkout': typeof PassportPremiumCheckoutRoute
   '/passport/$slug': typeof PassportSlugRoute
   '/pay/manual': typeof PayManualRoute
@@ -3505,6 +3523,7 @@ export interface FileRoutesById {
   '/admin/parts/feeds': typeof AdminPartsFeedsRoute
   '/admin/parts/fitment': typeof AdminPartsFitmentRoute
   '/admin/parts/outreach': typeof AdminPartsOutreachRoute
+  '/admin/parts/supplier-import': typeof AdminPartsSupplierImportRoute
   '/admin/redemptions_/$staffId': typeof AdminRedemptionsStaffIdRoute
   '/admin/staff-academy/$id': typeof AdminStaffAcademyIdRoute
   '/admin/staff-academy/assets': typeof AdminStaffAcademyAssetsRoute
@@ -3798,6 +3817,7 @@ export interface FileRouteTypes {
     | '/parts/categories'
     | '/parts/network'
     | '/parts/search'
+    | '/parts/supplier-demo'
     | '/passport-premium/checkout'
     | '/passport/$slug'
     | '/pay/manual'
@@ -3896,6 +3916,7 @@ export interface FileRouteTypes {
     | '/admin/parts/feeds'
     | '/admin/parts/fitment'
     | '/admin/parts/outreach'
+    | '/admin/parts/supplier-import'
     | '/admin/redemptions/$staffId'
     | '/admin/staff-academy/$id'
     | '/admin/staff-academy/assets'
@@ -4172,6 +4193,7 @@ export interface FileRouteTypes {
     | '/parts/categories'
     | '/parts/network'
     | '/parts/search'
+    | '/parts/supplier-demo'
     | '/passport-premium/checkout'
     | '/passport/$slug'
     | '/pay/manual'
@@ -4270,6 +4292,7 @@ export interface FileRouteTypes {
     | '/admin/parts/feeds'
     | '/admin/parts/fitment'
     | '/admin/parts/outreach'
+    | '/admin/parts/supplier-import'
     | '/admin/redemptions/$staffId'
     | '/admin/staff-academy/$id'
     | '/admin/staff-academy/assets'
@@ -4561,6 +4584,7 @@ export interface FileRouteTypes {
     | '/parts/categories'
     | '/parts/network'
     | '/parts/search'
+    | '/parts/supplier-demo'
     | '/passport-premium/checkout'
     | '/passport/$slug'
     | '/pay/manual'
@@ -4659,6 +4683,7 @@ export interface FileRouteTypes {
     | '/admin/parts/feeds'
     | '/admin/parts/fitment'
     | '/admin/parts/outreach'
+    | '/admin/parts/supplier-import'
     | '/admin/redemptions_/$staffId'
     | '/admin/staff-academy/$id'
     | '/admin/staff-academy/assets'
@@ -5524,6 +5549,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/passport-premium/checkout'
       preLoaderRoute: typeof PassportPremiumCheckoutRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/parts/supplier-demo': {
+      id: '/parts/supplier-demo'
+      path: '/supplier-demo'
+      fullPath: '/parts/supplier-demo'
+      preLoaderRoute: typeof PartsSupplierDemoRouteImport
+      parentRoute: typeof PartsRoute
     }
     '/parts/search': {
       id: '/parts/search'
@@ -6672,6 +6704,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/redemptions/$staffId'
       preLoaderRoute: typeof AdminRedemptionsStaffIdRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin/parts/supplier-import': {
+      id: '/admin/parts/supplier-import'
+      path: '/supplier-import'
+      fullPath: '/admin/parts/supplier-import'
+      preLoaderRoute: typeof AdminPartsSupplierImportRouteImport
+      parentRoute: typeof AdminPartsRoute
     }
     '/admin/parts/outreach': {
       id: '/admin/parts/outreach'
@@ -8106,6 +8145,7 @@ interface AdminPartsRouteChildren {
   AdminPartsFeedsRoute: typeof AdminPartsFeedsRoute
   AdminPartsFitmentRoute: typeof AdminPartsFitmentRoute
   AdminPartsOutreachRoute: typeof AdminPartsOutreachRoute
+  AdminPartsSupplierImportRoute: typeof AdminPartsSupplierImportRoute
 }
 
 const AdminPartsRouteChildren: AdminPartsRouteChildren = {
@@ -8114,6 +8154,7 @@ const AdminPartsRouteChildren: AdminPartsRouteChildren = {
   AdminPartsFeedsRoute: AdminPartsFeedsRoute,
   AdminPartsFitmentRoute: AdminPartsFitmentRoute,
   AdminPartsOutreachRoute: AdminPartsOutreachRoute,
+  AdminPartsSupplierImportRoute: AdminPartsSupplierImportRoute,
 }
 
 const AdminPartsRouteWithChildren = AdminPartsRoute._addFileChildren(
@@ -8564,6 +8605,7 @@ interface PartsRouteChildren {
   PartsCategoriesRoute: typeof PartsCategoriesRoute
   PartsNetworkRoute: typeof PartsNetworkRoute
   PartsSearchRoute: typeof PartsSearchRoute
+  PartsSupplierDemoRoute: typeof PartsSupplierDemoRoute
   PartsIndexRoute: typeof PartsIndexRoute
   PartsCSlugRoute: typeof PartsCSlugRoute
   PartsPartnersCategoriesRoute: typeof PartsPartnersCategoriesRoute
@@ -8580,6 +8622,7 @@ const PartsRouteChildren: PartsRouteChildren = {
   PartsCategoriesRoute: PartsCategoriesRoute,
   PartsNetworkRoute: PartsNetworkRoute,
   PartsSearchRoute: PartsSearchRoute,
+  PartsSupplierDemoRoute: PartsSupplierDemoRoute,
   PartsIndexRoute: PartsIndexRoute,
   PartsCSlugRoute: PartsCSlugRoute,
   PartsPartnersCategoriesRoute: PartsPartnersCategoriesRoute,

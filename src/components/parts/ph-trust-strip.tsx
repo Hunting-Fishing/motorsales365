@@ -1,15 +1,16 @@
-import { Banknote, Smartphone, Truck, RotateCcw, ShieldCheck } from "lucide-react";
+import { Banknote, Truck, RotateCcw, ShieldCheck, Info } from "lucide-react";
 
+// Pilot wording: no blanket payment, shipping, return or verification promises.
 const ITEMS = [
-  { icon: Banknote, label: "COD available", sub: "At select outlets" },
-  { icon: Smartphone, label: "GCash & Maya", sub: "Digital payments" },
-  { icon: Truck, label: "Ships nationwide", sub: "Lalamove / J&T" },
-  { icon: RotateCcw, label: "7-day returns", sub: "On defects" },
-  { icon: ShieldCheck, label: "Verified partners", sub: "Vetted suppliers" },
+  { icon: Banknote, label: "Payment", sub: "Set by each seller" },
+  { icon: Truck, label: "Shipping", sub: "Quote required" },
+  { icon: RotateCcw, label: "Returns", sub: "Seller's own terms" },
+  { icon: ShieldCheck, label: "Network stock", sub: "Shown after 365 review" },
+  { icon: Info, label: "Pilot", sub: "Limited sellers & products" },
 ];
 
 /**
- * PH-local trust cues shown as a compact icon row beneath the fitment bar.
+ * Honest pilot notes shown on the Parts hub.
  * Wording-only — no backend behavior tied to these badges.
  */
 export function PhTrustStrip() {

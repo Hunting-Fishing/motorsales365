@@ -39,6 +39,7 @@ vi.mock("@/components/parts/fitment-bar", () => ({
   loadStoredYmm: () => ({ make: "", model: "", year: "" }),
 }));
 vi.mock("@/components/parts/ph-trust-strip", () => ({ PhTrustStrip: () => null }));
+vi.mock("@/components/parts/parts-pilot-hub", () => ({ PartsPilotHub: () => null }));
 vi.mock("@/components/parts/category-mega-grid", () => ({ CategoryMegaGrid: () => null }));
 vi.mock("@/components/parts/brand-rail", () => ({ BrandRail: () => null }));
 vi.mock("@/components/marketplace/listing-legend", () => ({ ListingLegend: () => null }));

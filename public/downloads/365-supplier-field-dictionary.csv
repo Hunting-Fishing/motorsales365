@@ -1,0 +1,27 @@
+﻿field,group,required,description,example
+brand,canonical_identity,yes,Manufacturer brand as printed on the product/packaging.,NGK
+manufacturer_part_number,canonical_identity,yes,Manufacturer part/order number exactly as published.,CR7HSA
+product_name,canonical_identity,yes,Short factual product name written by you (no copied marketing text).,Spark plug
+catalog_part_id,canonical_identity,no,365 catalog id if already mapped by 365. Leave blank otherwise.,
+unit,canonical_identity,yes,"Selling unit: each, set, box, pair, litre, kit.",each
+pack_qty,canonical_identity,no,Pieces per selling unit (whole number ≥ 1). Default 1.,1
+condition,canonical_identity,yes,"new, used, remanufactured or refurbished.",new
+supplier_ref,supplier_offer,yes,Your supplier/account reference issued during onboarding.,SUP-0001
+location_ref,supplier_offer,yes,Your store/warehouse reference. One row per location.,MNL-01
+supplier_sku,supplier_offer,yes,Your own SKU. supplier_ref + location_ref + supplier_sku must be unique.,NGK-CR7HSA-EA
+price,supplier_offer,yes,Public selling price per unit. Digits and a dot only (e.g. 185.00). No thousands separators. Do not include internal cost or wholesale tiers.,185.00
+currency,supplier_offer,yes,ISO 4217 currency code of the price.,PHP
+price_tax_basis,supplier_offer,yes,"incl_tax, excl_tax or unknown.",incl_tax
+available_qty,supplier_offer,yes,Units available for sale at this location (whole number ≥ 0).,24
+moq,supplier_offer,no,Minimum order quantity (whole number ≥ 1).,1
+stock_as_of,supplier_offer,yes,When stock was last counted/verified. ISO 8601 with timezone.,2026-12-30T09:00:00+08:00
+dispatch_country,dispatch,yes,ISO 3166-1 alpha-2 country the item ships from.,PH
+dispatch_city,dispatch,no,City the item ships from.,Quezon City
+lead_time_hours,dispatch,no,Hours to hand the item to a carrier or make it ready for pickup. This is NOT a delivery ETA.,24
+pickup_available,dispatch,no,"yes, no or unknown.",yes
+return_terms,commercial_terms,no,Your own return terms in plain words.,"Unused, sealed, 7 days, buyer pays return shipping"
+warranty_terms,commercial_terms,no,"Your own warranty terms, or 'manufacturer' / 'none'.",Manufacturer warranty via seller
+product_url,commercial_terms,no,Optional https link to your own product page. Not fetched by 365.,https://example.com/p/cr7hsa
+rights_status,rights,yes,"Catalog/data/image usage rights: granted, pending, denied or unknown.",pending
+online_resale_permission,rights,yes,"Brand/distributor permission to resell online: granted, pending, denied or unknown.",pending
+permission_reference,rights,no,Reference to the written permission (document number/date). Do not paste confidential documents.,

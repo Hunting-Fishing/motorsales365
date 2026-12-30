@@ -18,6 +18,7 @@ import { SiteLayout } from "@/components/site-layout";
 import { PartsWizard } from "@/components/parts/parts-wizard";
 import { OemSearch } from "@/components/parts/oem-search";
 import { PartnerProductsGrid } from "@/components/parts/partner-products-grid";
+import { PartsPilotHub } from "@/components/parts/parts-pilot-hub";
 import { FitmentBar, loadStoredYmm } from "@/components/parts/fitment-bar";
 import { PhTrustStrip } from "@/components/parts/ph-trust-strip";
 import { CategoryMegaGrid } from "@/components/parts/category-mega-grid";
@@ -33,9 +34,9 @@ import { ListingCardSkeletonGrid } from "@/components/marketplace/listing-card-s
 import { ListingsMapView } from "@/components/marketplace/listings-map-view.lazy";
 import { useGridDensity, densityGridClass } from "@/hooks/use-grid-density";
 
-const TITLE = "Auto Parts Marketplace — 365 MotorSales Philippines";
+const TITLE = "Parts Sourcing Pilot — Automotive, Motorcycle, Truck & Tools | 365 MotorSales";
 const DESCRIPTION =
-  "Shop OEM, aftermarket and used auto parts in the Philippines. Find exact-fit parts by vehicle, VIN or part number — from Shopee, Lazada, AliExpress and Banawe partners.";
+  "Search parts by brand and manufacturer part number, read sourcing guides for cars, motorcycles, trucks and tools, and request parts from sellers serving Philippine buyers.";
 const URL = "https://www.365motorsales.com/parts";
 
 export const Route = createFileRoute("/parts/")({
@@ -86,6 +87,7 @@ function PartsHub() {
   const [showWizard, setShowWizard] = useState(false);
   const [showUsed, setShowUsed] = useState(false);
   const [showOem, setShowOem] = useState(false);
+  const [showExternal, setShowExternal] = useState(false);
 
   const usedParts = useQuery({
     queryKey: ["parts-hub-used", usedPartsReaderId],
@@ -150,31 +152,18 @@ function PartsHub() {
   return (
     <SiteLayout>
       <div className="container mx-auto max-w-6xl space-y-6 px-4 py-6 md:py-8">
-        {/* 1. Fitment hero */}
-        <FitmentBar onContextChange={setVehicleCtx} />
+        {/* 1. Parts sourcing pilot: divisions, brand/MPN search, guides, reference cards, approved offers */}
+        <PartsPilotHub />
 
-        {/* 2. PH trust strip */}
+        {/* 2. Pilot trust notes (seller-specific terms, no blanket promises) */}
         <PhTrustStrip />
 
-        {/* 3. Category mega-grid */}
+        {/* 3. Browse by vehicle and category (existing tools) */}
+        <FitmentBar onContextChange={setVehicleCtx} />
         <CategoryMegaGrid />
 
         {/* 4. Brand rail (auto-hides if partner feed has no brands yet) */}
         <BrandRail country="PH" />
-
-        {/* 5. Product grid — vehicle-scoped when fitment set, otherwise trending */}
-        <PartnerProductsGrid
-          query={partnerQuery}
-          make={vehicleCtx.make || null}
-          model={vehicleCtx.model || null}
-          year={vehicleCtx.year || null}
-          onClearFilters={() => setVehicleCtx({ make: "", model: "", year: "" })}
-          title={
-            vehicleCtx.make
-              ? `Parts for ${[vehicleCtx.year, vehicleCtx.make, vehicleCtx.model].filter(Boolean).join(" ")}`
-              : "Trending parts from our partners"
-          }
-        />
 
         {/* 6. Secondary utilities: guided finder, used/salvage, OEM order — collapsed by default */}
         <div className="space-y-3">
@@ -247,6 +236,27 @@ function PartsHub() {
                 </>
               )}
             </div>
+          </SecondarySection>
+
+          <SecondarySection
+            open={showExternal}
+            onToggle={() => setShowExternal((v) => !v)}
+            icon={<Globe2 className="h-4 w-4" />}
+            title="External marketplace links (affiliate)"
+            subtitle="Links to third-party marketplaces. Not 365 stock; sellers, prices and fitment are set by those sites."
+          >
+            <PartnerProductsGrid
+              query={partnerQuery}
+              make={vehicleCtx.make || null}
+              model={vehicleCtx.model || null}
+              year={vehicleCtx.year || null}
+              onClearFilters={() => setVehicleCtx({ make: "", model: "", year: "" })}
+              title={
+                vehicleCtx.make
+                  ? `External links for ${[vehicleCtx.year, vehicleCtx.make, vehicleCtx.model].filter(Boolean).join(" ")}`
+                  : "External marketplace links"
+              }
+            />
           </SecondarySection>
 
           <SecondarySection
@@ -325,11 +335,11 @@ function PartsHub() {
 
         {/* 9. How-it-works footer note */}
         <p className="rounded-xl border border-border bg-card/60 p-4 text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">How it works:</span> Set your vehicle once
-          above and every list is filtered to exact-fit parts. Results rank by fitment quality
-          (exact YMM first) with OEM cross-references and typical retail prices. Nothing matches?
-          Post a wanted ad — salvage yards reach out. Part names follow the Car-Part.com industry
-          standard.
+          <span className="font-semibold text-foreground">How it works:</span> Search by brand and
+          manufacturer part number, or set your vehicle to narrow listings. Vehicle and category
+          filters are not fitment guarantees — confirm compatibility with the seller or
+          manufacturer before buying. Each seller sets its own price, shipping, return and warranty
+          terms. Nothing matches? Post a parts request so sellers can respond.
         </p>
       </div>
     </SiteLayout>

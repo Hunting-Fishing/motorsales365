@@ -6,10 +6,11 @@ import { Handshake, CheckCircle2, Globe2, Boxes, Zap, ShieldCheck, FileText } fr
 import { SiteLayout } from "@/components/site-layout";
 import { Button } from "@/components/ui/button";
 import { submitPartnerApplication } from "@/lib/partner-applications.functions";
+import { SupplierChecklist } from "@/components/parts/supplier-checklist";
 
 const TITLE = "365 Associate Network for Parts Suppliers — Sell on 365 MotorSales";
 const DESCRIPTION =
-  "Parts stores, distributors, wholesalers, salvage yards, and online suppliers: connect inventory and supply repair shops through the 365 MotorSales Associate Network.";
+  "Parts stores, distributors and manufacturers in the Philippines, China, Japan, Taiwan, the US and elsewhere: register interest in the 365 MotorSales parts sourcing pilot.";
 const URL = "https://www.365motorsales.com/partners/parts";
 
 export const Route = createFileRoute("/partners/parts")({
@@ -33,28 +34,28 @@ const PARTNERSHIPS = [
     icon: Globe2,
     title: "Network + affiliate placement",
     blurb:
-      "Publish a verified storefront and place opted-in inventory in front of shops and buyers. Outbound sales can use tracked affiliate links.",
+      "After review, a storefront and opted-in inventory can be shown to shops and buyers. Outbound sales can use tracked affiliate links where agreed.",
   },
   {
     key: "api",
     icon: Zap,
     title: "Inventory and catalog connection",
     blurb:
-      "Start with Shop Manager, a catalog feed, or an API. Approved stock can show real availability and listed pricing by location.",
+      "Start with Shop Manager, a CSV file or a feed. Stock appears only after the feed is validated and sharing is approved, with each location's own price.",
   },
   {
     key: "wholesale",
     icon: Boxes,
     title: "Wholesale network supply",
     blurb:
-      "Become a source for independent repair shops and future 365 outlets, including OEM and hard-to-find parts requests.",
+      "Respond to parts requests from independent repair shops, including OEM and hard-to-find parts.",
   },
   {
     key: "dropship",
     icon: ShieldCheck,
-    title: "Dropship fulfilment",
+    title: "Direct shipping (proposed)",
     blurb:
-      "We sell, you ship. We handle the buyer, the listing, the support; you fulfill from your warehouse.",
+      "Proposed model only. Seller, importer, payment, shipping and returns roles must be agreed in writing before any direct-ship sales.",
   },
 ];
 
@@ -106,9 +107,9 @@ function PartnersPartsPage() {
                 Supply the 365 Associate Network
               </h1>
               <p className="mt-1 max-w-2xl text-sm text-muted-foreground sm:text-base">
-                Connect your store, warehouse, or catalog to repair shops and buyers across the
-                Philippines. Start with network inventory, a verified storefront, parts-wanted
-                requests, affiliate traffic, wholesale supply, or dropship fulfilment.
+                Register interest in the parts sourcing pilot for buyers in the Philippines. Suppliers
+                in the Philippines, China, Japan, Taiwan, the United States and elsewhere are welcome
+                to inquire. Approval is not automatic and is reviewed case by case.
               </p>
             </div>
           </div>
@@ -119,10 +120,10 @@ function PartnersPartsPage() {
           <div className="flex items-start gap-2">
             <FileText className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
             <div>
-              <p className="text-sm font-semibold">Ready to be a verified Associate supplier?</p>
+              <p className="text-sm font-semibold">Want to give more detail?</p>
               <p className="text-xs text-muted-foreground">
-                Skip the short form — go straight to full onboarding with document upload (Mayor's
-                permit, BIR 2303, DTI/SEC, ID).
+                The detailed supplier inquiry collects locations, catalogue format and terms. It does
+                not ask for confidential documents — those are requested privately after review.
               </p>
             </div>
           </div>
@@ -130,7 +131,7 @@ function PartnersPartsPage() {
             to="/partners/parts/onboarding"
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
-            Start onboarding →
+            Detailed inquiry →
           </Link>
         </div>
 
@@ -147,14 +148,19 @@ function PartnersPartsPage() {
           ))}
         </div>
 
+        <div className="mb-6">
+          <SupplierChecklist />
+        </div>
+
         {/* Form */}
         {done ? (
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-6 text-center">
             <CheckCircle2 className="mx-auto mb-2 h-10 w-10 text-emerald-600" />
-            <h2 className="text-lg font-semibold">Application received</h2>
+            <h2 className="text-lg font-semibold">Inquiry received</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Thanks for your interest. Our team reviews applications within 2–3 business days
-              and will contact you at <span className="font-medium">{form.email}</span>.
+              Thanks for your interest. We will review your inquiry and may contact you at{" "}
+              <span className="font-medium">{form.email}</span>. Submitting is not approval, and
+              response times are not guaranteed during the pilot.
             </p>
           </div>
         ) : (
@@ -163,6 +169,7 @@ function PartnersPartsPage() {
             className="rounded-xl border border-border bg-card p-5 space-y-3"
           >
             <h2 className="text-base font-semibold">Register your interest</h2>
+            <p className="text-xs text-muted-foreground">No documents needed at this step.</p>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Company name *">
@@ -211,7 +218,7 @@ function PartnersPartsPage() {
                   onChange={(e) => setForm({ ...form, country: e.target.value })}
                   className={input}
                 >
-                  {["PH", "JP", "US", "SG", "MY", "TH", "ID", "VN", "AU", "CN", "Other"].map((c) => (
+                  {["PH", "CN", "JP", "TW", "US", "SG", "MY", "TH", "ID", "VN", "KR", "AU", "Other"].map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
@@ -281,7 +288,7 @@ function PartnersPartsPage() {
                 By applying, you agree to be contacted about your application.
               </p>
               <Button type="submit" disabled={submitting}>
-                {submitting ? "Submitting…" : "Submit application"}
+                {submitting ? "Submitting…" : "Submit inquiry"}
               </Button>
             </div>
           </form>
