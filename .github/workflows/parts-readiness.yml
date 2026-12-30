@@ -1,5 +1,7 @@
 name: Parts readiness focused checks
 on:
+  push:
+    branches: ['feature/parts-distributor-readiness']
   pull_request:
     paths:
       - 'src/lib/parts-readiness.ts'
