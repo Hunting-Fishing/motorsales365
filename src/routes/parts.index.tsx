@@ -1,387 +1,40 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, useId } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useId, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import {
-  Search,
-  Grid3x3,
-  Recycle,
-  Tag,
-  ShoppingCart,
-  Globe2,
-  Handshake,
-  ChevronDown,
-  ChevronUp,
-  Wrench,
-} from "lucide-react";
 import { SiteLayout } from "@/components/site-layout";
+import { PartsLaunchPanel } from "@/components/parts/parts-launch-panel";
 import { PartsWizard } from "@/components/parts/parts-wizard";
 import { OemSearch } from "@/components/parts/oem-search";
 import { PartnerProductsGrid } from "@/components/parts/partner-products-grid";
-import { FitmentBar, loadStoredYmm } from "@/components/parts/fitment-bar";
-import { PhTrustStrip } from "@/components/parts/ph-trust-strip";
 import { CategoryMegaGrid } from "@/components/parts/category-mega-grid";
-import { BrandRail } from "@/components/parts/brand-rail";
 import { ListingCard, type ListingCardData } from "@/components/listing-card";
-import { Button } from "@/components/ui/button";
 import { browseUsedParts } from "@/lib/parts-search.functions";
-import { listPartsCountries } from "@/lib/parts-catalog.functions";
-import { logPartsFilterEvent } from "@/lib/parts-analytics.functions";
-import { PARTS_CATEGORIES } from "@/data/parts-categories";
 import { MarketplaceToolbar, type ViewMode } from "@/components/marketplace/marketplace-toolbar";
 import { ListingCardSkeletonGrid } from "@/components/marketplace/listing-card-skeleton";
 import { ListingsMapView } from "@/components/marketplace/listings-map-view.lazy";
 import { useGridDensity, densityGridClass } from "@/hooks/use-grid-density";
 
-const TITLE = "Auto Parts Marketplace — 365 MotorSales Philippines";
-const DESCRIPTION =
-  "Shop OEM, aftermarket and used auto parts in the Philippines. Find exact-fit parts by vehicle, VIN or part number — from Shopee, Lazada, AliExpress and Banawe partners.";
-const URL = "https://www.365motorsales.com/parts";
-
-export const Route = createFileRoute("/parts/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: URL },
-      { property: "og:type", content: "website" },
-    ],
-    links: [{ rel: "canonical", href: URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Auto parts categories",
-          itemListElement: PARTS_CATEGORIES.map((c, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: c.title,
-            url: `https://www.365motorsales.com/parts/c/${c.slug}`,
-          })),
-        }),
-      },
-    ],
-  }),
-  component: PartsHub,
+export const Route=createFileRoute("/parts/")({
+  head:()=>({meta:[{title:"Parts sourcing and supplier comparison — 365 MotorSales"},{name:"description",content:"Automotive, motorcycle, truck and workshop sourcing. Explore product references, compare public supplier candidates and prepare inventory feeds for approved trade routes."}],links:[{rel:"canonical",href:"https://365motorsales.com/parts"}]}),
+  component:PartsHub,
 });
-
-function PartsHub() {
-  const usedPartsReaderId = useId();
-  const browse = useServerFn(browseUsedParts);
-  const fetchCountries = useServerFn(listPartsCountries);
-  const [density, setDensity] = useGridDensity(3);
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [countries, setCountries] = useState<
-    Array<{ code: string; name: string; is_active: boolean }>
-  >([]);
-  const [vehicleCtx, setVehicleCtx] = useState<{ make: string; model: string; year: string }>({
-    make: "",
-    model: "",
-    year: "",
-  });
-  const [showWizard, setShowWizard] = useState(false);
-  const [showUsed, setShowUsed] = useState(false);
-  const [showOem, setShowOem] = useState(false);
-
-  const usedParts = useQuery({
-    queryKey: ["parts-hub-used", usedPartsReaderId],
-    queryFn: async () => {
-      const result = await browse({ data: { limit: 30 } });
-      if (!Array.isArray(result?.listings)) {
-        throw new Error("Used parts could not be loaded.");
-      }
-      return result.listings as ListingCardData[];
-    },
-    enabled: showUsed,
-    staleTime: Infinity,
-    retry: false,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-  });
-
-  const partnerQuery =
-    [vehicleCtx.make, vehicleCtx.model, "parts"].filter(Boolean).join(" ").trim() || "auto parts";
-
-  useEffect(() => {
-    fetchCountries()
-      .then(setCountries as any)
-      .catch(() => {});
-  }, [fetchCountries]);
-
-  // Hydrate initial vehicle context from stored fitment (matches FitmentBar).
-  useEffect(() => {
-    const s = loadStoredYmm();
-    if (s.make || s.model || s.year) setVehicleCtx(s);
-  }, []);
-
-  // Debounced filter-event logging.
-  const logFilter = useServerFn(logPartsFilterEvent);
-  useEffect(() => {
-    if (!vehicleCtx.make && !vehicleCtx.model && !vehicleCtx.year) return;
-    const t = setTimeout(() => {
-      let sid: string | undefined;
-      try {
-        sid = sessionStorage.getItem("365_sid") ?? undefined;
-        if (!sid) {
-          sid = (crypto.randomUUID?.() ?? String(Date.now())).slice(0, 32);
-          sessionStorage.setItem("365_sid", sid);
-        }
-      } catch {
-        /* ignore */
-      }
-      logFilter({
-        data: {
-          make: vehicleCtx.make || undefined,
-          model: vehicleCtx.model || undefined,
-          year: vehicleCtx.year || undefined,
-          session_id: sid,
-        } as any,
-      }).catch(() => {});
-    }, 800);
-    return () => clearTimeout(t);
-  }, [vehicleCtx.make, vehicleCtx.model, vehicleCtx.year, logFilter]);
-
-  const gridClass = densityGridClass(density);
-
-  return (
-    <SiteLayout>
-      <div className="container mx-auto max-w-6xl space-y-6 px-4 py-6 md:py-8">
-        {/* 1. Fitment hero */}
-        <FitmentBar onContextChange={setVehicleCtx} />
-
-        {/* 2. PH trust strip */}
-        <PhTrustStrip />
-
-        {/* 3. Category mega-grid */}
-        <CategoryMegaGrid />
-
-        {/* 4. Brand rail (auto-hides if partner feed has no brands yet) */}
-        <BrandRail country="PH" />
-
-        {/* 5. Product grid — vehicle-scoped when fitment set, otherwise trending */}
-        <PartnerProductsGrid
-          query={partnerQuery}
-          make={vehicleCtx.make || null}
-          model={vehicleCtx.model || null}
-          year={vehicleCtx.year || null}
-          onClearFilters={() => setVehicleCtx({ make: "", model: "", year: "" })}
-          title={
-            vehicleCtx.make
-              ? `Parts for ${[vehicleCtx.year, vehicleCtx.make, vehicleCtx.model].filter(Boolean).join(" ")}`
-              : "Trending parts from our partners"
-          }
-        />
-
-        {/* 6. Secondary utilities: guided finder, used/salvage, OEM order — collapsed by default */}
-        <div className="space-y-3">
-          <SecondarySection
-            open={showWizard}
-            onToggle={() => setShowWizard((v) => !v)}
-            icon={<Search className="h-4 w-4" />}
-            title="Guided finder"
-            subtitle="Not sure of the part name? Answer a few questions and we'll match listings."
-          >
-            <PartsWizard onContextChange={setVehicleCtx} />
-          </SecondarySection>
-
-          <SecondarySection
-            open={showUsed}
-            onToggle={() => setShowUsed((v) => !v)}
-            icon={<Recycle className="h-4 w-4" />}
-            title="Used & salvage parts (Banawe network)"
-            subtitle="Engines, transmissions, panels and interior parts from salvage yards and parters-out."
-          >
-            <div className="space-y-2">
-              {usedParts.isError ? (
-                <div role="alert" className="rounded-lg border border-destructive/30 p-4">
-                  <p className="text-sm">Used parts could not be loaded.</p>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="mt-2"
-                    disabled={usedParts.fetchStatus !== "idle"}
-                    onClick={() => {
-                      if (usedParts.fetchStatus !== "idle") return;
-                      void usedParts.refetch({ cancelRefetch: false });
-                    }}
-                  >
-                    Retry used parts
-                  </Button>
-                </div>
-              ) : (
-                <>
-                  <MarketplaceToolbar
-                    resultCount={usedParts.data?.length ?? 0}
-                    loading={usedParts.isPending}
-                    view={viewMode}
-                    onViewChange={setViewMode}
-                    density={density}
-                    onDensityChange={setDensity}
-                  />
-                  {usedParts.isPending ? (
-                    <div className={gridClass}>
-                      <ListingCardSkeletonGrid count={density === 4 ? 8 : 6} />
-                    </div>
-                  ) : usedParts.data.length === 0 ? (
-                    <div className="rounded-lg border border-dashed border-border bg-card p-8 text-center">
-                      <Wrench className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
-                      <p className="text-sm font-medium">No used parts listed yet.</p>
-                      <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
-                        Be the first — list parts you have, or post a wanted ad to attract sellers.
-                      </p>
-                    </div>
-                  ) : viewMode === "map" ? (
-                    <ListingsMapView listings={usedParts.data} />
-                  ) : (
-                    <div className={gridClass}>
-                      {usedParts.data.map((l) => (
-                        <ListingCard key={l.id} listing={l} compact />
-                      ))}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          </SecondarySection>
-
-          <SecondarySection
-            open={showOem}
-            onToggle={() => setShowOem((v) => !v)}
-            icon={<ShoppingCart className="h-4 w-4" />}
-            title="Order OEM (dealer network)"
-            badge="Soon"
-            subtitle="Order genuine parts from accredited OEM dealers in the Philippines."
-          >
-            <OemSearch />
-          </SecondarySection>
-        </div>
-
-        {/* 7. Quick actions row */}
-        <div className="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-4">
-          <Button asChild variant="outline" size="sm">
-            <Link to="/sell" search={{ category: "parts" } as any}>
-              <Tag className="mr-1 h-4 w-4" /> Sell a part
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/parts/network">
-              <Recycle className="mr-1 h-4 w-4" /> Live network stock
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/businesses">
-              <Recycle className="mr-1 h-4 w-4" /> Salvage yards directory
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/wanted">
-              <Grid3x3 className="mr-1 h-4 w-4" /> Post a wanted ad
-            </Link>
-          </Button>
-          <Button asChild variant="default" size="sm" className="ml-auto">
-            <Link to="/partners">
-              <Handshake className="mr-1 h-4 w-4" /> Join the Associate Network
-            </Link>
-          </Button>
-        </div>
-
-        {/* 8. Market availability strip */}
-        {countries.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card/60 px-4 py-2 text-xs">
-            <Globe2 className="h-3.5 w-3.5 text-primary" />
-            <span className="font-medium text-foreground">Available markets:</span>
-            {countries
-              .filter((c) => c.is_active)
-              .map((c) => (
-                <span
-                  key={c.code}
-                  className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-700 dark:text-emerald-300"
-                >
-                  {c.name}
-                </span>
-              ))}
-            {countries.some((c) => !c.is_active) && (
-              <>
-                <span className="text-muted-foreground">· coming soon:</span>
-                {countries
-                  .filter((c) => !c.is_active)
-                  .map((c) => (
-                    <span
-                      key={c.code}
-                      className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground"
-                    >
-                      {c.name}
-                    </span>
-                  ))}
-              </>
-            )}
-          </div>
-        )}
-
-        {/* 9. How-it-works footer note */}
-        <p className="rounded-xl border border-border bg-card/60 p-4 text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">How it works:</span> Set your vehicle once
-          above and every list is filtered to exact-fit parts. Results rank by fitment quality
-          (exact YMM first) with OEM cross-references and typical retail prices. Nothing matches?
-          Post a wanted ad — salvage yards reach out. Part names follow the Car-Part.com industry
-          standard.
-        </p>
-      </div>
-    </SiteLayout>
-  );
-}
-
-function SecondarySection({
-  open,
-  onToggle,
-  icon,
-  title,
-  subtitle,
-  badge,
-  children,
-}: {
-  open: boolean;
-  onToggle: () => void;
-  icon: React.ReactNode;
-  title: string;
-  subtitle: string;
-  badge?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="overflow-hidden rounded-xl border border-border bg-card">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-secondary/40"
-      >
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
-          {icon}
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <p className="truncate text-sm font-semibold text-foreground">{title}</p>
-            {badge && (
-              <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
-                {badge}
-              </span>
-            )}
-          </div>
-          <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{subtitle}</p>
-        </div>
-        {open ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
-        ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
-        )}
-      </button>
-      {open && <div className="border-t border-border p-4">{children}</div>}
+function PartsHub(){
+  const browse=useServerFn(browseUsedParts), readerId=useId();
+  const [density,setDensity]=useGridDensity(3),[viewMode,setViewMode]=useState<ViewMode>("grid");
+  const [showUsed,setShowUsed]=useState(false),[showExternal,setShowExternal]=useState(false);
+  const [vehicleCtx,setVehicleCtx]=useState({make:"",model:"",year:""});
+  const used=useQuery({queryKey:["parts-hub-used",readerId],queryFn:async()=>{const result=await browse({data:{limit:30}});if(!Array.isArray(result?.listings))throw new Error("Used parts could not be loaded.");return result.listings as ListingCardData[];},enabled:showUsed,staleTime:Infinity,retry:false,refetchOnWindowFocus:false,refetchOnReconnect:false});
+  const grid=densityGridClass(density);
+  return <SiteLayout><main className="container mx-auto max-w-6xl space-y-6 px-4 py-6 md:py-8">
+    <PartsLaunchPanel/>
+    <section className="space-y-3" aria-labelledby="existing-parts-tools"><h2 id="existing-parts-tools" className="text-xl font-semibold">More parts tools</h2>
+      <details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-semibold">Browse existing categories</summary><p className="my-3 text-xs text-muted-foreground">Category pages may include external listings. Confirm seller identity, current stock, fitment and delivery terms.</p><CategoryMegaGrid/></details>
+      <details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-semibold">Guided vehicle and part finder</summary><div className="mt-3"><PartsWizard onContextChange={setVehicleCtx}/></div><p className="mt-2 text-xs text-muted-foreground">Vehicle context: {[vehicleCtx.year,vehicleCtx.make,vehicleCtx.model].filter(Boolean).join(" ")||"not selected"}. Confirm fitment with the manufacturer or supplier.</p></details>
+      <details className="rounded-xl border border-border p-4" open={showExternal} onToggle={e=>setShowExternal(e.currentTarget.open)}><summary className="cursor-pointer font-semibold">External retailer results</summary><p className="my-3 text-xs text-muted-foreground">External retailer offers are separate from 365 warehouse inventory. A link is not a confirmed dropshipping agreement or a 365 delivery commitment.</p>{showExternal&&<PartnerProductsGrid query={[vehicleCtx.make,vehicleCtx.model,"parts"].filter(Boolean).join(" ")} make={vehicleCtx.make||null} model={vehicleCtx.model||null} year={vehicleCtx.year||null} onClearFilters={()=>setVehicleCtx({make:"",model:"",year:""})} title="External retailer results — verify availability with the seller"/>}</details>
+      <details className="rounded-xl border border-border p-4" open={showUsed} onToggle={e=>setShowUsed(e.currentTarget.open)}><summary className="cursor-pointer font-semibold">Used and salvage listings</summary><div className="mt-3 space-y-3">{used.isError?<div role="alert"><p>Used parts could not be loaded.</p><button type="button" className="rounded border px-3 py-2" disabled={used.fetchStatus!=="idle"} onClick={()=>{if(used.fetchStatus==="idle")void used.refetch({cancelRefetch:false});}}>Retry used parts</button></div>:<><MarketplaceToolbar resultCount={used.data?.length??0} loading={used.isPending} view={viewMode} onViewChange={setViewMode} density={density} onDensityChange={setDensity}/>{used.isPending?<div className={grid}><ListingCardSkeletonGrid count={6}/></div>:used.data.length===0?<p className="rounded border border-dashed p-5">No used parts are listed in this result set. <Link className="underline" to="/wanted-parts">View the parts-wanted board</Link>.</p>:viewMode==="map"?<ListingsMapView listings={used.data}/>:<div className={grid}>{used.data.map(l=><ListingCard key={l.id} listing={l} compact/>)}</div>}</>}</div></details>
+      <details className="rounded-xl border border-border p-4"><summary className="cursor-pointer font-semibold">OEM lookup — supplier availability unconfirmed</summary><p className="my-3 text-xs">Lookup is not proof of dealer authorization, stock or fitment. Confirm application and terms before ordering.</p><OemSearch/></details>
     </section>
-  );
+    <nav aria-label="Additional parts services" className="flex flex-wrap gap-4 rounded-xl border border-border p-4 text-sm"><Link to="/sell" search={{category:"parts"} as any}>Sell a part</Link><Link to="/parts/network">Public network stock</Link><Link to="/businesses">Business directory</Link><Link to="/wanted-parts">Parts-wanted board</Link><Link to="/partners/parts">Supplier applications</Link></nav>
+  </main></SiteLayout>;
 }

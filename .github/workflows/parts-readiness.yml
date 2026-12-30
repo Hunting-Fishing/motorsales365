@@ -1,0 +1,39 @@
+name: Parts readiness focused checks
+on:
+  pull_request:
+    paths:
+      - 'src/lib/parts-readiness.ts'
+      - 'src/data/parts-launch.ts'
+      - 'src/components/parts/**'
+      - 'src/components/site-footer.tsx'
+      - 'src/routes/parts.index.tsx'
+      - 'src/routes/partners.parts*.tsx'
+      - 'tests/parts-readiness.test.mjs'
+      - 'scripts/*parts*'
+      - '.github/workflows/parts-readiness.yml'
+permissions:
+  contents: read
+concurrency:
+  group: parts-readiness-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  focused-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install isolated test compiler only
+        run: |
+          npm install --prefix "$RUNNER_TEMP/parts-tools" --ignore-scripts --no-audit --no-fund typescript@5.8.3
+          echo "$RUNNER_TEMP/parts-tools/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "NODE_PATH=$RUNNER_TEMP/parts-tools/node_modules" >> "$GITHUB_ENV"
+      - name: Strict pure-module compile and 28 focused tests
+        run: bash scripts/test-parts-readiness.sh
+      - name: TSX syntax check (not full app type/build verification)
+        run: node scripts/check-parts-syntax.cjs
