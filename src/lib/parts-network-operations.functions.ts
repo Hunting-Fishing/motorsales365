@@ -212,6 +212,7 @@ export type PartsBusinessOption = {
     code: string;
     city: string | null;
     province: string | null;
+    canReceiveDispatch: boolean;
   }>;
 };
 
@@ -243,7 +244,7 @@ export const listMyPartsBusinesses = createServerFn({ method: "POST" })
 
     const { data: locations, error: locationError } = await (supabase as any)
       .from("business_inventory_locations")
-      .select("id,business_id,name,code,city,province")
+      .select("id,business_id,name,code,city,province,address_line,location_type")
       .in("business_id", ids)
       .eq("active", true)
       .order("name");
@@ -253,7 +254,16 @@ export const listMyPartsBusinesses = createServerFn({ method: "POST" })
       ...business,
       locations: (locations ?? [])
         .filter((location: any) => location.business_id === business.id)
-        .map(({ business_id: _businessId, ...location }: any) => location),
+        .map(({ id, name, code, city, province, address_line, location_type }: any) => ({
+          id,
+          name,
+          code,
+          city,
+          province,
+          canReceiveDispatch:
+            ["store", "warehouse", "repair_shop", "counter"].includes(location_type) &&
+            Boolean(address_line?.trim() && city?.trim() && province?.trim()),
+        })),
     }));
   });
 
@@ -394,10 +404,16 @@ export const listPartsOperations = createServerFn({ method: "POST" })
     await assertBusinessMember(context.supabase, context.userId, data.businessId);
     await assertApprovedAssociate(context.supabase, data.businessId);
     const supabase = context.supabase as any;
+    const { data: canManage, error: roleError } = await context.supabase.rpc("has_business_role", {
+      _user: context.userId,
+      _business: data.businessId,
+      _role: "manager",
+    });
+    if (roleError) throw roleError;
     const { data: orders, error } = await supabase
       .from("parts_orders")
       .select(
-        "*,requester:businesses!parts_orders_requester_business_id_fkey(id,name,slug),supplier:businesses!parts_orders_supplier_business_id_fkey(id,name,slug),source_location:business_inventory_locations!parts_orders_source_location_id_fkey(id,name,city,province),destination_location:business_inventory_locations!parts_orders_destination_location_id_fkey(id,name,city,province),parts_order_lines(*),parts_order_events(*)",
+        "*,requester:businesses!parts_orders_requester_business_id_fkey(id,name,slug),supplier:businesses!parts_orders_supplier_business_id_fkey(id,name,slug),source_location:business_inventory_locations!parts_orders_source_location_id_fkey(id,name,city,province),destination_location:business_inventory_locations!parts_orders_destination_location_id_fkey(id,name,city,province),parts_order_lines(*),parts_order_events(*),parts_order_dispatches(destination_name,address_line,barangay,city,province,postal_code,carrier,tracking_number,dispatched_at)",
       )
       .or(`requester_business_id.eq.${data.businessId},supplier_business_id.eq.${data.businessId}`)
       .order("created_at", { ascending: false })
@@ -436,6 +452,7 @@ export const listPartsOperations = createServerFn({ method: "POST" })
     if (locationsError) throw locationsError;
 
     return {
+      canManage: Boolean(canManage),
       orders: orders ?? [],
       returns: returns ?? [],
       warranties: warranties ?? [],
@@ -536,6 +553,34 @@ export const transitionPartsNetworkOrder = createServerFn({ method: "POST" })
         _note: data.note ?? undefined,
         _hold_hours: data.holdHours ?? 72,
       },
+    );
+    if (error) throw new Error(error.message);
+    return result;
+  });
+
+export const dispatchPartsNetworkOrder = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        orderId: z.string().uuid(),
+        carrier: z
+          .string()
+          .trim()
+          .min(2)
+          .max(80)
+          .regex(/^[^\x00-\x1f\x7f]+$/),
+        trackingNumber: z
+          .string()
+          .trim()
+          .regex(/^[A-Za-z0-9][A-Za-z0-9 -]{2,79}$/),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const { data: result, error } = await (context.supabase as any).rpc(
+      "dispatch_parts_network_order",
+      { _order_id: data.orderId, _carrier: data.carrier, _tracking_number: data.trackingNumber },
     );
     if (error) throw new Error(error.message);
     return result;

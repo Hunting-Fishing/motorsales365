@@ -97,7 +97,16 @@ type FormState = {
   web_links: { label: string; type: string; url: string }[];
   // Sharing
   network_visible: boolean;
+  fulfillment_methods: FulfillmentMethod[];
 };
+
+const FULFILLMENT_LABELS = {
+  pickup: "Pickup",
+  delivery: "Local delivery",
+  courier: "Courier",
+} as const;
+type FulfillmentMethod = keyof typeof FULFILLMENT_LABELS;
+const FULFILLMENT_METHODS = Object.keys(FULFILLMENT_LABELS) as FulfillmentMethod[];
 
 const EMPTY: FormState = {
   name: "",
@@ -144,6 +153,7 @@ const EMPTY: FormState = {
   notes: "",
   web_links: [],
   network_visible: true,
+  fulfillment_methods: ["pickup"],
 };
 
 const UNITS = ["pc", "set", "pair", "L", "gal", "kg", "lb", "ft", "m", "box"];
@@ -250,6 +260,11 @@ export function InventoryItemFormDialog({
       toast.error("Main category is required");
       return;
     }
+    if (!form.fulfillment_methods.length) {
+      setSection("inventory");
+      toast.error("Select at least one fulfillment method");
+      return;
+    }
     setSaving(true);
     try {
       const num = (v: string) => (v === "" ? null : Number(v));
@@ -270,6 +285,7 @@ export function InventoryItemFormDialog({
           location: form.location || null,
           location_id: form.location_id || null,
           network_visible: form.network_visible,
+          fulfillment_methods: form.fulfillment_methods,
           extra: {
             barcode: form.barcode || null,
             manufacturer_part_number: form.manufacturer_part_number || null,
@@ -773,6 +789,34 @@ export function InventoryItemFormDialog({
                   onCheckedChange={(v) => set("network_visible", v)}
                 />
               </div>
+              {form.network_visible ? (
+                <fieldset className="space-y-2 rounded-md border p-3">
+                  <legend className="px-1 text-sm font-medium">Network fulfillment</legend>
+                  <p className="text-xs text-muted-foreground">
+                    Offer only methods your business can fulfill. Courier and delivery orders go to
+                    a buyer’s business branch.
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    {FULFILLMENT_METHODS.map((method) => (
+                      <label key={method} className="flex items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={form.fulfillment_methods.includes(method)}
+                          onChange={(event) =>
+                            set(
+                              "fulfillment_methods",
+                              event.target.checked
+                                ? [...form.fulfillment_methods, method]
+                                : form.fulfillment_methods.filter((value) => value !== method),
+                            )
+                          }
+                        />
+                        {FULFILLMENT_LABELS[method]}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : null}
             </Section>
           )}
 
@@ -1041,6 +1085,7 @@ export function InventoryItemFormDialog({
 
 function rowToForm(row: any | null): FormState {
   if (!row) return { ...EMPTY };
+  const methods = FULFILLMENT_METHODS.filter((method) => row.fulfillment_methods?.includes(method));
   return {
     ...EMPTY,
     name: row.name ?? "",
@@ -1087,6 +1132,7 @@ function rowToForm(row: any | null): FormState {
     notes: row.notes ?? "",
     web_links: Array.isArray(row.web_links) ? row.web_links : [],
     network_visible: row.network_visible ?? true,
+    fulfillment_methods: methods.length ? methods : ["pickup"],
   };
 }
 

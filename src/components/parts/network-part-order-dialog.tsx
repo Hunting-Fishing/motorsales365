@@ -31,6 +31,13 @@ import {
 } from "@/components/ui/select";
 
 const NONE = "__none__";
+const ORDER_METHODS = ["pickup", "delivery", "courier"] as const;
+type OrderMethod = (typeof ORDER_METHODS)[number];
+const methodLabel: Record<OrderMethod, string> = {
+  pickup: "Pickup",
+  delivery: "Local delivery to your branch",
+  courier: "Courier to your branch",
+};
 
 export function NetworkPartOrderDialog({
   row,
@@ -54,9 +61,7 @@ export function NetworkPartOrderDialog({
   });
   const [requesterBusinessId, setRequesterBusinessId] = useState("");
   const [destinationLocationId, setDestinationLocationId] = useState("");
-  const [fulfillmentMethod, setFulfillmentMethod] = useState<"pickup" | "delivery" | "courier">(
-    "pickup",
-  );
+  const [selectedMethod, setSelectedMethod] = useState<OrderMethod>("pickup");
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -65,7 +70,7 @@ export function NetworkPartOrderDialog({
     if (!row) return;
     setQuantity(1);
     setNote("");
-    setFulfillmentMethod("pickup");
+    setSelectedMethod("pickup");
     setDestinationLocationId("");
   }, [row]);
 
@@ -81,7 +86,19 @@ export function NetworkPartOrderDialog({
   );
   const isTransfer = !!row && requesterBusinessId === row.business_id;
   const sourceLocationMissing = isTransfer && !row?.stock_location_id;
-  const destinationRequired = isTransfer;
+  const methods = ORDER_METHODS.filter((method) =>
+    (row?.fulfillment_methods ?? ["pickup"]).includes(method),
+  );
+  const fulfillmentMethod = methods.includes(selectedMethod) ? selectedMethod : methods[0];
+  const isDispatch =
+    !isTransfer && (fulfillmentMethod === "courier" || fulfillmentMethod === "delivery");
+  const destinationRequired = isTransfer || isDispatch;
+  const locations = (requester?.locations ?? []).filter(
+    (location) =>
+      (!isTransfer || location.id !== row?.stock_location_id) &&
+      (!isDispatch || location.canReceiveDispatch),
+  );
+  const selectedLocation = locations.find((location) => location.id === destinationLocationId);
   const estimatedTotal = row?.price != null ? Number(row.price) * quantity : null;
 
   if (!row) return null;
@@ -97,8 +114,12 @@ export function NetworkPartOrderDialog({
       toast.error("Choose the business receiving this part");
       return;
     }
-    if (destinationRequired && !destinationLocationId) {
-      toast.error("Choose the destination location for this transfer");
+    if (!isTransfer && !fulfillmentMethod) {
+      toast.error("This supplier has not enabled an ordering method. Request a quote instead.");
+      return;
+    }
+    if (destinationRequired && !selectedLocation) {
+      toast.error("Choose an eligible receiving location");
       return;
     }
     setBusy(true);
@@ -110,8 +131,8 @@ export function NetworkPartOrderDialog({
           itemId: row.id,
           quantity,
           sourceLocationId: row.stock_location_id,
-          destinationLocationId: destinationLocationId || null,
-          fulfillmentMethod: isTransfer ? "transfer" : fulfillmentMethod,
+          destinationLocationId: selectedLocation?.id ?? null,
+          fulfillmentMethod: isTransfer ? "transfer" : fulfillmentMethod!,
           workOrderId: workOrderId ?? null,
           note: note || null,
         },
@@ -206,7 +227,7 @@ export function NetworkPartOrderDialog({
                     : "Receive into location (optional)"}
                 </Label>
                 <Select
-                  value={destinationLocationId || NONE}
+                  value={selectedLocation?.id ?? ""}
                   onValueChange={(value) => setDestinationLocationId(value === NONE ? "" : value)}
                 >
                   <SelectTrigger>
@@ -216,16 +237,21 @@ export function NetworkPartOrderDialog({
                     {!destinationRequired && (
                       <SelectItem value={NONE}>Business main location</SelectItem>
                     )}
-                    {requester.locations
-                      .filter((location) => !isTransfer || location.id !== row.stock_location_id)
-                      .map((location) => (
-                        <SelectItem key={location.id} value={location.id}>
-                          {location.name}
-                          {location.city ? ` — ${location.city}` : ""}
-                        </SelectItem>
-                      ))}
+                    {locations.map((location) => (
+                      <SelectItem key={location.id} value={location.id}>
+                        {location.name}
+                        {location.city ? ` — ${location.city}` : ""}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
+                {isDispatch ? (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {locations.length
+                      ? "The supplier’s managers can see this branch address for shipment. Do not enter customer details."
+                      : "Add a receiving branch with a street address, city and province in Parts Operations → Locations."}
+                  </p>
+                ) : null}
                 {sourceLocationMissing ? (
                   <p className="mt-1 text-xs text-destructive">
                     Assign this inventory item to a source location before transferring it.
@@ -238,22 +264,21 @@ export function NetworkPartOrderDialog({
               <div>
                 <Label>Fulfillment</Label>
                 <Select
-                  value={fulfillmentMethod}
-                  onValueChange={(value) => setFulfillmentMethod(value as typeof fulfillmentMethod)}
+                  value={fulfillmentMethod ?? ""}
+                  onValueChange={(value) => {
+                    setSelectedMethod(value as OrderMethod);
+                    setDestinationLocationId("");
+                  }}
                 >
                   <SelectTrigger>
-                    <SelectValue />
+                    <SelectValue placeholder="No ordering method available" />
                   </SelectTrigger>
                   <SelectContent>
-                    {(row.fulfillment_methods?.includes("pickup") ?? true) && (
-                      <SelectItem value="pickup">Pickup</SelectItem>
-                    )}
-                    {row.fulfillment_methods?.includes("delivery") && (
-                      <SelectItem value="delivery">Local delivery</SelectItem>
-                    )}
-                    {row.fulfillment_methods?.includes("courier") && (
-                      <SelectItem value="courier">Courier</SelectItem>
-                    )}
+                    {methods.map((method) => (
+                      <SelectItem key={method} value={method}>
+                        {methodLabel[method]}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -287,7 +312,7 @@ export function NetworkPartOrderDialog({
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
                 maxLength={2000}
-                placeholder="Work order, delivery window, contact person, or fitment confirmation needed"
+                placeholder="Delivery window or fitment notes (no customer information)"
               />
             </div>
 
@@ -301,7 +326,8 @@ export function NetworkPartOrderDialog({
                   busy ||
                   !requesterBusinessId ||
                   sourceLocationMissing ||
-                  (destinationRequired && !destinationLocationId)
+                  (!isTransfer && !fulfillmentMethod) ||
+                  (destinationRequired && !selectedLocation)
                 }
               >
                 {busy ? "Submitting…" : isTransfer ? "Submit transfer" : "Submit order"}

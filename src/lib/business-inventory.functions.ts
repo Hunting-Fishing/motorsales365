@@ -1,5 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { z } from "zod";
+
+const fulfillmentMethods = z
+  .array(z.enum(["pickup", "delivery", "courier"]))
+  .min(1)
+  .max(3);
 
 async function assertManager(supabase: any, userId: string, businessId: string) {
   const { data: ok } = await supabase.rpc("has_business_role", {
@@ -51,10 +57,12 @@ export const upsertBusinessInventoryItem = createServerFn({ method: "POST" })
       location_id?: string | null;
       active?: boolean;
       network_visible?: boolean;
+      fulfillment_methods?: string[];
       catalog_part_id?: string | null;
       extra?: Record<string, any> | null;
     }) => {
       if (!d.name?.trim()) throw new Error("Name required");
+      if (d.fulfillment_methods !== undefined) fulfillmentMethods.parse(d.fulfillment_methods);
       return d;
     },
   )
@@ -141,6 +149,9 @@ export const upsertBusinessInventoryItem = createServerFn({ method: "POST" })
       location_id: data.location_id ?? null,
       active: data.active ?? true,
       network_visible: data.network_visible ?? true,
+      ...(data.fulfillment_methods !== undefined
+        ? { fulfillment_methods: [...new Set(data.fulfillment_methods)] }
+        : {}),
       catalog_part_id: data.catalog_part_id ?? null,
       ...extra,
     };
